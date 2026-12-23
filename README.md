@@ -98,7 +98,7 @@ Your data stays. Adding `-v` deletes it for good.
 | See the state of every service | `infra/compose.sh --profile app --profile demo ps` |
 | Read a log | `infra/compose.sh logs --tail 100 core-service` |
 
-A backup does not contain `.env`. Keep a copy of that file in a safe place. Every setting is explained in [.env.example](.env.example).
+A backup does not contain `.env`. Keep a copy of that file in a safe place. Every setting is explained in the comments of `.env`.
 
 ## AI: free by default
 Without any key, fixed rules write the tests and investigations, labelled **Simulated result**. This shows the workflow, not what an AI can do. Nothing is sent anywhere.
