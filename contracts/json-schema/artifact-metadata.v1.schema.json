@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://releaseguard.local/contracts/json-schema/artifact-metadata.v1.schema.json",
+  "title": "Artifact metadata. An object key exists only for stored, scan-passed artifacts",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifactId",
+    "type",
+    "state",
+    "scanStatus"
+  ],
+  "properties": {
+    "artifactId": {
+      "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "SCREENSHOT",
+        "TRACE_ZIP",
+        "CONSOLE_LOG",
+        "NETWORK_SUMMARY"
+      ]
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "STORED",
+        "DISCARDED",
+        "UPLOAD_FAILED",
+        "NOT_CAPTURED"
+      ]
+    },
+    "scanStatus": {
+      "type": "string",
+      "enum": [
+        "PASSED",
+        "SECRET_FOUND",
+        "SCAN_ERROR",
+        "NOT_SCANNED"
+      ]
+    },
+    "objectKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9/_.-]*$"
+    },
+    "contentType": {
+      "type": "string",
+      "enum": [
+        "image/png",
+        "application/zip",
+        "text/plain",
+        "application/json"
+      ]
+    },
+    "sizeBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 104857600
+    },
+    "sha256": {
+      "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/sha256"
+    },
+    "stepKey": {
+      "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/stepKey"
+    },
+    "reasonCode": {
+      "type": "string",
+      "enum": [
+        "SECRET_FOUND",
+        "SCAN_ERROR",
+        "SCAN_TIMEOUT",
+        "UNREADABLE",
+        "TOO_LARGE",
+        "STORAGE_UNAVAILABLE",
+        "CAPTURE_DISABLED",
+        "CAPTURE_FAILED",
+        "SIGN_IN_PHASE"
+      ]
+    }
+  },
+  "if": {
+    "properties": {
+      "state": {
+        "const": "STORED"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "objectKey",
+      "contentType",
+      "sizeBytes",
+      "sha256"
+    ],
+    "properties": {
+      "scanStatus": {
+        "const": "PASSED"
+      },
+      "reasonCode": false
+    }
+  },
+  "else": {
+    "required": [
+      "reasonCode"
+    ],
+    "properties": {
+      "objectKey": false
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "modelVersion": "failure-classifier-1.0.0-9024375b",
+  "modelSha256": "sha256:e6ff10743ea0aa3fbb421d3ebe04e2d42380ebfa9e70524fde734797e514ffaa",
+  "algorithm": "Logistic Regression, penalty 0.1, facts and text",
+  "categories": [
+    "APPLICATION_BUG",
+    "ENVIRONMENT_FAILURE",
+    "NETWORK_FAILURE",
+    "TEST_SCRIPT_ERROR"
+  ],
+  "threshold": 0.65,
+  "featureVersion": "features-2",
+  "supportedErrors": [
+    "ACTION_TIMEOUT",
+    "ASSERTION_MISMATCH",
+    "BROWSER_FAILED",
+    "CERTIFICATE_INVALID",
+    "CONNECTION_FAILED",
+    "HTTP 404",
+    "HTTP 4xx",
+    "HTTP 500",
+    "HTTP gateway",
+    "HTTP refused",
+    "LOCATOR_NOT_FOUND",
+    "NAVIGATION_TIMEOUT",
+    "REFERENCE_MISSING"
+  ],
+  "datasetVersion": "failures-2",
+  "datasetSha256": "sha256:9024375b694a6da5e0b53ca419c9ac644a17e6fef4ddff5714f091fffd449693",
+  "seed": 20261220,
+  "scikitLearnVersion": "1.10.0",
+  "trainedOnRows": 328,
+  "testMacroF1": 0.365,
+  "note": "Scores are not calibrated probabilities. The evaluation uses faults injected into BuggyShop and says nothing about production accuracy."
+}

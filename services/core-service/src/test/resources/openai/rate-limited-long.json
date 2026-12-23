@@ -1,0 +1,16 @@
+{
+  "status": 429,
+  "headers": {
+    "x-request-id": "req_synthetic",
+    "retry-after": "3600"
+  },
+  "delaySeconds": 0,
+  "body": {
+    "error": {
+      "message": "Rate limit reached.",
+      "type": "requests",
+      "param": null,
+      "code": "rate_limit_exceeded"
+    }
+  }
+}

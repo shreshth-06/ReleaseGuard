@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "title": "Reject an invalid email at registration",
+  "objective": "Verify that an address that is not an email is refused with a message.",
+  "testType": "VALIDATION",
+  "priority": "HIGH",
+  "criterionIds": [],
+  "preconditions": [
+    "The browser starts with no cart and no session."
+  ],
+  "dataRequirements": [],
+  "steps": [
+    {
+      "stepKey": "S1",
+      "timeoutSeconds": 5,
+      "action": "NAVIGATE",
+      "relativePath": "/register"
+    },
+    {
+      "stepKey": "S2",
+      "timeoutSeconds": 5,
+      "action": "FILL",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Email",
+        "exact": true,
+        "unique": true
+      },
+      "literal": "not-an-email"
+    },
+    {
+      "stepKey": "S3",
+      "timeoutSeconds": 5,
+      "action": "FILL",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Password",
+        "exact": true,
+        "unique": true
+      },
+      "literal": "demo-only-password"
+    },
+    {
+      "stepKey": "S4",
+      "timeoutSeconds": 5,
+      "action": "CLICK",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "button",
+        "value": "Create account",
+        "exact": true,
+        "unique": true
+      }
+    }
+  ],
+  "expectedAssertions": [
+    {
+      "stepKey": "A1",
+      "timeoutSeconds": 5,
+      "action": "ASSERT_VISIBLE",
+      "locator": {
+        "strategy": "TEXT",
+        "value": "Enter a valid email address.",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "A2",
+      "timeoutSeconds": 5,
+      "action": "ASSERT_URL_PATH",
+      "expectedPath": "/register"
+    }
+  ]
+}

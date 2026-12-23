@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://releaseguard.local/contracts/json-schema/ai-investigation-answer.v1.schema.json",
+  "title": "What the AI provider must answer about a failure. Uses only the keywords that OpenAI's strict mode supports. Core checks every evidence ID and turns it into investigation.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "outcome",
+    "summary",
+    "summaryEvidenceIds",
+    "observedFacts",
+    "probableCategory",
+    "hypotheses",
+    "recommendedChecks",
+    "limitations",
+    "draftBug"
+  ],
+  "properties": {
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "HYPOTHESES",
+        "INSUFFICIENT_EVIDENCE"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 2000
+    },
+    "summaryEvidenceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^E[0-9]{1,3}$"
+      },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "observedFacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "evidenceIds"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 1000
+          },
+          "evidenceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^E[0-9]{1,3}$"
+            },
+            "minItems": 1,
+            "maxItems": 20
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "probableCategory": {
+      "type": "string",
+      "enum": [
+        "APPLICATION_BUG",
+        "TEST_SCRIPT_ERROR",
+        "ENVIRONMENT_FAILURE",
+        "NETWORK_FAILURE",
+        "UNKNOWN"
+      ]
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "confidenceLabel",
+          "supportingEvidenceIds",
+          "contradictingEvidenceIds",
+          "unknowns"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 1000
+          },
+          "confidenceLabel": {
+            "type": "string",
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH"
+            ]
+          },
+          "supportingEvidenceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^E[0-9]{1,3}$"
+            },
+            "minItems": 1,
+            "maxItems": 20
+          },
+          "contradictingEvidenceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^E[0-9]{1,3}$"
+            },
+            "minItems": 0,
+            "maxItems": 20
+          },
+          "unknowns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "minItems": 0,
+            "maxItems": 10
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 10
+    },
+    "recommendedChecks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 500
+      },
+      "minItems": 0,
+      "maxItems": 15
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 500
+      },
+      "minItems": 1,
+      "maxItems": 10
+    },
+    "draftBug": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "observedBehaviour",
+            "expectedBehaviour",
+            "evidenceIds"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 180
+            },
+            "observedBehaviour": {
+              "type": "string",
+              "minLength": 12,
+              "maxLength": 4000
+            },
+            "expectedBehaviour": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 4000
+            },
+            "evidenceIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^E[0-9]{1,3}$"
+              },
+              "minItems": 1,
+              "maxItems": 20
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

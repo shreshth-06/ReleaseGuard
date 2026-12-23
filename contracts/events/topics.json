@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "convention": "rg.<domain>.<subject>.<action>.v<major>",
+  "dlqConvention": "rg.dlq.<domain>.<subject>.<action>.v<major>",
+  "topics": [
+    {
+      "name": "rg.execution.run.requested.v1",
+      "eventType": "EXECUTION_RUN_REQUESTED",
+      "schema": "rg.execution.run.requested.v1.schema.json",
+      "producers": [
+        "core-service"
+      ],
+      "consumers": [
+        "browser-worker"
+      ],
+      "key": "payload.runId",
+      "idempotencyKey": "runId",
+      "partitions": 3,
+      "dlq": "rg.dlq.execution.run.requested.v1",
+      "profile": "all"
+    },
+    {
+      "name": "rg.execution.run.progressed.v1",
+      "eventType": "EXECUTION_RUN_PROGRESSED",
+      "schema": "rg.execution.run.progressed.v1.schema.json",
+      "producers": [
+        "browser-worker"
+      ],
+      "consumers": [
+        "core-service"
+      ],
+      "key": "payload.runId",
+      "idempotencyKey": "eventId",
+      "partitions": 3,
+      "dlq": "rg.dlq.execution.run.progressed.v1",
+      "profile": "all"
+    },
+    {
+      "name": "rg.execution.run.completed.v1",
+      "eventType": "EXECUTION_RUN_COMPLETED",
+      "schema": "rg.execution.run.completed.v1.schema.json",
+      "producers": [
+        "browser-worker"
+      ],
+      "consumers": [
+        "core-service"
+      ],
+      "key": "payload.runId",
+      "idempotencyKey": "runId",
+      "partitions": 3,
+      "dlq": "rg.dlq.execution.run.completed.v1",
+      "profile": "all"
+    },
+    {
+      "name": "rg.execution.test.completed.v1",
+      "eventType": "EXECUTION_TEST_COMPLETED",
+      "schema": "rg.execution.test.completed.v1.schema.json",
+      "producers": [
+        "browser-worker"
+      ],
+      "consumers": [
+        "core-service"
+      ],
+      "key": "payload.runId",
+      "idempotencyKey": "runId:testCaseVersionId:attempt",
+      "partitions": 3,
+      "dlq": "rg.dlq.execution.test.completed.v1",
+      "profile": "all"
+    },
+    {
+      "name": "rg.execution.cancellation.requested.v1",
+      "eventType": "EXECUTION_CANCELLATION_REQUESTED",
+      "schema": "rg.execution.cancellation.requested.v1.schema.json",
+      "producers": [
+        "core-service"
+      ],
+      "consumers": [
+        "browser-worker"
+      ],
+      "key": "payload.runId",
+      "idempotencyKey": "runId",
+      "partitions": 3,
+      "dlq": "rg.dlq.execution.cancellation.requested.v1",
+      "profile": "all"
+    },
+    {
+      "name": "rg.failure.classification.requested.v1",
+      "eventType": "FAILURE_CLASSIFICATION_REQUESTED",
+      "schema": "rg.failure.classification.requested.v1.schema.json",
+      "producers": [
+        "core-service"
+      ],
+      "consumers": [
+        "qa-intelligence"
+      ],
+      "key": "payload.resultId",
+      "idempotencyKey": "resultId:attempt",
+      "partitions": 3,
+      "dlq": "rg.dlq.failure.classification.requested.v1",
+      "profile": "all"
+    },
+    {
+      "name": "rg.failure.classification.completed.v1",
+      "eventType": "FAILURE_CLASSIFICATION_COMPLETED",
+      "schema": "rg.failure.classification.completed.v1.schema.json",
+      "producers": [
+        "qa-intelligence"
+      ],
+      "consumers": [
+        "core-service"
+      ],
+      "key": "payload.resultId",
+      "idempotencyKey": "classificationId",
+      "partitions": 3,
+      "dlq": "rg.dlq.failure.classification.completed.v1",
+      "profile": "all"
+    },
+    {
+      "name": "rg.worker.task.requested.v1",
+      "eventType": "WORKER_TASK_REQUESTED",
+      "schema": "rg.worker.task.requested.v1.schema.json",
+      "producers": [
+        "core-service"
+      ],
+      "consumers": [
+        "browser-worker"
+      ],
+      "key": "payload.taskId",
+      "idempotencyKey": "taskId",
+      "partitions": 3,
+      "dlq": "rg.dlq.worker.task.requested.v1",
+      "profile": "all"
+    },
+    {
+      "name": "rg.worker.task.completed.v1",
+      "eventType": "WORKER_TASK_COMPLETED",
+      "schema": "rg.worker.task.completed.v1.schema.json",
+      "producers": [
+        "browser-worker"
+      ],
+      "consumers": [
+        "core-service"
+      ],
+      "key": "payload.taskId",
+      "idempotencyKey": "taskId:part",
+      "partitions": 3,
+      "dlq": "rg.dlq.worker.task.completed.v1",
+      "profile": "all"
+    },
+    {
+      "name": "rg.diagnostic.ping.requested.v1",
+      "eventType": "DIAGNOSTIC_PING_REQUESTED",
+      "schema": "rg.diagnostic.ping.requested.v1.schema.json",
+      "producers": [
+        "core-service"
+      ],
+      "consumers": [
+        "browser-worker",
+        "qa-intelligence"
+      ],
+      "key": "payload.pingId",
+      "idempotencyKey": "pingId",
+      "partitions": 1,
+      "dlq": "rg.dlq.diagnostic.ping.requested.v1",
+      "profile": "local"
+    },
+    {
+      "name": "rg.diagnostic.ping.completed.v1",
+      "eventType": "DIAGNOSTIC_PING_COMPLETED",
+      "schema": "rg.diagnostic.ping.completed.v1.schema.json",
+      "producers": [
+        "browser-worker",
+        "qa-intelligence"
+      ],
+      "consumers": [
+        "core-service"
+      ],
+      "key": "payload.pingId",
+      "idempotencyKey": "pingId:respondedBy",
+      "partitions": 1,
+      "dlq": "rg.dlq.diagnostic.ping.completed.v1",
+      "profile": "local"
+    }
+  ]
+}

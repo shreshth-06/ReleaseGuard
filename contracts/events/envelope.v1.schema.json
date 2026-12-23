@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://releaseguard.local/contracts/events/envelope.v1.schema.json",
+  "title": "Common event envelope",
+  "type": "object",
+  "required": [
+    "eventId",
+    "eventType",
+    "schemaVersion",
+    "occurredAt",
+    "producer",
+    "correlationId",
+    "causationId",
+    "workspaceId",
+    "idempotencyKey",
+    "payload"
+  ],
+  "properties": {
+    "eventId": {
+      "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+    },
+    "eventType": {
+      "type": "string",
+      "pattern": "^[A-Z]+(_[A-Z]+){2,}$"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "occurredAt": {
+      "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/timestamp"
+    },
+    "producer": {
+      "type": "string",
+      "enum": [
+        "core-service",
+        "browser-worker",
+        "qa-intelligence"
+      ]
+    },
+    "correlationId": {
+      "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+    },
+    "causationId": {
+      "oneOf": [
+        {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "workspaceId": {
+      "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

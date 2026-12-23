@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://releaseguard.local/contracts/events/rg.worker.task.requested.v1.schema.json",
+  "title": "WORKER_TASK_REQUESTED",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://releaseguard.local/contracts/events/envelope.v1.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "WORKER_TASK_REQUESTED"
+    },
+    "producer": {
+      "enum": [
+        "core-service"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "taskId",
+        "type",
+        "signature"
+      ],
+      "properties": {
+        "taskId": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "CONNECTION_CHECK",
+            "DISCOVERY",
+            "HEALTH_CHECK"
+          ]
+        },
+        "environment": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/environmentSnapshot"
+        },
+        "snapshotId": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+        },
+        "journeys": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "$ref": "https://releaseguard.local/contracts/json-schema/discovery-journey.v1.schema.json"
+          },
+          "description": "DISCOVERY only. Only journeys a person approved."
+        },
+        "signature": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/signature"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "CONNECTION_CHECK",
+                  "DISCOVERY"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "environment"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "DISCOVERY"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "snapshotId"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "not": {
+                  "const": "DISCOVERY"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "journeys": false
+            }
+          }
+        }
+      ]
+    }
+  },
+  "unevaluatedProperties": false
+}

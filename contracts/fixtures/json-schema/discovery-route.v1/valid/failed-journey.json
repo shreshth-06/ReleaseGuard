@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "00000000-0000-4000-8000-000000000009",
+  "route": "/login",
+  "status": "FAILED",
+  "elements": [],
+  "stateKey": "signed-in",
+  "errorCode": "STEP_S3_NOT_FOUND"
+}

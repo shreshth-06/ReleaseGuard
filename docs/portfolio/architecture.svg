@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">ReleaseGuard architecture</title>
+<desc id="d">The web app talks to the Core Service. Core uses PostgreSQL, Redis, the evidence store and Kafka. The Browser Worker and QA Intelligence are reached only through Kafka. The Worker opens only approved test targets and has no route to the databases.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475467"/></marker></defs>
+<rect width="1120" height="640" fill="#fff"/>
+<g fill="none" stroke-width="1.5" stroke-dasharray="6 5">
+<rect x="300" y="60" width="500" height="250" rx="16" stroke="#5446c2"/><rect x="40" y="390" width="560" height="225" rx="16" stroke="#b42318"/><rect x="640" y="390" width="440" height="225" rx="16" stroke="#067a6f"/></g>
+<g font-size="13" font-weight="600"><text x="316" y="50" fill="#5446c2">Business data: the databases have no internet route</text><text x="56" y="380" fill="#b42318">Worker zone: no internet, no database, no way in</text><text x="656" y="380" fill="#067a6f">Analysis zone: Kafka and Core only</text></g>
+<g stroke="#475467" stroke-width="1.6" fill="none" marker-end="url(#a)">
+<path d="M130 185H168"/><path d="M280 185H318"/><path d="M510 150H578"/><path d="M510 185H578"/><path d="M510 225H578"/><path d="M414 252V458" marker-start="url(#a)"/>
+<path d="M328 488H242" marker-start="url(#a)"/><path d="M500 488H700" marker-start="url(#a)"/><path d="M160 530V556"/><path d="M510 130C560 90 800 88 860 110" stroke-dasharray="4 4"/></g>
+<path d="M200 455C200 340 440 345 668 268" stroke="#475467" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<g stroke="#98a2b3" fill="#f8f9fc"><rect x="20" y="160" width="110" height="50" rx="10"/><rect x="170" y="150" width="110" height="70" rx="10"/><rect x="580" y="80" width="200" height="44" rx="10" visibility="hidden"/><rect x="580" y="130" width="200" height="38" rx="10"/><rect x="580" y="176" width="200" height="38" rx="10"/><rect x="580" y="222" width="200" height="46" rx="10"/><rect x="330" y="460" width="170" height="60" rx="10"/><rect x="60" y="558" width="210" height="42" rx="10"/><rect x="862" y="90" width="190" height="50" rx="10" stroke-dasharray="4 4"/></g>
+<g stroke="none" fill="#5446c2"><rect x="320" y="120" width="190" height="132" rx="12"/><rect x="60" y="456" width="180" height="74" rx="12" fill="#b42318"/><rect x="702" y="456" width="250" height="74" rx="12" fill="#067a6f"/></g>
+<g text-anchor="middle" font-size="15" font-weight="600" fill="#fff"><text x="415" y="150">Core Service</text><text x="150" y="486">Browser Worker</text><text x="827" y="486">QA Intelligence</text></g>
+<g text-anchor="middle" font-size="12" fill="#fff"><text x="415" y="172">Java 21, Spring Boot</text><text x="415" y="192">approval, orchestration</text><text x="415" y="212">Spring AI: the only AI caller</text><text x="415" y="232">signs every run request</text><text x="150" y="507">Java 21, Playwright</text><text x="827" y="507">Python, FastAPI, scikit-learn</text></g>
+<g text-anchor="middle" font-size="14" font-weight="600" fill="#101828"><text x="75" y="190">Browser</text><text x="225" y="181">Web app</text><text x="680" y="154">PostgreSQL</text><text x="680" y="200">Redis: sessions</text><text x="680" y="242">Evidence store (S3)</text><text x="415" y="486">Kafka</text><text x="165" y="584">Approved targets only</text><text x="957" y="112">OpenAI</text></g>
+<g text-anchor="middle" font-size="12" fill="#475467"><text x="225" y="201">React, TypeScript</text><text x="680" y="260">SeaweedFS behind a gateway</text><text x="415" y="506">22 topics, versioned schemas</text><text x="957" y="130">off by default</text></g>
+<g font-size="12" fill="#475467"><text x="424" y="350">signed requests down, results up</text><text x="252" y="478">plans</text><text x="514" y="478">failed results</text><text x="128" y="424">write only</text></g>
+</svg>

@@ -1,0 +1,45 @@
+{
+  "outcome": "HYPOTHESES",
+  "summary": "The invalid-email check did not pass.",
+  "summaryEvidenceIds": [
+    "E1"
+  ],
+  "observedFacts": [
+    {
+      "text": "The form submit completed.",
+      "evidenceIds": [
+        "E1"
+      ]
+    }
+  ],
+  "probableCategory": "FLAKY_TEST",
+  "hypotheses": [
+    {
+      "text": "Validation may not run before submit.",
+      "confidenceLabel": "MEDIUM",
+      "supportingEvidenceIds": [
+        "E1"
+      ],
+      "contradictingEvidenceIds": [
+        "E2"
+      ],
+      "unknowns": [
+        "Source not inspected."
+      ]
+    }
+  ],
+  "recommendedChecks": [
+    "Inspect the validation rule."
+  ],
+  "limitations": [
+    "A hypothesis, not a confirmed cause."
+  ],
+  "draftBug": {
+    "title": "An invalid email address is accepted",
+    "observedBehaviour": "The form was sent with an invalid address.",
+    "expectedBehaviour": "A message names the invalid address.",
+    "evidenceIds": [
+      "E1"
+    ]
+  }
+}

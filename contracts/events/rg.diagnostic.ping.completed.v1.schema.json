@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://releaseguard.local/contracts/events/rg.diagnostic.ping.completed.v1.schema.json",
+  "title": "DIAGNOSTIC_PING_COMPLETED",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://releaseguard.local/contracts/events/envelope.v1.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "DIAGNOSTIC_PING_COMPLETED"
+    },
+    "producer": {
+      "enum": [
+        "browser-worker",
+        "qa-intelligence"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pingId",
+        "respondedBy"
+      ],
+      "properties": {
+        "pingId": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+        },
+        "respondedBy": {
+          "type": "string",
+          "enum": [
+            "browser-worker",
+            "qa-intelligence"
+          ]
+        }
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,2647 @@
+openapi: 3.1.0
+info:
+  title: ReleaseGuard Core API
+  version: 1.0.0-draft
+  description: |
+    Every endpoint of version 1. x-status says whether it is IMPLEMENTED or only PLANNED.
+    Every request body is limited to 1 MB and needs a Content-Length: otherwise 413 REQUEST_TOO_LARGE or 411 LENGTH_REQUIRED, before sign-in is checked.
+servers:
+  - url: http://localhost:8080/api/v1
+security:
+  - session: []
+paths:
+  /auth/login:
+    post:
+      operationId: postAuthLogin
+      summary: "Authenticate user"
+      tags: [auth]
+      x-status: IMPLEMENTED
+      security: []
+      x-roles: [ANONYMOUS]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/Credentials'}}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Me'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /auth/logout:
+    post:
+      operationId: postAuthLogout
+      summary: "End session"
+      tags: [auth]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '204': {description: Success}
+        default: {$ref: '#/components/responses/Error'}
+  /auth/me:
+    get:
+      operationId: getAuthMe
+      summary: "Current user, roles and workspace"
+      tags: [auth]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Me'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /auth/password:
+    post:
+      operationId: postAuthPassword
+      summary: "Change own password; ends all other sessions [added]"
+      tags: [auth]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/PasswordChange'}}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Me'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /auth/workspace:
+    post:
+      operationId: postAuthWorkspace
+      summary: "Switch to another of the user's workspaces [added]"
+      tags: [auth]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/WorkspaceSelection'}}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Me'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /workspaces:
+    get:
+      operationId: getWorkspaces
+      summary: "List authorised workspaces"
+      tags: [workspaces]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/WorkspaceMembership'}}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /workspaces/{id}/members:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getWorkspacesIdMembers
+      summary: "List members"
+      tags: [workspaces]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/Member'}}}}}
+        default: {$ref: '#/components/responses/Error'}
+    post:
+      operationId: postWorkspacesIdMembers
+      summary: "Provision member"
+      tags: [workspaces]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/MemberInvitation'}}}
+      responses:
+        '201': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Member'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /workspaces/{id}/members/{memberId}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+      - name: memberId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    patch:
+      operationId: patchWorkspacesIdMembersMemberid
+      summary: "Change role or status [added]"
+      tags: [workspaces]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/MemberChange'}}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Member'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      summary: "KPI aggregates"
+      tags: [dashboard]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      parameters:
+        - {$ref: '#/components/parameters/projectId'}
+        - {$ref: '#/components/parameters/environment'}
+        - {name: from, in: query, description: "First day, in the workspace's time zone", schema: {type: string, format: date}}
+        - {name: to, in: query, description: "Last day, included", schema: {type: string, format: date}}
+      responses:
+        '200': {description: Every number is counted from stored records in one database snapshot, content: {application/json: {schema: {$ref: '#/components/schemas/Dashboard'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /projects:
+    get:
+      operationId: getProjects
+      summary: "List projects"
+      tags: [projects]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      parameters:
+        - {$ref: '#/components/parameters/q'}
+        - {$ref: '#/components/parameters/projectStatus'}
+        - {$ref: '#/components/parameters/environment'}
+        - {$ref: '#/components/parameters/page'}
+        - {$ref: '#/components/parameters/size'}
+        - {$ref: '#/components/parameters/sort'}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/ProjectPage'}}}}
+        default: {$ref: '#/components/responses/Error'}
+    post:
+      operationId: postProjects
+      summary: "Create project"
+      tags: [projects]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/ProjectCreate'}}}
+      responses:
+        '201': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Project'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /projects/{projectId}:
+    parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getProjectsProjectid
+      summary: "View project"
+      tags: [projects]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Project'}}}}
+        default: {$ref: '#/components/responses/Error'}
+    patch:
+      operationId: patchProjectsProjectid
+      summary: "Update project"
+      tags: [projects]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/ProjectChange'}}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Project'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /projects/{projectId}/connection-check:
+    parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postProjectsProjectidConnectionCheck
+      summary: "Check target from the Worker network"
+      tags: [projects]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD]
+      responses:
+        '202': {description: One task for each active environment, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/WorkerTask'}}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /projects/{projectId}/archive:
+    parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postProjectsProjectidArchive
+      summary: "Archive project"
+      tags: [projects]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Project'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /projects/{projectId}/restore:
+    parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postProjectsProjectidRestore
+      summary: "Restore project [added]"
+      tags: [projects]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Project'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /projects/{projectId}/environments:
+    parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getProjectsProjectidEnvironments
+      summary: "List environments"
+      tags: [environments]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/Environment'}}}}}
+        default: {$ref: '#/components/responses/Error'}
+    post:
+      operationId: postProjectsProjectidEnvironments
+      summary: "Create environment"
+      tags: [environments]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/EnvironmentCreate'}}}
+      responses:
+        '201': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Environment'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /environments/{environmentId}:
+    parameters:
+      - name: environmentId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getEnvironmentsEnvironmentid
+      summary: "View environment"
+      tags: [environments]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Environment'}}}}
+        default: {$ref: '#/components/responses/Error'}
+    patch:
+      operationId: patchEnvironmentsEnvironmentid
+      summary: "Update environment"
+      tags: [environments]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/EnvironmentChange'}}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Environment'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /environments/{environmentId}/connection-check:
+    parameters:
+      - name: environmentId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postEnvironmentsEnvironmentidConnectionCheck
+      summary: "Validate environment"
+      tags: [environments]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD]
+      responses:
+        '202': {description: The Worker will answer. Read the result in the environment's lastCheck, content: {application/json: {schema: {$ref: '#/components/schemas/WorkerTask'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /environments/{environmentId}/discoveries:
+    parameters:
+      - name: environmentId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getEnvironmentsEnvironmentidDiscoveries
+      summary: "List discovery snapshots [added]"
+      tags: [discovery]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: The latest 20. pages is empty here, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/Discovery'}}}}}
+        default: {$ref: '#/components/responses/Error'}
+    post:
+      operationId: postEnvironmentsEnvironmentidDiscoveries
+      summary: "Start discovery [added]"
+      tags: [discovery]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER]
+      responses:
+        '202': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Discovery'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /environments/{environmentId}/journeys:
+    parameters:
+      - name: environmentId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getEnvironmentJourneys
+      summary: "List journeys [added]"
+      tags: [discovery]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/Journey'}}}}}
+        default: {$ref: '#/components/responses/Error'}
+    post:
+      operationId: postEnvironmentJourneys
+      summary: "Add a journey as a draft [added]"
+      tags: [discovery]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/JourneyInput'}}}
+      responses:
+        '201': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Journey'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /journeys/{journeyId}:
+    parameters:
+      - name: journeyId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    patch:
+      operationId: patchJourney
+      summary: "Change the steps. Needs a new approval [added]"
+      tags: [discovery]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/JourneyInput'}}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Journey'}}}}
+        default: {$ref: '#/components/responses/Error'}
+    delete:
+      operationId: deleteJourney
+      summary: "Delete a journey [added]"
+      tags: [discovery]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD]
+      responses:
+        '204': {description: Success}
+        default: {$ref: '#/components/responses/Error'}
+  /journeys/{journeyId}/approve:
+    parameters:
+      - name: journeyId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: approveJourney
+      summary: "Approve the version you read [added]"
+      tags: [discovery]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/JourneyApproval'}}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Journey'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /discoveries/{discoveryId}:
+    parameters:
+      - name: discoveryId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getDiscoveriesDiscoveryid
+      summary: "Discovery snapshot [added]"
+      tags: [discovery]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Discovery'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /discoveries/{discoveryId}/elements:
+    parameters:
+      - name: discoveryId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getDiscoveriesDiscoveryidElements
+      summary: "Discovered elements [added]"
+      tags: [discovery]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      parameters:
+        - {name: route, in: query, schema: {type: string}}
+        - {name: stateKey, in: query, schema: {type: string}}
+        - {name: verification, in: query, schema: {type: string, enum: [VERIFIED, AMBIGUOUS, UNVERIFIED]}}
+        - {name: q, in: query, schema: {type: string}}
+        - {name: page, in: query, schema: {type: integer, minimum: 0}}
+        - {name: size, in: query, schema: {type: integer, minimum: 1, maximum: 300}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/ElementPage'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /requirements:
+    get:
+      operationId: getRequirements
+      summary: "List requirements"
+      tags: [requirements]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      parameters:
+        - {$ref: '#/components/parameters/projectId'}
+        - {$ref: '#/components/parameters/q'}
+        - {$ref: '#/components/parameters/requirementStatus'}
+        - {$ref: '#/components/parameters/priority'}
+        - {$ref: '#/components/parameters/updatedFrom'}
+        - {$ref: '#/components/parameters/updatedTo'}
+        - {$ref: '#/components/parameters/page'}
+        - {$ref: '#/components/parameters/size'}
+        - {$ref: '#/components/parameters/sort'}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/RequirementPage'}}}}
+        default: {$ref: '#/components/responses/Error'}
+    post:
+      operationId: postRequirements
+      summary: "Create requirement"
+      tags: [requirements]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/RequirementCreate'}}}
+      responses:
+        '201': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Requirement'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /requirements/{requirementId}:
+    parameters:
+      - name: requirementId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getRequirementsRequirementid
+      summary: "View requirement"
+      tags: [requirements]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Requirement'}}}}
+        default: {$ref: '#/components/responses/Error'}
+    patch:
+      operationId: patchRequirementsRequirementid
+      summary: "Update; creates a revision"
+      tags: [requirements]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/RequirementChange'}}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Requirement'}}}}
+        default: {$ref: '#/components/responses/Error'}
+    delete:
+      operationId: deleteRequirementsRequirementid
+      summary: "Delete draft [added]"
+      tags: [requirements]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      responses:
+        '204': {description: Success}
+        default: {$ref: '#/components/responses/Error'}
+  /requirements/{requirementId}/versions:
+    parameters:
+      - name: requirementId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getRequirementsRequirementidVersions
+      summary: "List immutable revisions, newest first [added]"
+      tags: [requirements]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      parameters:
+        - {$ref: '#/components/parameters/page'}
+        - {$ref: '#/components/parameters/size'}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/RequirementRevisionPage'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /requirements/{requirementId}/mark-ready:
+    parameters:
+      - name: requirementId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postRequirementsRequirementidMarkReady
+      summary: "Mark ready for generation [added]"
+      tags: [requirements]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Requirement'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /requirements/{requirementId}/generate-tests:
+    parameters:
+      - name: requirementId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postRequirementsRequirementidGenerateTests
+      summary: "Start generation job"
+      tags: [generation]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/GenerationRequest'}}}
+      responses:
+        '202': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/GenerationStarted'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /requirements/{requirementId}/coverage:
+    parameters:
+      - name: requirementId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getRequirementsRequirementidCoverage
+      summary: "Linked tests and criterion coverage"
+      tags: [requirements]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Coverage'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /generation-jobs/{jobId}:
+    parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getGenerationJobsJobid
+      summary: "Generation status"
+      tags: [generation]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/GenerationJob'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /generation-jobs/{jobId}/cancel:
+    parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postGenerationJobsJobidCancel
+      summary: "Cancel generation [added]"
+      tags: [generation]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/GenerationJob'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /test-cases:
+    get:
+      operationId: getTestCases
+      summary: "Search test cases"
+      tags: [test-cases]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      parameters:
+        - {name: projectId, in: query, schema: {type: string, format: uuid}}
+        - {name: environmentId, in: query, schema: {type: string, format: uuid}}
+        - {name: requirementId, in: query, schema: {type: string, format: uuid}}
+        - {name: q, in: query, schema: {type: string, maxLength: 200}}
+        - {name: status, in: query, schema: {$ref: '#/components/schemas/TestCaseStatus'}}
+        - {name: priority, in: query, schema: {$ref: '#/components/schemas/Priority'}}
+        - {name: testType, in: query, schema: {$ref: '#/components/schemas/TestType'}}
+        - {name: page, in: query, schema: {type: integer}}
+        - {name: size, in: query, schema: {type: integer, maximum: 100}}
+        - {name: sort, in: query, schema: {type: string, description: 'displayKey, title or updatedAt, optionally with ,desc'}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/TestCasePage'}}}}
+        default: {$ref: '#/components/responses/Error'}
+    post:
+      operationId: postTestCases
+      summary: "Create test case manually [added]"
+      tags: [test-cases]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/TestCaseCreate'}}}
+      responses:
+        '201': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/TestCase'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /test-cases/{testCaseId}:
+    parameters:
+      - name: testCaseId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getTestCasesTestcaseid
+      summary: "View test case"
+      tags: [test-cases]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/TestCase'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /test-cases/{testCaseId}/draft:
+    parameters:
+      - name: testCaseId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    patch:
+      operationId: patchTestCasesTestcaseidDraft
+      summary: "Update or create draft version"
+      tags: [test-cases]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/TestCaseEdit'}}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/TestCase'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /test-cases/{testCaseId}/versions:
+    parameters:
+      - name: testCaseId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getTestCasesTestcaseidVersions
+      summary: "Version history"
+      tags: [test-cases]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/TestCaseVersions'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /test-cases/{testCaseId}/versions/{versionId}/approve:
+    parameters:
+      - name: testCaseId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+      - name: versionId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postTestCasesTestcaseidVersionsVersionidApprove
+      summary: "Approve immutable version"
+      tags: [test-cases]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/TestCaseApproval'}}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/TestCase'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /test-cases/{testCaseId}/versions/{versionId}/reject:
+    parameters:
+      - name: testCaseId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+      - name: versionId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postTestCasesTestcaseidVersionsVersionidReject
+      summary: "Reject with reason"
+      tags: [test-cases]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/TestCaseRejection'}}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/TestCase'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /test-cases/{testCaseId}/archive:
+    parameters:
+      - name: testCaseId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postTestCasesTestcaseidArchive
+      summary: "Archive test case [added]"
+      tags: [test-cases]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/TestCaseApproval'}}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/TestCase'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /test-cases/bulk-approve:
+    post:
+      operationId: postTestCasesBulkApprove
+      summary: "Approve eligible versions"
+      tags: [test-cases]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/BulkApproval'}}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/BulkApproved'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /test-runs:
+    get:
+      operationId: getTestRuns
+      summary: "List runs"
+      tags: [test-runs]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      parameters:
+        - {name: q, in: query, description: "Run ID or project", schema: {type: string, maxLength: 200}}
+        - {name: status, in: query, schema: {$ref: '#/components/schemas/RunStatus'}}
+        - {name: projectId, in: query, schema: {type: string, format: uuid}}
+        - {name: environment, in: query, schema: {$ref: "#/components/schemas/EnvironmentName"}}
+        - {name: startedBy, in: query, schema: {type: string, format: uuid}}
+        - {name: trigger, in: query, schema: {$ref: '#/components/schemas/RunTrigger'}}
+        - {name: from, in: query, description: "First day, in the workspace's time zone", schema: {type: string, format: date}}
+        - {name: to, in: query, description: "Last day, included", schema: {type: string, format: date}}
+        - {name: page, in: query, schema: {type: integer, minimum: 0, default: 0}}
+        - {name: size, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/TestRunPage'}}}}
+        default: {$ref: '#/components/responses/Error'}
+    post:
+      operationId: postTestRuns
+      summary: "Start run; requires Idempotency-Key"
+      tags: [test-runs]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: {type: string, minLength: 8, maxLength: 128}
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/TestRunCreate'}}}
+      responses:
+        '202': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/TestRunAccepted'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /test-runs/export:
+    get:
+      operationId: getTestRunsExport
+      summary: "Export run history as CSV [added]"
+      tags: [test-runs]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      parameters:
+        - {name: q, in: query, description: "Run ID or project", schema: {type: string, maxLength: 200}}
+        - {name: status, in: query, schema: {$ref: '#/components/schemas/RunStatus'}}
+        - {name: projectId, in: query, schema: {type: string, format: uuid}}
+        - {name: environment, in: query, schema: {$ref: "#/components/schemas/EnvironmentName"}}
+        - {name: startedBy, in: query, schema: {type: string, format: uuid}}
+        - {name: from, in: query, description: "First day, in the workspace's time zone", schema: {type: string, format: date}}
+        - {name: to, in: query, description: "Last day, included", schema: {type: string, format: date}}
+      responses:
+        '200': {description: "The same list, at most 10000 runs", content: {text/csv: {schema: {type: string}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /test-runs/{runId}:
+    parameters:
+      - name: runId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getTestRunsRunid
+      summary: "Run detail"
+      tags: [test-runs]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/TestRunDetail'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /test-runs/{runId}/cancel:
+    parameters:
+      - name: runId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postTestRunsRunidCancel
+      summary: "Request cancellation"
+      tags: [test-runs]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      responses:
+        '202': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/TestRunDetail'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /test-runs/{runId}/rerun:
+    parameters:
+      - name: runId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postTestRunsRunidRerun
+      summary: "Create a new run"
+      tags: [test-runs]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: {type: string, minLength: 8, maxLength: 128}
+      responses:
+        '202': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/TestRunAccepted'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /test-runs/{runId}/events:
+    parameters:
+      - name: runId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getTestRunsRunidEvents
+      summary: "Run updates (SSE)"
+      tags: [test-runs]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: "Event 'run' with {runId, status} at the start and after every change. Read the run again for details. The stream ends when the run ends, or after a minute; the browser then reconnects", content: {text/event-stream: {schema: {type: string}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /test-results/{resultId}:
+    parameters:
+      - name: resultId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getTestResultsResultid
+      summary: "Test result"
+      tags: [test-runs]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/TestResult'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /test-results/{resultId}/steps:
+    parameters:
+      - name: resultId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getTestResultsResultidSteps
+      summary: "Step results"
+      tags: [test-runs]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/StepResults'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /test-results/{resultId}/classification:
+    parameters:
+      - name: resultId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postTestResultsResultidClassification
+      summary: "Ask again for the kind of failure, when no answer came [added]"
+      tags: [test-runs]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      responses:
+        '202': {description: The question is on its way, content: {application/json: {schema: {$ref: '#/components/schemas/FailureClassification'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /test-results/{resultId}/investigation:
+    parameters:
+      - name: resultId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postTestResultsResultidInvestigation
+      summary: "Ask the AI to investigate a failed result [added]"
+      tags: [investigations]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      responses:
+        '202': {description: Queued. 409 when the result did not fail or already has an open investigation; 429 at the limit, content: {application/json: {schema: {$ref: '#/components/schemas/Investigation'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /test-results/{resultId}/bug-draft:
+    parameters:
+      - name: resultId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getTestResultsResultidBugDraft
+      summary: "Fill a bug form from the recorded steps, without AI [added]"
+      tags: [bugs]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      responses:
+        '200': {description: Nothing is stored, content: {application/json: {schema: {$ref: '#/components/schemas/BugDraft'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /artifacts/{artifactId}:
+    parameters:
+      - name: artifactId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getArtifactsArtifactid
+      summary: "Artifact metadata"
+      tags: [artifacts]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Artifact'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /artifacts/{artifactId}/download:
+    parameters:
+      - name: artifactId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getArtifactsArtifactidDownload
+      summary: "Authorised proxy download"
+      tags: [artifacts]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: The file. Only offered for state STORED, content: {application/octet-stream: {schema: {type: string, format: binary}}}}
+        '410': {$ref: '#/components/responses/Error'}
+        default: {$ref: '#/components/responses/Error'}
+  /investigations:
+    get:
+      operationId: getInvestigations
+      summary: "Investigation queue"
+      tags: [investigations]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      parameters:
+        - {name: q, in: query, description: "Investigation, run, test or project", schema: {type: string, maxLength: 200}}
+        - {name: status, in: query, schema: {$ref: '#/components/schemas/InvestigationStatus'}}
+        - {name: category, in: query, description: Suggestion of the classification model, schema: {$ref: '#/components/schemas/FailureCategory'}}
+        - {name: projectId, in: query, schema: {type: string, format: uuid}}
+        - {name: resultId, in: query, schema: {type: string, format: uuid}}
+        - {name: from, in: query, description: "First day of creation, in the workspace's time zone", schema: {type: string, format: date}}
+        - {name: to, in: query, description: "Last day, included", schema: {type: string, format: date}}
+        - {name: minScore, in: query, description: Model score, schema: {type: number, minimum: 0, maximum: 1}}
+        - {name: maxScore, in: query, schema: {type: number, minimum: 0, maximum: 1}}
+        - {name: page, in: query, schema: {type: integer, minimum: 0, default: 0}}
+        - {name: size, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/InvestigationPage'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /investigations/{investigationId}:
+    parameters:
+      - name: investigationId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getInvestigationsInvestigationid
+      summary: "Investigation detail"
+      tags: [investigations]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/InvestigationDetail'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /investigations/{investigationId}/review:
+    parameters:
+      - name: investigationId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postInvestigationsInvestigationidReview
+      summary: "Record what a person concluded. Only this can confirm a cause"
+      tags: [investigations]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/InvestigationReview'}}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/InvestigationDetail'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /investigations/{investigationId}/dismiss:
+    parameters:
+      - name: investigationId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postInvestigationsInvestigationidDismiss
+      summary: "Dismiss with reason"
+      tags: [investigations]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/InvestigationDismissal'}}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/InvestigationDetail'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /investigations/{investigationId}/retry:
+    parameters:
+      - name: investigationId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postInvestigationsInvestigationidRetry
+      summary: "Retry failed investigation [added]"
+      tags: [investigations]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      responses:
+        '202': {description: Queued again, content: {application/json: {schema: {$ref: '#/components/schemas/Investigation'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /investigations/{investigationId}/create-bug:
+    parameters:
+      - name: investigationId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postInvestigationsInvestigationidCreateBug
+      summary: "Create a bug from a reviewed investigation"
+      tags: [bugs]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/BugInput'}}}
+      responses:
+        '201': {description: Created. 409 before a person has reviewed the investigation, content: {application/json: {schema: {$ref: '#/components/schemas/BugDetail'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /bugs:
+    get:
+      operationId: getBugs
+      summary: "List bugs"
+      tags: [bugs]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      parameters:
+        - {name: q, in: query, description: "Bug, title, project or test", schema: {type: string, maxLength: 200}}
+        - {name: status, in: query, schema: {$ref: '#/components/schemas/BugStatus'}}
+        - {name: severity, in: query, schema: {$ref: '#/components/schemas/BugLevel'}}
+        - {name: priority, in: query, schema: {$ref: '#/components/schemas/BugLevel'}}
+        - {name: assigneeId, in: query, schema: {type: string, format: uuid}}
+        - {name: projectId, in: query, schema: {type: string, format: uuid}}
+        - {name: from, in: query, description: "First day of creation, in the workspace's time zone", schema: {type: string, format: date}}
+        - {name: to, in: query, description: "Last day, included", schema: {type: string, format: date}}
+        - {name: page, in: query, schema: {type: integer, minimum: 0, default: 0}}
+        - {name: size, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/BugPage'}}}}
+        default: {$ref: '#/components/responses/Error'}
+    post:
+      operationId: postBugs
+      summary: "Create bug"
+      tags: [bugs]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/BugInput'}}}
+      responses:
+        '201': {description: Created, content: {application/json: {schema: {$ref: '#/components/schemas/BugDetail'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /bugs/{bugId}:
+    parameters:
+      - name: bugId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      operationId: getBugsBugid
+      summary: "View bug"
+      tags: [bugs]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/BugDetail'}}}}
+        default: {$ref: '#/components/responses/Error'}
+    patch:
+      operationId: patchBugsBugid
+      summary: "Update bug. Every field is sent"
+      tags: [bugs]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/BugEdit'}}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/BugDetail'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /bugs/{bugId}/transitions:
+    parameters:
+      - name: bugId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postBugsBugidTransitions
+      summary: "Change status"
+      tags: [bugs]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/BugTransition'}}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/BugDetail'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /bugs/{bugId}/notes:
+    parameters:
+      - name: bugId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postBugsBugidNotes
+      summary: "Add note"
+      tags: [bugs]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/BugNoteInput'}}}
+      responses:
+        '201': {description: Added, content: {application/json: {schema: {$ref: '#/components/schemas/BugDetail'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /bugs/{bugId}/fix-verifications:
+    post:
+      operationId: postBugFixVerifications
+      summary: "Record what a person decided about a fix [added]"
+      description: VERIFIED needs a regression run of the current resolution in which every test passed at the first try. FAILED also reopens the bug. Nothing is decided automatically.
+      tags: [bugs]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      parameters:
+        - {name: bugId, in: path, required: true, schema: {type: string, format: uuid}}
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/FixDecisionInput'}}}
+      responses:
+        '201': {description: Recorded, content: {application/json: {schema: {$ref: '#/components/schemas/BugDetail'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /regression/recommendations:
+    get:
+      operationId: getRegressionRecommendations
+      summary: "Ranked related tests with reasons"
+      description: Fixed rules over stored links and history. No AI takes part. Give exactly one of bugId, requirementId and testCaseId.
+      tags: [regression]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      parameters:
+        - {name: bugId, in: query, schema: {type: string, format: uuid}}
+        - {name: requirementId, in: query, schema: {type: string, format: uuid}}
+        - {name: testCaseId, in: query, schema: {type: string, format: uuid}}
+        - {name: environmentId, in: query, description: Where the tests should run. Chosen from the source when left out, schema: {type: string, format: uuid}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Recommendations'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /regression/runs:
+    post:
+      operationId: postRegressionRuns
+      summary: "Start approved regression run"
+      description: A person has chosen the tests. Every one must be recommended, approved and written for the environment. A run for a bug needs the bug to be RESOLVED.
+      tags: [regression]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: {type: string, minLength: 8, maxLength: 128}
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/RegressionRunCreate'}}}
+      responses:
+        '202': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/TestRunAccepted'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /settings/workspace:
+    get:
+      operationId: getSettingsWorkspace
+      summary: "Workspace preferences"
+      tags: [settings]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Workspace'}}}}
+        default: {$ref: '#/components/responses/Error'}
+    patch:
+      operationId: patchSettingsWorkspace
+      summary: "Update preferences"
+      tags: [settings]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/WorkspaceChange'}}}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/Workspace'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /settings/ai:
+    get:
+      operationId: getSettingsAi
+      summary: "AI settings without secrets"
+      tags: [settings]
+      x-status: PLANNED
+      x-roles: [ADMIN]
+      responses:
+        '200': {description: Success}
+        default: {$ref: '#/components/responses/Error'}
+    patch:
+      operationId: patchSettingsAi
+      summary: "Update non-secret AI settings"
+      tags: [settings]
+      x-status: PLANNED
+      x-roles: [ADMIN]
+      responses:
+        '200': {description: Success}
+        default: {$ref: '#/components/responses/Error'}
+  /settings/ai/test-connection:
+    post:
+      operationId: postSettingsAiTestConnection
+      summary: "Test provider connection [added]"
+      tags: [settings]
+      x-status: PLANNED
+      x-roles: [ADMIN]
+      responses:
+        '200': {description: Success}
+        default: {$ref: '#/components/responses/Error'}
+  /integrations/health:
+    get:
+      operationId: getIntegrationsHealth
+      summary: "Safe integration health"
+      tags: [settings]
+      x-status: PLANNED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success}
+        default: {$ref: '#/components/responses/Error'}
+  /search:
+    get:
+      operationId: getSearch
+      summary: "Global search [added]"
+      tags: [search]
+      x-status: PLANNED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success}
+        default: {$ref: '#/components/responses/Error'}
+  /activity:
+    get:
+      operationId: getActivity
+      summary: "Recent activity [added]"
+      tags: [dashboard]
+      x-status: PLANNED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success}
+        default: {$ref: '#/components/responses/Error'}
+  /audit-events:
+    get:
+      operationId: getAuditEvents
+      summary: "Audit trail [added]"
+      tags: [audit]
+      x-status: IMPLEMENTED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER]
+      parameters:
+        - {$ref: '#/components/parameters/projectId'}
+        - {$ref: '#/components/parameters/entityId'}
+        - {$ref: '#/components/parameters/page'}
+        - {$ref: '#/components/parameters/size'}
+      responses:
+        '200': {description: Success, content: {application/json: {schema: {$ref: '#/components/schemas/AuditEventPage'}}}}
+        default: {$ref: '#/components/responses/Error'}
+  /usage:
+    get:
+      operationId: getUsage
+      summary: "Usage and limits [added]"
+      tags: [settings]
+      x-status: PLANNED
+      x-roles: [ADMIN]
+      responses:
+        '200': {description: Success}
+        default: {$ref: '#/components/responses/Error'}
+  /notifications:
+    get:
+      operationId: getNotifications
+      summary: "User notifications"
+      tags: [notifications]
+      x-status: PLANNED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success}
+        default: {$ref: '#/components/responses/Error'}
+  /notifications/{id}/read:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      operationId: postNotificationsIdRead
+      summary: "Mark read"
+      tags: [notifications]
+      x-status: PLANNED
+      x-roles: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]
+      responses:
+        '200': {description: Success}
+        default: {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    session: {type: apiKey, in: cookie, name: RG_SESSION}
+  parameters:
+    page: {name: page, in: query, schema: {type: integer, minimum: 0, default: 0}}
+    size: {name: size, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+    sort: {name: sort, in: query, description: "field or field,desc. Projects: name, projectKey, createdAt, updatedAt. Requirements: displayKey, title, createdAt, updatedAt. Default updatedAt,desc", schema: {type: string}}
+    q: {name: q, in: query, description: Text to find; wildcards have no special meaning, schema: {type: string, maxLength: 200}}
+    projectId: {name: projectId, in: query, schema: {type: string, format: uuid}}
+    entityId: {name: entityId, in: query, schema: {type: string, format: uuid}}
+    projectStatus: {name: status, in: query, schema: {type: string, enum: [ACTIVE, ARCHIVED, CONNECTION_ERROR]}}
+    environment: {name: environment, in: query, schema: {$ref: '#/components/schemas/EnvironmentName'}}
+    requirementStatus: {name: status, in: query, schema: {$ref: '#/components/schemas/RequirementStatus'}}
+    priority: {name: priority, in: query, schema: {$ref: '#/components/schemas/Priority'}}
+    updatedFrom: {name: updatedFrom, in: query, description: UTC day, schema: {type: string, format: date}}
+    updatedTo: {name: updatedTo, in: query, description: "UTC day, included", schema: {type: string, format: date}}
+  responses:
+    Error:
+      description: Standard error. Never contains stack traces, SQL, secrets or internal addresses.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ApiError'}
+  schemas:
+    ApiError:
+      type: object
+      required: [timestamp, status, code, message, fieldErrors, correlationId]
+      properties:
+        timestamp: {type: string, format: date-time}
+        status: {type: integer}
+        code: {type: string}
+        message: {type: string}
+        fieldErrors:
+          type: array
+          items:
+            type: object
+            required: [field, code, message]
+            properties:
+              field: {type: string}
+              code: {type: string}
+              message: {type: string}
+        correlationId: {type: string, format: uuid}
+    Role: {type: string, enum: [ADMIN, QA_LEAD, QA_ENGINEER, DEVELOPER, VIEWER]}
+    EnvironmentName: {type: string, enum: [DEVELOPMENT, QA, STAGING]}
+    Priority: {type: string, enum: [CRITICAL, HIGH, MEDIUM, LOW]}
+    RequirementStatus: {type: string, enum: [DRAFT, READY_FOR_GENERATION, TESTS_GENERATED, IN_REVIEW, ACCEPTED]}
+    CredentialRefs:
+      type: object
+      description: Names of secrets, never values. Only names starting with RG_ are accepted.
+      maxProperties: 20
+      propertyNames: {pattern: '^[A-Z][A-Z0-9_]{1,63}$'}
+      additionalProperties: {type: string, pattern: '^env:RG_[A-Z0-9_]{1,60}$'}
+    Credentials:
+      type: object
+      required: [email, password]
+      additionalProperties: false
+      properties:
+        email: {type: string}
+        password: {type: string, maxLength: 128, writeOnly: true}
+    PasswordChange:
+      type: object
+      required: [currentPassword, newPassword]
+      additionalProperties: false
+      properties:
+        currentPassword: {type: string, maxLength: 128, writeOnly: true}
+        newPassword: {type: string, minLength: 12, maxLength: 128, writeOnly: true}
+    WorkspaceSelection:
+      type: object
+      required: [workspaceId]
+      additionalProperties: false
+      properties:
+        workspaceId: {type: string, format: uuid}
+    Me:
+      type: object
+      description: workspace is null until a temporary password has been replaced
+      required: [user, role, mustChangePassword, workspace, workspaces]
+      additionalProperties: false
+      properties:
+        user: {$ref: '#/components/schemas/Person'}
+        role: {$ref: '#/components/schemas/Role'}
+        mustChangePassword: {type: boolean}
+        workspace: {anyOf: [{$ref: '#/components/schemas/Workspace'}, {type: 'null'}]}
+        workspaces: {type: array, items: {$ref: '#/components/schemas/WorkspaceMembership'}}
+    Person:
+      type: object
+      required: [id, email, displayName]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        email: {type: string}
+        displayName: {type: string}
+    Workspace:
+      type: object
+      required: [id, name, timezone, runTimeoutMinutes, stepTimeoutSeconds, version]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        name: {type: string}
+        timezone: {type: string}
+        runTimeoutMinutes: {type: integer}
+        stepTimeoutSeconds: {type: integer}
+        version: {type: integer}
+    WorkspaceChange:
+      type: object
+      required: [name, timezone, runTimeoutMinutes, stepTimeoutSeconds, version]
+      additionalProperties: false
+      properties:
+        name: {type: string, minLength: 3, maxLength: 80}
+        timezone: {type: string}
+        runTimeoutMinutes: {type: integer, minimum: 1, maximum: 30}
+        stepTimeoutSeconds: {type: integer, minimum: 1, maximum: 60}
+        version: {type: integer, description: The version that was opened; a newer one gives 409 STALE_UPDATE}
+    WorkspaceMembership:
+      type: object
+      required: [id, name, role]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        name: {type: string}
+        role: {$ref: '#/components/schemas/Role'}
+    Member:
+      type: object
+      required: [id, userId, displayName, email, role, status, passwordPending, lastLoginAt, temporaryPassword]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        userId: {type: string, format: uuid}
+        displayName: {type: string}
+        email: {type: string}
+        role: {$ref: '#/components/schemas/Role'}
+        status: {type: string, enum: [ACTIVE, REVOKED]}
+        passwordPending: {type: boolean}
+        lastLoginAt: {type: [string, 'null'], format: date-time}
+        temporaryPassword: {type: [string, 'null'], description: Shown once when an account is created or reset}
+    MemberInvitation:
+      type: object
+      required: [email, displayName, role]
+      additionalProperties: false
+      properties:
+        email: {type: string, maxLength: 254}
+        displayName: {type: string, minLength: 1, maxLength: 120}
+        role: {$ref: '#/components/schemas/Role'}
+    MemberChange:
+      type: object
+      additionalProperties: false
+      properties:
+        role: {$ref: '#/components/schemas/Role'}
+        status: {type: string, enum: [ACTIVE, REVOKED]}
+        resetPassword: {type: boolean}
+    RunStatus: {type: string, enum: [QUEUED, RUNNING, PASSED, FAILED, ERROR, TIMED_OUT, CANCELLED]}
+    CaseStatus: {type: string, enum: [QUEUED, RUNNING, PASSED, FAILED, ERROR, SKIPPED, TIMED_OUT, CANCELLED]}
+    TestRunCreate:
+      type: object
+      required: [projectId, environmentId, testCaseVersionIds]
+      additionalProperties: false
+      properties:
+        projectId: {type: string, format: uuid}
+        environmentId: {type: string, format: uuid}
+        testCaseVersionIds: {type: array, minItems: 1, maxItems: 50, uniqueItems: true, items: {type: string, format: uuid}, description: Approved versions of this project and environment}
+        browser: {type: string, enum: [CHROMIUM], default: CHROMIUM}
+        executionMode: {type: string, enum: [SEQUENTIAL], default: SEQUENTIAL}
+        retryCount: {type: integer, minimum: 0, maximum: 2, default: 1}
+        stepTimeoutSeconds: {type: integer, minimum: 1, maximum: 60, description: The workspace setting when left out. A step never waits longer than its own approved time}
+        overallTimeoutSeconds: {type: integer, minimum: 60, maximum: 1800, description: The workspace setting when left out}
+        captureScreenshots: {type: boolean, default: true}
+        captureTrace: {type: boolean, default: true}
+        captureConsoleNetworkSummary: {type: boolean, default: true}
+        runNote: {type: string, maxLength: 500}
+    TestRunAccepted:
+      type: object
+      description: The run is saved and waits. It has not started
+      required: [runId, displayKey, status, createdAt, detailsUrl, eventsUrl]
+      additionalProperties: false
+      properties:
+        runId: {type: string, format: uuid}
+        displayKey: {type: string}
+        status: {$ref: '#/components/schemas/RunStatus'}
+        createdAt: {type: string, format: date-time}
+        detailsUrl: {type: string}
+        eventsUrl: {type: string}
+    RunCounts:
+      type: object
+      required: [total, queued, running, passed, failed, error, timedOut, skipped, cancelled]
+      additionalProperties: false
+      properties: {total: {type: integer}, queued: {type: integer}, running: {type: integer}, passed: {type: integer}, failed: {type: integer}, error: {type: integer}, timedOut: {type: integer}, skipped: {type: integer}, cancelled: {type: integer}}
+    RunTrigger: {type: string, enum: [MANUAL, RERUN, REGRESSION]}
+    RegressionSource:
+      type: object
+      required: [type, id, displayKey]
+      additionalProperties: false
+      properties: {type: {type: string, enum: [BUG, REQUIREMENT, TEST_CASE]}, id: {type: string, format: uuid}, displayKey: {type: string}}
+    RegressionReason:
+      type: object
+      required: [code, text]
+      additionalProperties: false
+      properties:
+        code: {type: string, enum: [LINKED_TEST, SOURCE_TEST, CRITERION_CHANGED, FAILED_FIX_CHECK, SAME_CRITERION, SAME_REQUIREMENT, SHARED_TAG, SAME_INCIDENT]}
+        text: {type: string}
+    Recommendations:
+      type: object
+      required: [source, project, environment, environments, items, unrelatedApproved]
+      additionalProperties: false
+      properties:
+        source:
+          type: object
+          required: [type, id, displayKey, title, status]
+          additionalProperties: false
+          properties: {type: {type: string, enum: [BUG, REQUIREMENT, TEST_CASE]}, id: {type: string, format: uuid}, displayKey: {type: string}, title: {type: string}, status: {type: string}}
+        project: {type: object, required: [id, projectKey, name], additionalProperties: false, properties: {id: {type: string, format: uuid}, projectKey: {type: string}, name: {type: string}}}
+        environment: {$ref: '#/components/schemas/RegressionPlace'}
+        environments: {type: array, items: {$ref: '#/components/schemas/RegressionPlace'}}
+        items: {type: array, items: {$ref: '#/components/schemas/Recommendation'}}
+        unrelatedApproved: {type: integer, description: Approved tests of the project that no rule connects to the source}
+    RegressionPlace: {type: object, required: [id, name, status], additionalProperties: false, properties: {id: {type: string, format: uuid}, name: {$ref: '#/components/schemas/EnvironmentName'}, status: {type: string}}}
+    Recommendation:
+      type: object
+      required: [testCaseId, versionId, displayKey, title, versionNumber, priority, testType, requirement, reasons, suggested, blocked, warnings, lastResult, stability]
+      additionalProperties: false
+      properties:
+        testCaseId: {type: string, format: uuid}
+        versionId: {type: string, format: uuid}
+        displayKey: {type: string}
+        title: {type: string}
+        versionNumber: {type: integer}
+        priority: {$ref: '#/components/schemas/Priority'}
+        testType: {type: string}
+        requirement: {oneOf: [{type: object, required: [id, displayKey], additionalProperties: false, properties: {id: {type: string, format: uuid}, displayKey: {type: string}}}, {type: 'null'}]}
+        reasons: {type: array, minItems: 1, items: {$ref: '#/components/schemas/RegressionReason'}}
+        suggested: {type: boolean, description: A close connection and it can run. The person still chooses}
+        blocked: {oneOf: [{type: object, required: [code, message], additionalProperties: false, properties: {code: {type: string, enum: [NOT_APPROVED, ARCHIVED, WRONG_ENVIRONMENT]}, message: {type: string}}}, {type: 'null'}]}
+        warnings: {type: array, items: {type: object, required: [code, message], additionalProperties: false, properties: {code: {type: string, enum: [OLDER_REVISION, NEWER_DRAFT, UNSTABLE]}, message: {type: string}}}}
+        lastResult: {oneOf: [{type: object, required: [resultId, runId, runKey, status, buildLabel, at], additionalProperties: false, properties: {resultId: {type: string, format: uuid}, runId: {type: string, format: uuid}, runKey: {type: string}, status: {type: string}, buildLabel: {type: [string, 'null']}, at: {type: string, format: date-time}}}, {type: 'null'}]}
+        stability: {type: object, description: The last 10 ended results in this environment, required: [passed, failed, other], additionalProperties: false, properties: {passed: {type: integer}, failed: {type: integer}, other: {type: integer}}}
+    RegressionRunCreate:
+      type: object
+      description: Exactly one of bugId, requirementId and testCaseId
+      required: [environmentId, testCaseVersionIds]
+      additionalProperties: false
+      properties:
+        bugId: {type: [string, 'null'], format: uuid}
+        requirementId: {type: [string, 'null'], format: uuid}
+        testCaseId: {type: [string, 'null'], format: uuid}
+        environmentId: {type: string, format: uuid}
+        testCaseVersionIds: {type: array, minItems: 1, maxItems: 50, uniqueItems: true, items: {type: string, format: uuid}}
+        retryCount: {type: [integer, 'null'], minimum: 0, maximum: 2, description: "Default 0: a pass after a retry does not prove a fix"}
+        runNote: {type: [string, 'null'], maxLength: 500}
+    FixDecisionInput:
+      type: object
+      required: [version, runId, outcome]
+      additionalProperties: false
+      properties:
+        version: {type: integer}
+        runId: {type: string, format: uuid}
+        outcome: {type: string, enum: [VERIFIED, FAILED, UNRESOLVED]}
+        note: {type: [string, 'null'], maxLength: 900, description: "At least 10 characters, except for VERIFIED"}
+    BugFix:
+      type: object
+      required: [state, checks]
+      additionalProperties: false
+      properties:
+        state: {type: string, enum: [NOT_RESOLVED, NOT_CHECKED, CHECKING, DECISION_NEEDED, VERIFIED, FAILED, UNRESOLVED]}
+        checks:
+          type: array
+          items:
+            type: object
+            required: [run, environment, startedBy, startedAt, current, passed, total, evidence, findings, decision]
+            additionalProperties: false
+            properties:
+              run: {type: object, required: [id, displayKey, status], additionalProperties: false, properties: {id: {type: string, format: uuid}, displayKey: {type: string}, status: {$ref: '#/components/schemas/RunStatus'}}}
+              environment: {type: string}
+              startedBy: {type: string}
+              startedAt: {type: string, format: date-time}
+              current: {type: boolean, description: It checks the current resolution and not an earlier one}
+              passed: {type: integer}
+              total: {type: integer}
+              evidence: {type: [string, 'null'], enum: [PASSED, FAILED, INCONCLUSIVE, null], description: Worked out from the results. null while the run goes on}
+              findings: {type: array, items: {type: string, enum: [TESTS_FAILED, NOT_COMPLETE, PASSED_ON_RETRY, LINKED_TEST_MISSING, SAME_BUILD]}}
+              decision: {oneOf: [{type: object, required: [outcome, note, by, at], additionalProperties: false, properties: {outcome: {type: string, enum: [VERIFIED, FAILED, UNRESOLVED]}, note: {type: [string, 'null']}, by: {type: string}, at: {type: string, format: date-time}}}, {type: 'null'}]}
+    Dashboard:
+      type: object
+      required: [filter, generatedAt, projects, environments, requirements, testCases, runs, results, failures, confirmedCauses, flaky, investigationsToReview, bugs, trend, recentRuns, health]
+      additionalProperties: false
+      properties:
+        filter: {type: object, required: [projectId, environment, from, to, timezone], additionalProperties: false, properties: {projectId: {type: [string, 'null'], format: uuid}, environment: {type: [string, 'null']}, from: {type: [string, 'null'], format: date}, to: {type: [string, 'null'], format: date}, timezone: {type: string}}}
+        generatedAt: {type: string, format: date-time}
+        projects: {$ref: '#/components/schemas/CountsByName'}
+        environments: {$ref: '#/components/schemas/CountsByName'}
+        requirements: {$ref: '#/components/schemas/CountsByName'}
+        testCases: {$ref: '#/components/schemas/CountsByName'}
+        runs: {$ref: '#/components/schemas/RatedCounts'}
+        results: {$ref: '#/components/schemas/RatedCounts'}
+        failures: {type: object, description: Suggestions of the model about tests that did not pass, required: [total, categories, notClassified], additionalProperties: false, properties: {total: {type: integer}, categories: {type: array, items: {$ref: '#/components/schemas/CategoryCount'}}, notClassified: {type: integer}}}
+        confirmedCauses: {type: array, description: Causes that a person confirmed, items: {$ref: '#/components/schemas/CategoryCount'}}
+        flaky:
+          type: object
+          description: Calculated from the stored runs at every request. The latest 10 comparable results of a test, at least 5, hold passes and failures. resultId is the newest failure among them
+          required: [total, tests]
+          additionalProperties: false
+          properties:
+            total: {type: integer}
+            tests: {type: array, maxItems: 5, items: {type: object, required: [testCaseId, displayKey, title, resultId, passes, failures, comparableRuns, riskScore], additionalProperties: false, properties: {testCaseId: {type: string, format: uuid}, displayKey: {type: string}, title: {type: string}, resultId: {type: string, format: uuid}, passes: {type: integer}, failures: {type: integer}, comparableRuns: {type: integer}, riskScore: {type: number}}}}
+        investigationsToReview: {type: integer}
+        bugs: {$ref: '#/components/schemas/CountsByName'}
+        trend: {type: array, maxItems: 30, description: Ended tests by day of their run. At most the last 30 days of the period, items: {type: object, required: [day, passed, failed, error], additionalProperties: false, properties: {day: {type: string, format: date}, passed: {type: integer}, failed: {type: integer}, error: {type: integer}}}}
+        recentRuns: {type: array, maxItems: 5, items: {$ref: '#/components/schemas/TestRun'}}
+        health:
+          type: array
+          maxItems: 50
+          items:
+            type: object
+            required: [project, environment, approvedTests, runs, passed, failed, passRate, lastRun]
+            additionalProperties: false
+            properties:
+              project: {type: object, required: [id, projectKey, name], additionalProperties: false, properties: {id: {type: string, format: uuid}, projectKey: {type: string}, name: {type: string}}}
+              environment: {$ref: '#/components/schemas/RegressionPlace'}
+              approvedTests: {type: integer}
+              runs: {type: integer}
+              passed: {type: integer}
+              failed: {type: integer}
+              passRate: {type: [number, 'null']}
+              lastRun: {oneOf: [{type: object, required: [id, displayKey, status], additionalProperties: false, properties: {id: {type: string, format: uuid}, displayKey: {type: string}, status: {$ref: '#/components/schemas/RunStatus'}}}, {type: 'null'}]}
+    CountsByName: {type: object, required: [total], additionalProperties: {type: integer}}
+    RatedCounts: {type: object, required: [counts, passRate], additionalProperties: false, properties: {counts: {$ref: '#/components/schemas/CountsByName'}, passRate: {type: [number, 'null'], description: Percent of passed and failed ones. null when there are none}}}
+    CategoryCount: {type: object, required: [category, count], additionalProperties: false, properties: {category: {type: string, enum: [APPLICATION_BUG, TEST_SCRIPT_ERROR, ENVIRONMENT_FAILURE, NETWORK_FAILURE, UNKNOWN]}, count: {type: integer}}}
+    TestRun:
+      type: object
+      required: [id, displayKey, project, environment, status, errorCode, cancelRequested, counts, trigger, rerunOf, regressionFor, startedBy, queuedAt, startedAt, completedAt, durationMs]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        displayKey: {type: string, examples: [SHOP-RUN-001]}
+        project: {type: object, required: [id, projectKey, name], additionalProperties: false, properties: {id: {type: string, format: uuid}, projectKey: {type: string}, name: {type: string}}}
+        environment: {type: object, required: [id, name], additionalProperties: false, properties: {id: {type: string, format: uuid}, name: {type: string}}}
+        status: {$ref: '#/components/schemas/RunStatus'}
+        errorCode: {type: [string, 'null']}
+        cancelRequested: {type: boolean}
+        counts: {$ref: '#/components/schemas/RunCounts'}
+        trigger: {$ref: '#/components/schemas/RunTrigger'}
+        regressionFor: {oneOf: [{$ref: '#/components/schemas/RegressionSource'}, {type: 'null'}]}
+        rerunOf: {type: [object, 'null'], required: [id, displayKey], additionalProperties: false, properties: {id: {type: string, format: uuid}, displayKey: {type: string}}}
+        startedBy: {type: object, required: [id, displayName], additionalProperties: false, properties: {id: {type: string, format: uuid}, displayName: {type: string}}}
+        queuedAt: {type: string, format: date-time}
+        startedAt: {type: [string, 'null'], format: date-time}
+        completedAt: {type: [string, 'null'], format: date-time}
+        durationMs: {type: [integer, 'null']}
+    TestRunPage:
+      type: object
+      required: [items, page, size, totalItems, totalPages, counts, people]
+      additionalProperties: false
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/TestRun'}}
+        page: {type: integer}
+        size: {type: integer}
+        totalItems: {type: integer}
+        totalPages: {type: integer}
+        counts: {type: object, description: Runs by status for the same filters without the status filter, propertyNames: {$ref: '#/components/schemas/RunStatus'}, additionalProperties: {type: integer}}
+        people: {type: array, description: Everyone who started a run in this workspace, items: {type: object, required: [id, displayName], additionalProperties: false, properties: {id: {type: string, format: uuid}, displayName: {type: string}}}}
+    TestRunCase:
+      type: object
+      required: [resultId, testCaseId, testCaseVersionId, displayKey, title, versionNumber, sequence, status, attempts, passedOnRetry, failureSummary, startedAt, completedAt, durationMs]
+      additionalProperties: false
+      properties:
+        resultId: {type: string, format: uuid}
+        testCaseId: {type: string, format: uuid}
+        testCaseVersionId: {type: string, format: uuid}
+        displayKey: {type: string}
+        title: {type: string}
+        versionNumber: {type: integer}
+        sequence: {type: integer}
+        status: {$ref: '#/components/schemas/CaseStatus'}
+        attempts: {type: integer}
+        passedOnRetry: {type: boolean, description: An earlier try failed and is still recorded}
+        failureSummary: {type: [string, 'null'], description: What the first failed try showed}
+        startedAt: {type: [string, 'null'], format: date-time}
+        completedAt: {type: [string, 'null'], format: date-time}
+        durationMs: {type: [integer, 'null']}
+    TestRunDetail:
+      type: object
+      required: [summary, settings, runNote, buildLabel, environmentVersion, workerVersion, notice, cases, reasons]
+      additionalProperties: false
+      properties:
+        summary: {$ref: '#/components/schemas/TestRun'}
+        settings:
+          type: object
+          required: [browser, executionMode, retryCount, stepTimeoutSeconds, overallTimeoutSeconds, captureScreenshots, captureTrace, captureConsoleNetworkSummary]
+          additionalProperties: false
+          properties: {browser: {type: string}, executionMode: {type: string}, retryCount: {type: integer}, stepTimeoutSeconds: {type: integer}, overallTimeoutSeconds: {type: integer}, captureScreenshots: {type: boolean}, captureTrace: {type: boolean}, captureConsoleNetworkSummary: {type: boolean}}
+        runNote: {type: string}
+        buildLabel: {type: [string, 'null'], description: What the tested application said about itself}
+        environmentVersion: {type: integer}
+        workerVersion: {type: [string, 'null']}
+        notice: {type: [string, 'null'], enum: [MESSAGING_UNAVAILABLE, WAITING_FOR_WORKER, null]}
+        cases: {type: array, items: {$ref: '#/components/schemas/TestRunCase'}}
+        reasons: {type: object, description: "For a regression run: by test version, why each test was recommended", additionalProperties: {type: array, items: {$ref: '#/components/schemas/RegressionReason'}}}
+    Artifact:
+      type: object
+      required: [id, resultId, runId, attempt, type, state, scanStatus, reasonCode, stepKey, fileName, contentType, sizeBytes, sha256, createdAt]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        resultId: {type: string, format: uuid}
+        runId: {type: string, format: uuid}
+        attempt: {type: integer}
+        type: {type: string, enum: [SCREENSHOT, TRACE_ZIP, CONSOLE_LOG, NETWORK_SUMMARY]}
+        state: {type: string, enum: [STORED, DISCARDED, UPLOAD_FAILED, NOT_CAPTURED]}
+        scanStatus: {type: string, enum: [PASSED, SECRET_FOUND, SCAN_ERROR, NOT_SCANNED]}
+        reasonCode: {type: [string, 'null']}
+        stepKey: {type: [string, 'null']}
+        fileName: {type: string}
+        contentType: {type: [string, 'null']}
+        sizeBytes: {type: [integer, 'null']}
+        sha256: {type: [string, 'null']}
+        createdAt: {type: string, format: date-time}
+    FailureClassification:
+      type: object
+      description: A suggestion about the cause of a failed result. It never changes the result
+      required: [attempt, status, category, score, reason, modelVersion, signals, flakiness, requestedAt, completedAt]
+      additionalProperties: false
+      properties:
+        attempt: {type: integer, description: The try that was classified}
+        status: {type: string, enum: [PENDING, COMPLETED, FAILED]}
+        category: {type: [string, 'null'], enum: [APPLICATION_BUG, TEST_SCRIPT_ERROR, ENVIRONMENT_FAILURE, NETWORK_FAILURE, UNKNOWN, null]}
+        score: {type: [number, 'null'], minimum: 0, maximum: 1, description: A score of the model and not a calibrated probability}
+        reason: {type: [string, 'null'], description: 'SCORE_REACHED_THRESHOLD, SCORE_BELOW_THRESHOLD or UNSUPPORTED_ERROR'}
+        modelVersion: {type: [string, 'null']}
+        signals: {type: array, items: {type: string}, description: What the model was given}
+        flakiness:
+          type: [object, 'null']
+          description: A fixed rule over the history, not the model
+          required: [status, comparableRuns, passes, failures, riskScore, flaky]
+          additionalProperties: false
+          properties:
+            status: {type: string, enum: [INSUFFICIENT_HISTORY, CALCULATED]}
+            comparableRuns: {type: integer, minimum: 0, maximum: 10}
+            passes: {type: [integer, 'null']}
+            failures: {type: [integer, 'null']}
+            riskScore: {type: [number, 'null'], minimum: 0, maximum: 1}
+            flaky: {type: boolean}
+        requestedAt: {type: string, format: date-time}
+        completedAt: {type: [string, 'null'], format: date-time}
+    TestResult:
+      type: object
+      required: [result, run, attempts, classification, investigations, bugs]
+      additionalProperties: false
+      properties:
+        investigations: {type: array, description: Newest first, items: {$ref: '#/components/schemas/Follow'}}
+        bugs: {type: array, description: Newest first, items: {$ref: '#/components/schemas/Follow'}}
+        classification: {description: Empty when nothing was asked, oneOf: [{$ref: '#/components/schemas/FailureClassification'}, {type: 'null'}]}
+        result: {$ref: '#/components/schemas/TestRunCase'}
+        run: {type: object, required: [id, displayKey, status], additionalProperties: false, properties: {id: {type: string, format: uuid}, displayKey: {type: string}, status: {$ref: '#/components/schemas/RunStatus'}}}
+        attempts:
+          type: array
+          items:
+            type: object
+            required: [attempt, status, startedAt, completedAt, durationMs, errorType, errorMessage, signals, artifacts]
+            additionalProperties: false
+            properties:
+              attempt: {type: integer}
+              status: {$ref: '#/components/schemas/CaseStatus'}
+              startedAt: {type: string, format: date-time}
+              completedAt: {type: [string, 'null'], format: date-time}
+              durationMs: {type: [integer, 'null']}
+              errorType: {type: [string, 'null']}
+              errorMessage: {type: [string, 'null'], description: Known secrets are removed}
+              signals: {type: [object, 'null'], description: Counts and flags observed by the Worker}
+              artifacts: {type: array, items: {$ref: '#/components/schemas/Artifact'}}
+    StepResults:
+      type: array
+      items:
+        type: object
+        required: [attempt, stepKey, sequence, action, locator, status, startedAt, durationMs, expected, actual, errorType, errorMessage, locatorMatchCount]
+        additionalProperties: false
+        properties:
+          attempt: {type: integer}
+          stepKey: {type: string}
+          sequence: {type: integer}
+          action: {type: string}
+          locator: {type: [string, 'null']}
+          status: {$ref: '#/components/schemas/CaseStatus'}
+          startedAt: {type: string, format: date-time}
+          durationMs: {type: integer}
+          expected: {type: [string, 'null']}
+          actual: {type: [string, 'null']}
+          errorType: {type: [string, 'null']}
+          errorMessage: {type: [string, 'null']}
+          locatorMatchCount: {type: [integer, 'null']}
+    Project:
+      type: object
+      required: [id, projectKey, name, description, status, owner, environments, requirementCount, testCaseCount, latestRun, createdAt, updatedAt, archivedAt, version]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        projectKey: {type: string}
+        name: {type: string}
+        description: {type: string}
+        status: {type: string, enum: [ACTIVE, ARCHIVED, CONNECTION_ERROR]}
+        owner: {type: object, required: [id, displayName], properties: {id: {type: string, format: uuid}, displayName: {type: string}}}
+        environments: {type: array, items: {$ref: '#/components/schemas/Environment'}}
+        requirementCount: {type: integer}
+        testCaseCount: {type: integer, description: Archived tests do not count}
+        latestRun: {type: [object, 'null'], required: [id, displayKey, status, queuedAt], additionalProperties: false, properties: {id: {type: string, format: uuid}, displayKey: {type: string}, status: {$ref: '#/components/schemas/RunStatus'}, queuedAt: {type: string, format: date-time}}}
+        createdAt: {type: string, format: date-time}
+        updatedAt: {type: string, format: date-time}
+        archivedAt: {type: [string, 'null'], format: date-time}
+        version: {type: integer}
+    ProjectPage:
+      type: object
+      required: [items, page, size, totalItems, totalPages]
+      additionalProperties: false
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Project'}}
+        page: {type: integer}
+        size: {type: integer}
+        totalItems: {type: integer}
+        totalPages: {type: integer}
+    ProjectCreate:
+      type: object
+      required: [projectKey, name, initialEnvironment]
+      additionalProperties: false
+      properties:
+        projectKey: {type: string, minLength: 2, maxLength: 12, description: Stored in capitals; cannot change later}
+        name: {type: string, minLength: 3, maxLength: 80}
+        description: {type: string, maxLength: 500}
+        ownerUserId: {type: string, format: uuid}
+        initialEnvironment: {$ref: '#/components/schemas/EnvironmentCreate'}
+    ProjectChange:
+      type: object
+      description: A missing field keeps its value
+      required: [version]
+      additionalProperties: false
+      properties:
+        name: {type: string, minLength: 3, maxLength: 80}
+        description: {type: string, maxLength: 500}
+        ownerUserId: {type: string, format: uuid}
+        version: {type: integer, description: The version that was opened; a newer one gives 409 STALE_UPDATE}
+    Environment:
+      type: object
+      required: [id, projectId, name, baseUrl, allowedRoutePrefixes, healthCheckPath, browser, status, credentialRefs, configurationVersion, lastCheck, createdAt, updatedAt, version]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        projectId: {type: string, format: uuid}
+        name: {$ref: '#/components/schemas/EnvironmentName'}
+        baseUrl: {type: [string, 'null'], description: null for a VIEWER}
+        allowedRoutePrefixes: {type: array, items: {type: string}}
+        healthCheckPath: {type: [string, 'null']}
+        browser: {const: CHROMIUM}
+        status: {type: string, enum: [ACTIVE, DISABLED, CONNECTION_ERROR]}
+        credentialRefs: {anyOf: [{$ref: '#/components/schemas/CredentialRefs'}, {type: 'null'}], description: null for a VIEWER}
+        configurationVersion: {type: integer}
+        lastCheck: {anyOf: [{$ref: '#/components/schemas/WorkerTask'}, {type: 'null'}], description: null when never checked}
+        createdAt: {type: string, format: date-time}
+        updatedAt: {type: string, format: date-time}
+        version: {type: integer}
+    WorkerTask:
+      type: object
+      required: [id, type, status, diagnosticCode, buildLabel, environmentVersion, createdAt, completedAt]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        type: {type: string, enum: [CONNECTION_CHECK, DISCOVERY]}
+        status: {type: string, enum: [PENDING, SUCCEEDED, FAILED]}
+        diagnosticCode: {type: [string, 'null']}
+        buildLabel: {type: [string, 'null'], description: Never sent to an AI model}
+        environmentVersion: {type: integer}
+        createdAt: {type: string, format: date-time}
+        completedAt: {type: [string, 'null'], format: date-time}
+    Discovery:
+      type: object
+      required: [summary, outdated, pages]
+      additionalProperties: false
+      properties:
+        summary: {$ref: '#/components/schemas/DiscoverySummary'}
+        outdated: {type: boolean, description: The environment has changed since}
+        pages: {type: array, items: {$ref: '#/components/schemas/DiscoveryPage'}}
+    DiscoverySummary:
+      type: object
+      required: [id, environmentId, status, diagnosticCode, buildLabel, environmentVersion, requestedBy, createdAt, completedAt, pageCount, finishedPages, elementCount]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        environmentId: {type: string, format: uuid}
+        status: {type: string, enum: [PENDING, SUCCEEDED, PARTIAL, FAILED]}
+        diagnosticCode: {type: [string, 'null']}
+        buildLabel: {type: [string, 'null'], description: Never sent to an AI model}
+        environmentVersion: {type: integer}
+        requestedBy: {type: string}
+        createdAt: {type: string, format: date-time}
+        completedAt: {type: [string, 'null'], format: date-time}
+        pageCount: {type: integer}
+        finishedPages: {type: integer}
+        elementCount: {type: integer}
+    DiscoveryPage:
+      type: object
+      required: [part, route, stateKey, status, errorCode, elementCount]
+      additionalProperties: false
+      properties:
+        part: {type: integer}
+        route: {type: string}
+        stateKey: {type: string, description: anonymous or the journey that led here}
+        status: {type: string, enum: [SUCCEEDED, FAILED]}
+        errorCode: {type: [string, 'null'], description: With SUCCEEDED it is a notice such as ELEMENT_LIMIT_REACHED}
+        elementCount: {type: integer}
+    DiscoveredElement:
+      type: object
+      required: [id, elementKey, route, stateKey, role, accessibleName, testId, text, locator, matchCount, verification]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        elementKey: {type: string}
+        route: {type: string}
+        stateKey: {type: string}
+        role: {type: [string, 'null']}
+        accessibleName: {type: [string, 'null']}
+        testId: {type: [string, 'null']}
+        text: {type: [string, 'null'], description: Visible text of the page. Untrusted}
+        locator: {type: [object, 'null']}
+        matchCount: {type: integer}
+        verification: {type: string, enum: [VERIFIED, AMBIGUOUS, UNVERIFIED]}
+    ElementPage:
+      type: object
+      required: [items, page, size, totalItems, totalPages]
+      additionalProperties: false
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/DiscoveredElement'}}
+        page: {type: integer}
+        size: {type: integer}
+        totalItems: {type: integer}
+        totalPages: {type: integer}
+    Journey:
+      type: object
+      required: [id, environmentId, stateKey, steps, status, approvedBy, approvedAt, updatedAt, version]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        environmentId: {type: string, format: uuid}
+        stateKey: {type: string}
+        steps: {type: array, items: {type: object}, description: Steps as in discovery-journey.v1.schema.json}
+        status: {type: string, enum: [DRAFT, APPROVED]}
+        approvedBy: {type: [string, 'null']}
+        approvedAt: {type: [string, 'null'], format: date-time}
+        updatedAt: {type: string, format: date-time}
+        version: {type: integer}
+    JourneyInput:
+      type: object
+      required: [steps]
+      additionalProperties: false
+      properties:
+        stateKey: {type: string, maxLength: 40, description: Required when adding. Cannot be changed}
+        steps: {type: array, minItems: 1, maxItems: 20, items: {$ref: '#/components/schemas/JourneyStep'}}
+        version: {type: integer, description: Required when changing}
+    JourneyStep:
+      type: object
+      required: [action]
+      additionalProperties: false
+      properties:
+        action: {type: string, enum: [NAVIGATE, CLICK, FILL, SELECT_OPTION, CHECK, UNCHECK, WAIT_FOR_VISIBLE]}
+        relativePath: {type: string, maxLength: 500}
+        element: {type: object, required: [snapshotId, elementKey], additionalProperties: false, properties: {snapshotId: {type: string, format: uuid}, elementKey: {type: string}}}
+        valueRef: {type: string, description: Name of a test account reference}
+        literal: {type: string, maxLength: 2000}
+        option: {type: string, maxLength: 200}
+    JourneyApproval:
+      type: object
+      required: [version]
+      additionalProperties: false
+      properties:
+        version: {type: integer}
+    EnvironmentCreate:
+      type: object
+      required: [name, baseUrl, allowedRoutePrefixes]
+      additionalProperties: false
+      properties:
+        name: {$ref: '#/components/schemas/EnvironmentName'}
+        baseUrl: {type: string, maxLength: 300, description: Must exactly match an approved target of this installation}
+        allowedRoutePrefixes: {type: array, minItems: 1, maxItems: 20, items: {type: string, maxLength: 500}}
+        healthCheckPath: {type: string, maxLength: 500, description: Empty removes it}
+        browser: {const: CHROMIUM}
+        credentialRefs: {$ref: '#/components/schemas/CredentialRefs'}
+    EnvironmentChange:
+      type: object
+      description: A missing field keeps its value. A change to anything but status makes a new configuration version
+      required: [version]
+      additionalProperties: false
+      properties:
+        baseUrl: {type: string, maxLength: 300, description: Must exactly match an approved target of this installation}
+        allowedRoutePrefixes: {type: array, minItems: 1, maxItems: 20, items: {type: string, maxLength: 500}}
+        healthCheckPath: {type: string, maxLength: 500, description: Empty removes it}
+        credentialRefs: {$ref: '#/components/schemas/CredentialRefs'}
+        status: {type: string, enum: [ACTIVE, DISABLED]}
+        version: {type: integer, description: The version that was opened; a newer one gives 409 STALE_UPDATE}
+    ProjectRef:
+      type: object
+      required: [id, projectKey, name, status]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        projectKey: {type: string}
+        name: {type: string}
+        status: {type: string}
+    Criterion:
+      type: object
+      required: [key, description]
+      additionalProperties: false
+      properties:
+        key: {type: string, pattern: '^AC-[0-9]{2,3}$'}
+        description: {type: string}
+    CriterionInput:
+      type: object
+      required: [description]
+      additionalProperties: false
+      properties:
+        key: {type: string, description: Existing ID to keep; leave out for a new criterion}
+        description: {type: string, minLength: 5, maxLength: 1000}
+    RequirementRow:
+      type: object
+      required: [id, displayKey, title, project, status, priority, revision, criteriaCount, updatedAt]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        displayKey: {type: string}
+        title: {type: string}
+        project: {$ref: '#/components/schemas/ProjectRef'}
+        status: {$ref: '#/components/schemas/RequirementStatus'}
+        priority: {$ref: '#/components/schemas/Priority'}
+        revision: {type: integer}
+        criteriaCount: {type: integer}
+        updatedAt: {type: string, format: date-time}
+    RequirementPage:
+      type: object
+      required: [items, page, size, totalItems, totalPages]
+      additionalProperties: false
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/RequirementRow'}}
+        page: {type: integer}
+        size: {type: integer}
+        totalItems: {type: integer}
+        totalPages: {type: integer}
+    Requirement:
+      type: object
+      required: [id, displayKey, project, status, revision, title, description, priority, tags, sourceReference, acceptanceCriteria, author, createdAt, updatedAt, version]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        displayKey: {type: string}
+        project: {$ref: '#/components/schemas/ProjectRef'}
+        status: {$ref: '#/components/schemas/RequirementStatus'}
+        revision: {type: integer}
+        title: {type: string}
+        description: {type: string}
+        priority: {$ref: '#/components/schemas/Priority'}
+        tags: {type: array, items: {type: string}}
+        sourceReference: {type: [string, 'null']}
+        acceptanceCriteria: {type: array, items: {$ref: '#/components/schemas/Criterion'}}
+        author: {type: string}
+        createdAt: {type: string, format: date-time}
+        updatedAt: {type: string, format: date-time}
+        version: {type: integer}
+    RequirementCreate:
+      type: object
+      required: [projectId, title, description, acceptanceCriteria]
+      additionalProperties: false
+      properties:
+        projectId: {type: string, format: uuid}
+        title: {type: string, minLength: 5, maxLength: 120}
+        description: {type: string, minLength: 25, maxLength: 8000}
+        priority: {$ref: '#/components/schemas/Priority'}
+        tags: {type: array, maxItems: 10, items: {type: string, maxLength: 30}}
+        sourceReference: {type: string, maxLength: 500}
+        acceptanceCriteria: {type: array, minItems: 1, maxItems: 30, items: {$ref: '#/components/schemas/CriterionInput'}}
+        markReady: {type: boolean, default: false}
+    RequirementChange:
+      type: object
+      description: A missing field keeps its value. A real change makes a new revision and returns the status to DRAFT
+      required: [version]
+      additionalProperties: false
+      properties:
+        title: {type: string, minLength: 5, maxLength: 120}
+        description: {type: string, minLength: 25, maxLength: 8000}
+        priority: {$ref: '#/components/schemas/Priority'}
+        tags: {type: array, maxItems: 10, items: {type: string, maxLength: 30}}
+        sourceReference: {type: string, maxLength: 500}
+        acceptanceCriteria: {type: array, minItems: 1, maxItems: 30, items: {$ref: '#/components/schemas/CriterionInput'}}
+        markReady: {type: boolean, default: false}
+        version: {type: integer, description: The version that was opened; a newer one gives 409 STALE_UPDATE}
+    RequirementRevision:
+      type: object
+      required: [revision, title, description, priority, tags, sourceReference, acceptanceCriteria, author, createdAt]
+      additionalProperties: false
+      properties:
+        revision: {type: integer}
+        title: {type: string}
+        description: {type: string}
+        priority: {$ref: '#/components/schemas/Priority'}
+        tags: {type: array, items: {type: string}}
+        sourceReference: {type: [string, 'null']}
+        acceptanceCriteria: {type: array, items: {$ref: '#/components/schemas/Criterion'}}
+        author: {type: string}
+        createdAt: {type: string, format: date-time}
+    RequirementRevisionPage:
+      type: object
+      required: [items, page, size, totalItems, totalPages]
+      additionalProperties: false
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/RequirementRevision'}}
+        page: {type: integer}
+        size: {type: integer}
+        totalItems: {type: integer}
+        totalPages: {type: integer}
+    AuditEvent:
+      type: object
+      description: DEVELOPER sees project, environment and requirement events only
+      required: [id, entityType, entityId, action, actor, before, after, correlationId, createdAt]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        entityType: {type: string}
+        entityId: {type: string, format: uuid}
+        action: {type: string}
+        actor: {type: string}
+        before: {type: [object, 'null']}
+        after: {type: [object, 'null']}
+        correlationId: {type: string, format: uuid}
+        createdAt: {type: string, format: date-time}
+    AuditEventPage:
+      type: object
+      required: [items, page, size, totalItems, totalPages]
+      additionalProperties: false
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/AuditEvent'}}
+        page: {type: integer}
+        size: {type: integer}
+        totalItems: {type: integer}
+        totalPages: {type: integer}
+    TestType: {type: string, enum: [FUNCTIONAL, NEGATIVE, EDGE, VALIDATION, REGRESSION, EXPLORATORY]}
+    TestCaseStatus: {type: string, enum: [DRAFT, NEEDS_REVIEW, NEEDS_INPUT, APPROVED, REJECTED, ARCHIVED]}
+    GenerationRequest:
+      type: object
+      required: [requirementVersion, snapshotId, focus]
+      additionalProperties: false
+      properties:
+        requirementVersion: {type: integer, description: Must be the current revision}
+        snapshotId: {type: string, format: uuid, description: The finished discovery whose elements the tests may use}
+        focus: {type: array, minItems: 1, maxItems: 3, uniqueItems: true, items: {type: string, enum: [FUNCTIONAL, NEGATIVE, EDGE]}}
+        scenarioCount: {type: string, enum: [3_TO_5, 5_TO_8, 8_TO_12], default: 5_TO_8}
+        additionalGuidance: {type: string, maxLength: 1500, description: Sent to the model as untrusted data}
+    GenerationStarted:
+      type: object
+      required: [generationJobId, status, statusUrl]
+      additionalProperties: false
+      properties:
+        generationJobId: {type: string, format: uuid}
+        status: {const: QUEUED}
+        statusUrl: {type: string}
+    GenerationJob:
+      type: object
+      description: The AI only proposes. Nothing here is approved
+      required: [id, requirementId, requirementKey, requirementRevision, snapshotId, status, provider, model, simulated, promptVersion, focus, scenarioCount, requestedBy, errorCode, testCases, refused, calls, inputTokens, outputTokens, estimatedCostUsd, createdAt, startedAt, completedAt]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        requirementId: {type: string, format: uuid}
+        requirementKey: {type: string}
+        requirementRevision: {type: integer}
+        snapshotId: {type: string, format: uuid}
+        status: {type: string, enum: [QUEUED, RUNNING, SUCCEEDED, FAILED, CANCELLED]}
+        provider: {type: string}
+        model: {type: string}
+        simulated: {type: boolean, description: true when the answer was made up by the fake provider and no AI was used}
+        promptVersion: {type: string}
+        focus: {type: array, items: {type: string}}
+        scenarioCount: {type: string}
+        requestedBy: {type: string}
+        errorCode: {type: [string, 'null']}
+        testCases:
+          type: array
+          items:
+            type: object
+            required: [id, displayKey, title, status]
+            additionalProperties: false
+            properties:
+              id: {type: string, format: uuid}
+              displayKey: {type: string}
+              title: {type: string}
+              status: {$ref: '#/components/schemas/TestCaseStatus'}
+        refused:
+          type: array
+          description: Proposals that Core did not save
+          items: {type: object, required: [title, reason], additionalProperties: false, properties: {title: {type: string}, reason: {type: string}}}
+        calls: {type: integer}
+        inputTokens: {type: [integer, 'null']}
+        outputTokens: {type: [integer, 'null']}
+        estimatedCostUsd: {type: [number, 'null'], description: null when unknown. Simulated calls cost nothing and show null}
+        createdAt: {type: string, format: date-time}
+        startedAt: {type: [string, 'null'], format: date-time}
+        completedAt: {type: [string, 'null'], format: date-time}
+    Coverage:
+      type: object
+      required: [requirementId, revision, criteria, tests, generations, generator, hints]
+      additionalProperties: false
+      properties:
+        requirementId: {type: string, format: uuid}
+        revision: {type: integer}
+        criteria:
+          type: array
+          description: Counts only tests written for the current revision
+          items:
+            type: object
+            required: [key, description, tests, approved]
+            additionalProperties: false
+            properties: {key: {type: string}, description: {type: string}, tests: {type: integer}, approved: {type: integer}}
+        tests: {type: array, items: {$ref: '#/components/schemas/TestCaseRow'}}
+        generations: {type: array, description: The ten newest, items: {$ref: '#/components/schemas/GenerationJob'}}
+        generator:
+          type: object
+          required: [provider, model, simulated]
+          additionalProperties: false
+          properties: {provider: {type: string}, model: {type: string}, simulated: {type: boolean}}
+        hints:
+          type: array
+          description: Unclear or missing text, found by fixed rules without AI. A blocking one makes generation answer 409 REQUIREMENT_INCOMPLETE
+          items:
+            type: object
+            required: [at, code, message, blocking]
+            additionalProperties: false
+            properties:
+              at: {type: string, description: 'title, description or a criterion ID'}
+              code: {type: string, enum: [UNFINISHED, VAGUE, OPEN_WORDING, TOO_SHORT, REPEATED]}
+              message: {type: string}
+              blocking: {type: boolean}
+    RequirementRef:
+      type: object
+      required: [id, displayKey, title, revision, currentRevision]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        displayKey: {type: string}
+        title: {type: string}
+        revision: {type: integer, description: The revision this test was written for}
+        currentRevision: {type: integer}
+    TestCaseRow:
+      type: object
+      required: [id, displayKey, title, project, requirement, testType, priority, status, versionNumber, versionId, source, simulated, updatedAt, version]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        displayKey: {type: string}
+        title: {type: string}
+        project: {$ref: '#/components/schemas/ProjectRef'}
+        requirement: {oneOf: [{$ref: '#/components/schemas/RequirementRef'}, {type: 'null'}]}
+        testType: {$ref: '#/components/schemas/TestType'}
+        priority: {$ref: '#/components/schemas/Priority'}
+        status: {$ref: '#/components/schemas/TestCaseStatus'}
+        versionNumber: {type: integer}
+        versionId: {type: string, format: uuid}
+        source: {type: string, enum: [AI, MANUAL]}
+        simulated: {type: boolean, description: The first version came from the fake provider}
+        updatedAt: {type: string, format: date-time}
+        version: {type: integer, description: For changes. Send the version you opened}
+    TestCasePage:
+      type: object
+      required: [items, page, size, totalItems, totalPages]
+      additionalProperties: false
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/TestCaseRow'}}
+        page: {type: integer}
+        size: {type: integer}
+        totalItems: {type: integer}
+        totalPages: {type: integer}
+    TestCaseVersion:
+      type: object
+      required: [id, versionNumber, requirementRevision, environmentId, status, plan, questions, contentHash, createdBy, createdAt, reviewedBy, reviewedAt, reason]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        versionNumber: {type: integer}
+        requirementRevision: {type: [integer, 'null']}
+        environmentId: {type: string, format: uuid}
+        status: {$ref: '#/components/schemas/TestCaseStatus'}
+        plan: {type: object, description: As executable-plan.v1.schema.json. An open step has "unresolved" instead of a locator and cannot be approved}
+        questions: {type: array, items: {type: string}, description: Open questions and ambiguities. Approval needs an empty list}
+        contentHash: {type: string}
+        createdBy: {type: string}
+        createdAt: {type: string, format: date-time}
+        reviewedBy: {type: [string, 'null']}
+        reviewedAt: {type: [string, 'null'], format: date-time}
+        reason: {type: [string, 'null'], description: Why it was rejected}
+    TestCase:
+      type: object
+      required: [summary, current, problems, criteria]
+      additionalProperties: false
+      properties:
+        summary: {$ref: '#/components/schemas/TestCaseRow'}
+        current: {$ref: '#/components/schemas/TestCaseVersion'}
+        problems:
+          type: array
+          description: What stops approval, checked now against stored records
+          items: {type: object, required: [at, code, message], additionalProperties: false, properties: {at: {type: string}, code: {type: string}, message: {type: string}}}
+        criteria:
+          type: array
+          description: The criteria of the revision this test was written for
+          items: {$ref: '#/components/schemas/Criterion'}
+    TestCaseVersions: {type: array, items: {$ref: '#/components/schemas/TestCaseVersion'}}
+    TestCaseStep:
+      type: object
+      required: [action]
+      additionalProperties: false
+      properties:
+        action: {type: string, enum: [NAVIGATE, CLICK, FILL, SELECT_OPTION, CHECK, UNCHECK, WAIT_FOR_VISIBLE, ASSERT_VISIBLE, ASSERT_TEXT, ASSERT_URL_PATH, ASSERT_VALUE, ASSERT_COUNT, SCREENSHOT]}
+        snapshotId: {type: string, format: uuid}
+        elementRef: {type: string, description: An element key. Core looks up the stored locator. A locator cannot be sent}
+        unresolved: {type: string, maxLength: 500, description: Why no element fits yet}
+        relativePath: {type: string, maxLength: 500}
+        valueRef: {type: string}
+        literal: {type: string, maxLength: 2000}
+        option: {type: string, maxLength: 200}
+        expectedText: {type: string, maxLength: 2000}
+        matchMode: {type: string, enum: [EXACT, CONTAINS]}
+        expectedPath: {type: string, maxLength: 500}
+        expectedValue: {type: string, maxLength: 2000}
+        expectedValueRef: {type: string}
+        expectedCount: {type: integer, minimum: 0, maximum: 1000}
+        label: {type: string, maxLength: 80}
+        criterionId: {type: string}
+        timeoutSeconds: {type: integer, minimum: 1, maximum: 60, default: 15}
+    TestCaseContent:
+      type: object
+      properties: &content
+        title: {type: string, minLength: 5, maxLength: 160}
+        objective: {type: string, minLength: 10, maxLength: 2000}
+        testType: {$ref: '#/components/schemas/TestType'}
+        priority: {$ref: '#/components/schemas/Priority'}
+        criterionIds: {type: array, maxItems: 30, items: {type: string}}
+        preconditions: {type: array, maxItems: 20, items: {type: string, maxLength: 500}}
+        steps: {type: array, minItems: 1, maxItems: 30, items: {$ref: '#/components/schemas/TestCaseStep'}}
+        expectedAssertions: {type: array, minItems: 1, maxItems: 30, items: {$ref: '#/components/schemas/TestCaseStep'}}
+        questions: {type: array, maxItems: 40, items: {type: string, maxLength: 500}, description: Questions that are still open}
+        submit: {type: boolean, default: false, description: true asks for a review. false keeps a draft}
+    TestCaseCreate:
+      type: object
+      required: [projectId, environmentId, title, objective, testType, priority, steps, expectedAssertions]
+      additionalProperties: false
+      properties:
+        <<: *content
+        projectId: {type: string, format: uuid}
+        environmentId: {type: string, format: uuid}
+        requirementId: {type: string, format: uuid}
+    TestCaseEdit:
+      type: object
+      description: Replaces the content. Every change makes a new version, so an approval never covers changed content
+      required: [version, title, objective, testType, priority, steps, expectedAssertions]
+      additionalProperties: false
+      properties:
+        <<: *content
+        version: {type: integer}
+    TestCaseApproval:
+      type: object
+      required: [version]
+      additionalProperties: false
+      properties: {version: {type: integer}}
+    TestCaseRejection:
+      type: object
+      required: [version, reason]
+      additionalProperties: false
+      properties: {version: {type: integer}, reason: {type: string, minLength: 10, maxLength: 500}}
+    BulkApproval:
+      type: object
+      required: [items]
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          minItems: 1
+          maxItems: 50
+          description: All are approved, or none
+          items: {type: object, required: [testCaseId, versionId, version], additionalProperties: false, properties: {testCaseId: {type: string, format: uuid}, versionId: {type: string, format: uuid}, version: {type: integer}}}
+    BulkApproved:
+      type: object
+      required: [approved]
+      additionalProperties: false
+      properties: {approved: {type: integer}}
+    InvestigationStatus: {type: string, enum: [PENDING_CLASSIFICATION, CLASSIFIED, ANALYSIS_PENDING, READY_FOR_REVIEW, REVIEWED, DISMISSED, FAILED]}
+    FailureCategory: {type: string, enum: [APPLICATION_BUG, TEST_SCRIPT_ERROR, ENVIRONMENT_FAILURE, NETWORK_FAILURE, UNKNOWN]}
+    BugStatus: {type: string, enum: [OPEN, IN_PROGRESS, RESOLVED, CLOSED]}
+    BugLevel: {type: string, enum: [CRITICAL, HIGH, MEDIUM, LOW]}
+    Follow:
+      type: object
+      description: An investigation or a bug report that came from a result
+      required: [id, displayKey, status]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        displayKey: {type: string}
+        status: {type: string}
+    Investigation:
+      type: object
+      required: [id, displayKey, project, run, resultId, attempt, test, status, errorCode, modelCategory, modelScore, outcome, probableCategory, simulated, requestedBy, createdAt, completedAt, decision, version]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        displayKey: {type: string}
+        project: {type: object, required: [id, projectKey, name], additionalProperties: false, properties: {id: {type: string, format: uuid}, projectKey: {type: string}, name: {type: string}}}
+        run: {type: object, required: [id, displayKey], additionalProperties: false, properties: {id: {type: string, format: uuid}, displayKey: {type: string}}}
+        resultId: {type: string, format: uuid}
+        attempt: {type: integer}
+        test: {type: object, required: [id, displayKey, title, versionNumber], additionalProperties: false, properties: {id: {type: string, format: uuid}, displayKey: {type: string}, title: {type: string}, versionNumber: {type: integer}}}
+        status: {$ref: '#/components/schemas/InvestigationStatus'}
+        errorCode: {type: [string, 'null'], description: A safe code when it failed}
+        modelCategory: {oneOf: [{$ref: '#/components/schemas/FailureCategory'}, {type: 'null'}]}
+        modelScore: {type: [number, 'null'], minimum: 0, maximum: 1, description: A score of the classification model and not a probability}
+        outcome: {type: [string, 'null'], enum: [HYPOTHESES, INSUFFICIENT_EVIDENCE, null]}
+        probableCategory: {oneOf: [{$ref: '#/components/schemas/FailureCategory'}, {type: 'null'}]}
+        simulated: {type: boolean, description: True when no real AI wrote it}
+        requestedBy: {type: string}
+        createdAt: {type: string, format: date-time}
+        completedAt: {type: [string, 'null'], format: date-time}
+        decision: {oneOf: [{type: object, required: [by, at, dismissReason, causeConfirmed, category, conclusion], additionalProperties: false, properties: {by: {type: string}, at: {type: string, format: date-time}, dismissReason: {type: [string, 'null']}, causeConfirmed: {type: boolean}, category: {type: [string, 'null']}, conclusion: {type: [string, 'null']}}}, {type: 'null'}]}
+        version: {type: integer}
+    InvestigationPage:
+      type: object
+      required: [items, page, size, totalItems, totalPages, counts]
+      additionalProperties: false
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Investigation'}}
+        page: {type: integer}
+        size: {type: integer}
+        totalItems: {type: integer}
+        totalPages: {type: integer}
+        counts: {type: object, required: [awaitingReview, applicationBug, testScriptError, environmentOrNetwork, unknown], additionalProperties: false, properties: {awaitingReview: {type: integer}, applicationBug: {type: integer}, testScriptError: {type: integer}, environmentOrNetwork: {type: integer}, unknown: {type: integer}}}
+    InvestigationDetail:
+      type: object
+      description: Four kinds of statement that are never mixed - recorded facts, the suggestion of the model, hypotheses of the AI and the decision of a person
+      required: [summary, recorded, use, evidence, analysis, bug]
+      additionalProperties: false
+      properties:
+        summary: {$ref: '#/components/schemas/Investigation'}
+        recorded: {type: object, required: [resultStatus, attempts, failureSummary, environment, browser], additionalProperties: false, properties: {resultStatus: {$ref: '#/components/schemas/CaseStatus'}, attempts: {type: integer}, failureSummary: {type: [string, 'null']}, environment: {type: string}, browser: {type: string}}}
+        use: {type: object, required: [provider, model, promptVersion, calls, inputTokens, outputTokens, estimatedCostUsd], additionalProperties: false, properties: {provider: {type: string}, model: {type: string}, promptVersion: {type: string}, calls: {type: integer}, inputTokens: {type: [integer, 'null']}, outputTokens: {type: [integer, 'null']}, estimatedCostUsd: {type: [number, 'null']}}}
+        evidence: {type: array, description: The numbered list that the AI was given and word for word, items: {type: object, required: [id, kind, source, text, artifactId], additionalProperties: false, properties: {id: {type: string, pattern: '^E[0-9]{1,3}$'}, kind: {type: string}, source: {type: string, enum: [PERSON, BROWSER, RELEASEGUARD, MODEL]}, text: {type: string}, artifactId: {type: [string, 'null'], format: uuid}}}}
+        analysis: {type: [object, 'null'], description: 'See contracts/json-schema/investigation.v1.schema.json'}
+        bug: {oneOf: [{type: object, required: [id, displayKey], additionalProperties: false, properties: {id: {type: string, format: uuid}, displayKey: {type: string}}}, {type: 'null'}]}
+    InvestigationReview:
+      type: object
+      description: A confirmed cause needs a category other than UNKNOWN and a conclusion of at least 10 characters
+      required: [version, causeConfirmed]
+      additionalProperties: false
+      properties:
+        version: {type: integer}
+        causeConfirmed: {type: boolean}
+        category: {oneOf: [{$ref: '#/components/schemas/FailureCategory'}, {type: 'null'}]}
+        conclusion: {type: [string, 'null'], maxLength: 2000}
+    InvestigationDismissal:
+      type: object
+      required: [version, reason]
+      additionalProperties: false
+      properties:
+        version: {type: integer}
+        reason: {type: string, minLength: 10, maxLength: 500}
+    Bug:
+      type: object
+      required: [id, displayKey, title, project, severity, priority, status, fixDecision, assignee, test, createdBy, createdAt, updatedAt, version]
+      additionalProperties: false
+      properties:
+        id: {type: string, format: uuid}
+        displayKey: {type: string}
+        title: {type: string}
+        project: {type: object, required: [id, projectKey, name], additionalProperties: false, properties: {id: {type: string, format: uuid}, projectKey: {type: string}, name: {type: string}}}
+        severity: {$ref: '#/components/schemas/BugLevel'}
+        priority: {$ref: '#/components/schemas/BugLevel'}
+        status: {$ref: '#/components/schemas/BugStatus'}
+        fixDecision: {type: [string, 'null'], enum: [VERIFIED, UNRESOLVED, null], description: The latest decision about the current resolution}
+        assignee: {oneOf: [{type: object, required: [id, displayName], additionalProperties: false, properties: {id: {type: string, format: uuid}, displayName: {type: string}}}, {type: 'null'}]}
+        test: {oneOf: [{type: object, required: [id, displayKey, title, versionNumber], additionalProperties: false, properties: {id: {type: string, format: uuid}, displayKey: {type: string}, title: {type: string}, versionNumber: {type: [integer, 'null']}}}, {type: 'null'}]}
+        createdBy: {type: string}
+        createdAt: {type: string, format: date-time}
+        updatedAt: {type: string, format: date-time}
+        version: {type: integer}
+    BugPage:
+      type: object
+      required: [items, page, size, totalItems, totalPages, counts, people]
+      additionalProperties: false
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Bug'}}
+        page: {type: integer}
+        size: {type: integer}
+        totalItems: {type: integer}
+        totalPages: {type: integer}
+        counts: {type: object, required: [open, inProgress, resolved, highOrCritical], additionalProperties: false, properties: {open: {type: integer}, inProgress: {type: integer}, resolved: {type: integer}, highOrCritical: {type: integer}}}
+        people: {type: array, description: Everyone a bug can be assigned to, items: {type: object, required: [id, displayName], additionalProperties: false, properties: {id: {type: string, format: uuid}, displayName: {type: string}}}}
+    BugDetail:
+      type: object
+      required: [summary, observedBehaviour, expectedBehaviour, reproductionSteps, requirement, run, resultId, place, investigation, evidence, history, notes, fix]
+      additionalProperties: false
+      properties:
+        summary: {$ref: '#/components/schemas/Bug'}
+        observedBehaviour: {type: string}
+        expectedBehaviour: {type: [string, 'null']}
+        reproductionSteps: {type: array, items: {type: string}}
+        requirement: {oneOf: [{type: object, required: [id, displayKey, title], additionalProperties: false, properties: {id: {type: string, format: uuid}, displayKey: {type: string}, title: {type: string}}}, {type: 'null'}]}
+        run: {oneOf: [{type: object, required: [id, displayKey], additionalProperties: false, properties: {id: {type: string, format: uuid}, displayKey: {type: string}}}, {type: 'null'}]}
+        resultId: {type: [string, 'null'], format: uuid}
+        place: {oneOf: [{type: object, required: [environment, browser, buildLabel, configurationVersion], additionalProperties: false, properties: {environment: {type: string}, browser: {type: string}, buildLabel: {type: [string, 'null']}, configurationVersion: {type: [integer, 'null']}}}, {type: 'null'}]}
+        investigation: {oneOf: [{type: object, required: [id, displayKey, causeConfirmed, simulated], additionalProperties: false, properties: {id: {type: string, format: uuid}, displayKey: {type: string}, causeConfirmed: {type: boolean}, simulated: {type: boolean}}}, {type: 'null'}]}
+        evidence: {type: array, items: {type: object, required: [id, type, fileName, stepKey], additionalProperties: false, properties: {id: {type: string, format: uuid}, type: {type: string}, fileName: {type: string}, stepKey: {type: [string, 'null']}}}}
+        history: {type: array, items: {type: object, required: [from, to, by, at, note], additionalProperties: false, properties: {from: {oneOf: [{$ref: '#/components/schemas/BugStatus'}, {type: 'null'}]}, to: {$ref: '#/components/schemas/BugStatus'}, by: {type: string}, at: {type: string, format: date-time}, note: {type: [string, 'null']}}}}
+        notes: {type: array, items: {type: object, required: [id, by, at, text], additionalProperties: false, properties: {id: {type: string, format: uuid}, by: {type: string}, at: {type: string, format: date-time}, text: {type: string}}}}
+        fix: {$ref: '#/components/schemas/BugFix'}
+    BugInput:
+      type: object
+      description: Give projectId (and perhaps testCaseId) for a bug that no run found. Give resultId for one that came from a result. From an investigation neither is needed
+      required: [title, severity, priority, observedBehaviour, reproductionSteps]
+      additionalProperties: false
+      properties:
+        projectId: {type: [string, 'null'], format: uuid}
+        testCaseId: {type: [string, 'null'], format: uuid}
+        requirementId: {type: [string, 'null'], format: uuid, description: Only without a test or result. Otherwise it is the requirement of the test}
+        resultId: {type: [string, 'null'], format: uuid}
+        title: {type: string, minLength: 8, maxLength: 180}
+        severity: {$ref: '#/components/schemas/BugLevel'}
+        priority: {$ref: '#/components/schemas/BugLevel'}
+        observedBehaviour: {type: string, minLength: 12, maxLength: 4000}
+        expectedBehaviour: {type: [string, 'null'], minLength: 10, maxLength: 4000, description: Required for a bug with a result}
+        reproductionSteps: {type: array, minItems: 1, maxItems: 30, items: {type: string, minLength: 1, maxLength: 500}}
+        assigneeId: {type: [string, 'null'], format: uuid, description: An active member}
+        evidence: {type: [array, 'null'], maxItems: 20, description: Files of the linked run, items: {type: string, format: uuid}}
+    BugEdit:
+      type: object
+      required: [version, title, severity, priority, observedBehaviour, reproductionSteps]
+      additionalProperties: false
+      properties:
+        version: {type: integer}
+        title: {type: string, minLength: 8, maxLength: 180}
+        severity: {$ref: '#/components/schemas/BugLevel'}
+        priority: {$ref: '#/components/schemas/BugLevel'}
+        observedBehaviour: {type: string, minLength: 12, maxLength: 4000}
+        expectedBehaviour: {type: [string, 'null'], minLength: 10, maxLength: 4000, description: Required for a bug with a result}
+        reproductionSteps: {type: array, minItems: 1, maxItems: 30, items: {type: string, minLength: 1, maxLength: 500}}
+        assigneeId: {type: [string, 'null'], format: uuid, description: An active member}
+    BugTransition:
+      type: object
+      description: OPEN to IN_PROGRESS to RESOLVED to CLOSED. Back to OPEN from any. An administrator can close earlier with a reason. A reason of 10 characters is needed to resolve and to reopen
+      required: [version, status]
+      additionalProperties: false
+      properties:
+        version: {type: integer}
+        status: {$ref: '#/components/schemas/BugStatus'}
+        note: {type: [string, 'null'], maxLength: 1000}
+    BugNoteInput:
+      type: object
+      required: [text]
+      additionalProperties: false
+      properties:
+        text: {type: string, minLength: 1, maxLength: 2000}
+    BugDraft:
+      type: object
+      required: [resultId, project, run, test, title, observedBehaviour, expectedBehaviour, reproductionSteps, place, evidence]
+      additionalProperties: false
+      properties:
+        resultId: {type: string, format: uuid}
+        project: {type: object, required: [id, projectKey, name], additionalProperties: false, properties: {id: {type: string, format: uuid}, projectKey: {type: string}, name: {type: string}}}
+        run: {type: object, required: [id, displayKey], additionalProperties: false, properties: {id: {type: string, format: uuid}, displayKey: {type: string}}}
+        test: {oneOf: [{type: object, required: [id, displayKey, title, versionNumber], additionalProperties: false, properties: {id: {type: string, format: uuid}, displayKey: {type: string}, title: {type: string}, versionNumber: {type: [integer, 'null']}}}, {type: 'null'}]}
+        title: {type: string}
+        observedBehaviour: {type: string}
+        expectedBehaviour: {type: string}
+        reproductionSteps: {type: array, items: {type: string}}
+        place: {type: object, required: [environment, browser, buildLabel, configurationVersion], additionalProperties: false, properties: {environment: {type: string}, browser: {type: string}, buildLabel: {type: [string, 'null']}, configurationVersion: {type: [integer, 'null']}}}
+        evidence: {type: array, items: {type: object, required: [id, type, fileName, stepKey], additionalProperties: false, properties: {id: {type: string, format: uuid}, type: {type: string}, fileName: {type: string}, stepKey: {type: [string, 'null']}}}}

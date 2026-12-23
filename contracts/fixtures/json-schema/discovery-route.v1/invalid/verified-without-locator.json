@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "00000000-0000-4000-8000-000000000009",
+  "route": "/login",
+  "status": "SUCCEEDED",
+  "elements": [
+    {
+      "elementKey": "EL-014",
+      "route": "/login",
+      "stateKey": "anonymous",
+      "role": "button",
+      "accessibleName": "Sign in",
+      "testId": "login-submit",
+      "matchCount": 1,
+      "verification": "VERIFIED"
+    }
+  ],
+  "stateKey": "anonymous"
+}

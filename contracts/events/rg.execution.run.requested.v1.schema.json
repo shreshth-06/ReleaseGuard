@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://releaseguard.local/contracts/events/rg.execution.run.requested.v1.schema.json",
+  "title": "EXECUTION_RUN_REQUESTED",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://releaseguard.local/contracts/events/envelope.v1.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "EXECUTION_RUN_REQUESTED"
+    },
+    "producer": {
+      "enum": [
+        "core-service"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runId",
+        "executionId",
+        "projectId",
+        "environment",
+        "browser",
+        "executionMode",
+        "retryCount",
+        "stepTimeoutSeconds",
+        "overallTimeoutSeconds",
+        "captureScreenshots",
+        "captureTrace",
+        "captureConsoleNetworkSummary",
+        "testCases",
+        "signature"
+      ],
+      "properties": {
+        "runId": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+        },
+        "executionId": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+        },
+        "projectId": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+        },
+        "environment": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/environmentSnapshot"
+        },
+        "browser": {
+          "const": "CHROMIUM"
+        },
+        "executionMode": {
+          "const": "SEQUENTIAL"
+        },
+        "retryCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "stepTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "overallTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 1800
+        },
+        "captureScreenshots": {
+          "type": "boolean"
+        },
+        "captureTrace": {
+          "type": "boolean"
+        },
+        "captureConsoleNetworkSummary": {
+          "type": "boolean"
+        },
+        "testCases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "testCaseId",
+              "testCaseVersionId",
+              "planSchemaVersion",
+              "plan",
+              "contentHash",
+              "approval"
+            ],
+            "properties": {
+              "testCaseId": {
+                "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+              },
+              "testCaseVersionId": {
+                "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+              },
+              "planSchemaVersion": {
+                "const": 1
+              },
+              "plan": {
+                "$ref": "https://releaseguard.local/contracts/json-schema/executable-plan.v1.schema.json"
+              },
+              "contentHash": {
+                "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/sha256"
+              },
+              "approval": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "approvedBy",
+                  "approvedAt"
+                ],
+                "properties": {
+                  "approvedBy": {
+                    "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+                  },
+                  "approvedAt": {
+                    "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/timestamp"
+                  }
+                }
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 50
+        },
+        "signature": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/signature"
+        }
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

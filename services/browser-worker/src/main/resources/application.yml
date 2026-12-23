@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: browser-worker
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9094}
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+        max.block.ms: 5000
+    consumer:
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      max-poll-records: 1
+      properties:
+        max.poll.interval.ms: 600000
+    properties:
+      allow.auto.create.topics: false
+server:
+  address: 127.0.0.1
+  port: 8081
+  shutdown: graceful
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState,kafka
+releaseguard:
+  signing-public-key-file: ${SIGNING_PUBLIC_KEY_FILE:}
+  evidence:
+    endpoint: ${S3_ENDPOINT:http://localhost:8333}
+    bucket: ${S3_BUCKET:releaseguard-artifacts}
+    access-key: ${S3_WORKER_ACCESS_KEY:}
+    secret-key: ${S3_WORKER_SECRET_KEY:}
+  allowed-targets: ${ALLOWED_TARGETS:}
+  internal-target-hosts: ${INTERNAL_TARGET_HOSTS:}
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [browser-worker] [%X{correlationId:-}] %logger{36} : %msg%n"

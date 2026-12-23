@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "title": "Recalculate the total when quantity changes",
+  "objective": "Verify that three items at ₹2,500 cost ₹7,500.",
+  "testType": "FUNCTIONAL",
+  "priority": "HIGH",
+  "criterionIds": [],
+  "preconditions": [
+    "The browser starts with no cart and no session."
+  ],
+  "dataRequirements": [],
+  "steps": [
+    {
+      "stepKey": "S1",
+      "timeoutSeconds": 5,
+      "action": "NAVIGATE",
+      "relativePath": "/products"
+    },
+    {
+      "stepKey": "S2",
+      "timeoutSeconds": 5,
+      "action": "CLICK",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "button",
+        "value": "Add Trail Backpack to cart",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S3",
+      "timeoutSeconds": 5,
+      "action": "WAIT_FOR_VISIBLE",
+      "locator": {
+        "strategy": "TEXT",
+        "value": "Trail Backpack added to cart.",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S4",
+      "timeoutSeconds": 5,
+      "action": "CLICK",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "link",
+        "value": "Cart",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S5",
+      "timeoutSeconds": 5,
+      "action": "SELECT_OPTION",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Quantity for Trail Backpack",
+        "exact": true,
+        "unique": true
+      },
+      "option": {
+        "by": "VALUE",
+        "value": "3"
+      }
+    }
+  ],
+  "expectedAssertions": [
+    {
+      "stepKey": "A1",
+      "timeoutSeconds": 5,
+      "action": "ASSERT_TEXT",
+      "locator": {
+        "strategy": "TEST_ID",
+        "value": "total",
+        "exact": true,
+        "unique": true
+      },
+      "expectedText": "₹7,500",
+      "matchMode": "EXACT"
+    },
+    {
+      "stepKey": "A2",
+      "timeoutSeconds": 5,
+      "action": "ASSERT_VALUE",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Quantity for Trail Backpack",
+        "exact": true,
+        "unique": true
+      },
+      "expectedValue": "3"
+    }
+  ]
+}

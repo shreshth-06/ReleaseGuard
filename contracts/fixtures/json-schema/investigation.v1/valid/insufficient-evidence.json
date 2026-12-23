@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "outcome": "INSUFFICIENT_EVIDENCE",
+  "summary": "The evidence does not show why the check did not pass.",
+  "summaryEvidenceIds": [
+    "E1"
+  ],
+  "observedFacts": [
+    {
+      "text": "The form submit completed.",
+      "evidenceIds": [
+        "E1"
+      ]
+    }
+  ],
+  "probableCategory": "UNKNOWN",
+  "hypotheses": [],
+  "recommendedChecks": [
+    "Inspect the validation rule."
+  ],
+  "limitations": [
+    "A hypothesis, not a confirmed cause."
+  ],
+  "draftBug": null,
+  "regressionSuggestions": []
+}

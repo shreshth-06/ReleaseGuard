@@ -1,0 +1,15 @@
+{
+  "status": 429,
+  "headers": {
+    "x-request-id": "req_synthetic"
+  },
+  "delaySeconds": 0,
+  "body": {
+    "error": {
+      "message": "You exceeded your current quota.",
+      "type": "insufficient_quota",
+      "param": null,
+      "code": "insufficient_quota"
+    }
+  }
+}

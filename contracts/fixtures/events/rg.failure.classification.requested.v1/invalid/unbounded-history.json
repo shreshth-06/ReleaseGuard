@@ -1,0 +1,86 @@
+{
+  "eventId": "00000000-0000-4000-8000-000000000001",
+  "eventType": "FAILURE_CLASSIFICATION_REQUESTED",
+  "schemaVersion": 1,
+  "occurredAt": "2026-12-19T12:00:00Z",
+  "producer": "core-service",
+  "correlationId": "00000000-0000-4000-8000-000000000002",
+  "causationId": null,
+  "workspaceId": "00000000-0000-4000-8000-000000000003",
+  "idempotencyKey": "00000000-0000-4000-8000-000000000099",
+  "payload": {
+    "resultId": "00000000-0000-4000-8000-000000000013",
+    "runId": "00000000-0000-4000-8000-000000000006",
+    "attempt": 1,
+    "failure": {
+      "failedAction": "ASSERT_TEXT",
+      "errorType": "ASSERTION_MISMATCH",
+      "errorMessageRedacted": "expected '$90.00' but was '$81.00'",
+      "locatorMatchCount": 1,
+      "timeout": false,
+      "networkFailure": false,
+      "httpStatusCounts": {
+        "2xx": 14
+      },
+      "consoleErrorCount": 0,
+      "durationMs": 4210
+    },
+    "history": [
+      {
+        "outcome": "PASSED",
+        "browser": "CHROMIUM",
+        "environmentVersion": 3
+      },
+      {
+        "outcome": "PASSED",
+        "browser": "CHROMIUM",
+        "environmentVersion": 3
+      },
+      {
+        "outcome": "PASSED",
+        "browser": "CHROMIUM",
+        "environmentVersion": 3
+      },
+      {
+        "outcome": "PASSED",
+        "browser": "CHROMIUM",
+        "environmentVersion": 3
+      },
+      {
+        "outcome": "PASSED",
+        "browser": "CHROMIUM",
+        "environmentVersion": 3
+      },
+      {
+        "outcome": "PASSED",
+        "browser": "CHROMIUM",
+        "environmentVersion": 3
+      },
+      {
+        "outcome": "PASSED",
+        "browser": "CHROMIUM",
+        "environmentVersion": 3
+      },
+      {
+        "outcome": "PASSED",
+        "browser": "CHROMIUM",
+        "environmentVersion": 3
+      },
+      {
+        "outcome": "PASSED",
+        "browser": "CHROMIUM",
+        "environmentVersion": 3
+      },
+      {
+        "outcome": "PASSED",
+        "browser": "CHROMIUM",
+        "environmentVersion": 3
+      },
+      {
+        "outcome": "PASSED",
+        "browser": "CHROMIUM",
+        "environmentVersion": 3
+      }
+    ]
+  }
+}

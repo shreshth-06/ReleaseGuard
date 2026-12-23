@@ -1,0 +1,65 @@
+{
+  "eventId": "00000000-0000-4000-8000-000000000001",
+  "eventType": "SOMETHING_ELSE_HAPPENED",
+  "schemaVersion": 1,
+  "occurredAt": "2026-12-19T12:00:00Z",
+  "producer": "browser-worker",
+  "correlationId": "00000000-0000-4000-8000-000000000002",
+  "causationId": null,
+  "workspaceId": "00000000-0000-4000-8000-000000000003",
+  "idempotencyKey": "00000000-0000-4000-8000-000000000099",
+  "payload": {
+    "runId": "00000000-0000-4000-8000-000000000006",
+    "executionId": "00000000-0000-4000-8000-000000000007",
+    "testCaseId": "00000000-0000-4000-8000-000000000010",
+    "testCaseVersionId": "00000000-0000-4000-8000-000000000011",
+    "attempt": 1,
+    "status": "FAILED",
+    "startedAt": "2026-12-19T12:00:00Z",
+    "completedAt": "2026-12-19T12:00:00Z",
+    "durationMs": 4210,
+    "steps": [
+      {
+        "stepKey": "S1",
+        "sequence": 1,
+        "action": "NAVIGATE",
+        "status": "PASSED",
+        "startedAt": "2026-12-19T12:00:00Z",
+        "durationMs": 120
+      }
+    ],
+    "artifacts": [
+      {
+        "artifactId": "00000000-0000-4000-8000-000000000020",
+        "type": "SCREENSHOT",
+        "state": "STORED",
+        "scanStatus": "PASSED",
+        "objectKey": "ws/run/case/1/final.png",
+        "contentType": "image/png",
+        "sizeBytes": 2048,
+        "sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "artifactId": "00000000-0000-4000-8000-000000000021",
+        "type": "TRACE_ZIP",
+        "state": "DISCARDED",
+        "scanStatus": "SECRET_FOUND",
+        "reasonCode": "SECRET_FOUND"
+      }
+    ],
+    "workerVersion": "0.1.0",
+    "failure": {
+      "failedAction": "ASSERT_TEXT",
+      "errorType": "ASSERTION_MISMATCH",
+      "errorMessageRedacted": "expected '$90.00' but was '$81.00'",
+      "locatorMatchCount": 1,
+      "timeout": false,
+      "networkFailure": false,
+      "httpStatusCounts": {
+        "2xx": 14
+      },
+      "consoleErrorCount": 0,
+      "durationMs": 4210
+    }
+  }
+}

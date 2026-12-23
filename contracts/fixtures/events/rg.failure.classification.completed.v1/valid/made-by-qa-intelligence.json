@@ -1,0 +1,42 @@
+{
+  "eventId": "cf8ff27f-8ec9-4e18-8bb8-cea0998680c0",
+  "eventType": "FAILURE_CLASSIFICATION_COMPLETED",
+  "schemaVersion": 1,
+  "occurredAt": "2026-12-20T13:38:37.376Z",
+  "producer": "qa-intelligence",
+  "correlationId": "7b53e00b-6894-4b70-9a11-15fead0e62d1",
+  "causationId": "248c5b22-5549-44c2-82df-8b91e77fcb10",
+  "workspaceId": "b13f63fa-d22f-488c-9b6f-0301a595a0ef",
+  "idempotencyKey": "0b753746-8388-5204-abe3-f87b74e2b326",
+  "payload": {
+    "classificationId": "0b753746-8388-5204-abe3-f87b74e2b326",
+    "resultId": "e5e69db5-530f-4a70-87fd-02bc0f1ab49b",
+    "attempt": 1,
+    "category": "TEST_SCRIPT_ERROR",
+    "classificationSource": "ML",
+    "modelVersion": "failure-classifier-1.0.0-9024375b",
+    "score": 0.94932,
+    "scoreType": "MODEL_CONFIDENCE_NOT_CALIBRATED_PROBABILITY",
+    "isLowConfidence": false,
+    "signals": [
+      "Action: ASSERT_TEXT",
+      "Error: ASSERTION_MISMATCH",
+      "Matching elements: 1",
+      "Answers with status 2xx: 5",
+      "Console errors: 0"
+    ],
+    "featureSummary": {
+      "featureVersion": "features-2",
+      "threshold": 0.65,
+      "reason": "SCORE_REACHED_THRESHOLD",
+      "comparablePasses": 5,
+      "comparableFailures": 2
+    },
+    "createdAt": "2026-12-20T13:38:37.376Z",
+    "flakyRisk": {
+      "status": "CALCULATED",
+      "comparableRuns": 7,
+      "riskScore": 0.54
+    }
+  }
+}

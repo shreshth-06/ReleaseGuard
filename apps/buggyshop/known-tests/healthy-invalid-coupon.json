@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "title": "Refuse an unknown coupon",
+  "objective": "Verify that an unknown coupon shows an error and leaves the total unchanged.",
+  "testType": "NEGATIVE",
+  "priority": "HIGH",
+  "criterionIds": [],
+  "preconditions": [
+    "The browser starts with no cart and no session."
+  ],
+  "dataRequirements": [],
+  "steps": [
+    {
+      "stepKey": "S1",
+      "timeoutSeconds": 5,
+      "action": "NAVIGATE",
+      "relativePath": "/products"
+    },
+    {
+      "stepKey": "S2",
+      "timeoutSeconds": 5,
+      "action": "CLICK",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "button",
+        "value": "Add Trail Backpack to cart",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S3",
+      "timeoutSeconds": 5,
+      "action": "WAIT_FOR_VISIBLE",
+      "locator": {
+        "strategy": "TEXT",
+        "value": "Trail Backpack added to cart.",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S4",
+      "timeoutSeconds": 5,
+      "action": "CLICK",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "link",
+        "value": "Cart",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S5",
+      "timeoutSeconds": 5,
+      "action": "FILL",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Coupon code",
+        "exact": true,
+        "unique": true
+      },
+      "literal": "SAVE99"
+    },
+    {
+      "stepKey": "S6",
+      "timeoutSeconds": 5,
+      "action": "CLICK",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "button",
+        "value": "Apply coupon",
+        "exact": true,
+        "unique": true
+      }
+    }
+  ],
+  "expectedAssertions": [
+    {
+      "stepKey": "A1",
+      "timeoutSeconds": 5,
+      "action": "ASSERT_VISIBLE",
+      "locator": {
+        "strategy": "TEXT",
+        "value": "This coupon is not valid.",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "A2",
+      "timeoutSeconds": 5,
+      "action": "ASSERT_TEXT",
+      "locator": {
+        "strategy": "TEST_ID",
+        "value": "total",
+        "exact": true,
+        "unique": true
+      },
+      "expectedText": "₹2,500",
+      "matchMode": "EXACT"
+    },
+    {
+      "stepKey": "A3",
+      "timeoutSeconds": 5,
+      "action": "ASSERT_COUNT",
+      "locator": {
+        "strategy": "TEST_ID",
+        "value": "discount",
+        "exact": true,
+        "unique": true
+      },
+      "expectedCount": 0
+    }
+  ]
+}

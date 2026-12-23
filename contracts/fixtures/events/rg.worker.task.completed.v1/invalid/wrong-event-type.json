@@ -1,0 +1,44 @@
+{
+  "eventId": "00000000-0000-4000-8000-000000000001",
+  "eventType": "SOMETHING_ELSE_HAPPENED",
+  "schemaVersion": 1,
+  "occurredAt": "2026-12-19T12:00:00Z",
+  "producer": "browser-worker",
+  "correlationId": "00000000-0000-4000-8000-000000000002",
+  "causationId": null,
+  "workspaceId": "00000000-0000-4000-8000-000000000003",
+  "idempotencyKey": "00000000-0000-4000-8000-000000000099",
+  "payload": {
+    "taskId": "00000000-0000-4000-8000-000000000015",
+    "type": "DISCOVERY",
+    "status": "SUCCEEDED",
+    "part": 1,
+    "partCount": 5,
+    "route": {
+      "schemaVersion": 1,
+      "snapshotId": "00000000-0000-4000-8000-000000000009",
+      "route": "/login",
+      "status": "SUCCEEDED",
+      "elements": [
+        {
+          "elementKey": "EL-014",
+          "route": "/login",
+          "stateKey": "anonymous",
+          "role": "button",
+          "accessibleName": "Sign in",
+          "testId": "login-submit",
+          "locator": {
+            "strategy": "ROLE",
+            "role": "button",
+            "value": "Sign in",
+            "exact": true
+          },
+          "matchCount": 1,
+          "verification": "VERIFIED"
+        }
+      ],
+      "stateKey": "anonymous"
+    },
+    "workerId": "worker-1"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://releaseguard.local/contracts/events/rg.failure.classification.requested.v1.schema.json",
+  "title": "FAILURE_CLASSIFICATION_REQUESTED",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://releaseguard.local/contracts/events/envelope.v1.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "FAILURE_CLASSIFICATION_REQUESTED"
+    },
+    "producer": {
+      "enum": [
+        "core-service"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resultId",
+        "runId",
+        "attempt",
+        "failure",
+        "history"
+      ],
+      "properties": {
+        "resultId": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+        },
+        "runId": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "failure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "failedAction",
+            "errorType",
+            "errorMessageRedacted",
+            "timeout",
+            "networkFailure",
+            "httpStatusCounts",
+            "consoleErrorCount",
+            "durationMs"
+          ],
+          "properties": {
+            "failedAction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "errorType": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "errorMessageRedacted": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 2000
+            },
+            "timeout": {
+              "type": "boolean"
+            },
+            "networkFailure": {
+              "type": "boolean"
+            },
+            "httpStatusCounts": {
+              "type": "object",
+              "propertyNames": {
+                "pattern": "^[1-5]xx$"
+              },
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "consoleErrorCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "durationMs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "locatorMatchCount": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "history": {
+          "type": "array",
+          "description": "Runs comparable with this one, newest first. This one is included when its outcome is PASSED, FAILED or TIMED_OUT.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "outcome",
+              "browser",
+              "environmentVersion"
+            ],
+            "properties": {
+              "outcome": {
+                "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/caseStatus"
+              },
+              "browser": {
+                "const": "CHROMIUM"
+              },
+              "environmentVersion": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "buildLabel": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 10
+        }
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

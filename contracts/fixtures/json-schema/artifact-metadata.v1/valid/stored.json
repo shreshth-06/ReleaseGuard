@@ -1,0 +1,10 @@
+{
+  "artifactId": "00000000-0000-4000-8000-000000000020",
+  "type": "SCREENSHOT",
+  "state": "STORED",
+  "scanStatus": "PASSED",
+  "objectKey": "ws/run/case/1/final.png",
+  "contentType": "image/png",
+  "sizeBytes": 2048,
+  "sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

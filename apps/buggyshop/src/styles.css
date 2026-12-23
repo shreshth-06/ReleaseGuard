@@ -1,0 +1,68 @@
+:root {
+  --ink: #23302a;
+  --muted: #55645c;
+  --line: #d5ddd8;
+  --green: #1d6b4a;
+  --saffron: #b4540a;
+  --red: #a3282f;
+  font-family: ui-rounded, 'SF Pro Rounded', -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: #f6f7f3;
+  line-height: 1.5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+:focus-visible { outline: 3px solid #e08a1e; outline-offset: 2px; }
+a { color: var(--green); }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 14px 28px; background: #fff; border-bottom: 3px solid var(--green); }
+header nav, .account { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+header a { text-decoration: none; font-weight: 600; }
+header a.active { text-decoration: underline; text-underline-offset: 5px; }
+.account { margin-left: auto; }
+.brand { font-size: 1.35rem; font-weight: 800; color: var(--ink); }
+.count { color: var(--muted); font-size: 0.875rem; }
+main { max-width: 1120px; margin: 0 auto; padding: 24px 28px 48px; }
+footer { padding: 16px 28px; color: var(--muted); font-size: 0.875rem; border-top: 1px solid var(--line); }
+h1 { margin: 0 0 18px; }
+.narrow { max-width: 400px; }
+form { display: grid; gap: 8px; align-content: start; }
+label { font-weight: 600; }
+input, textarea, select { font: inherit; color: inherit; padding: 9px 11px; border: 1px solid #7d8c84; border-radius: 8px; background: #fff; }
+input[aria-invalid='true'], textarea[aria-invalid='true'] { border-color: var(--red); border-width: 2px; }
+button, .button { display: inline-block; justify-self: start; font: inherit; font-weight: 600; padding: 9px 16px; border: 1px solid var(--green); border-radius: 8px; background: var(--green); color: #fff; text-decoration: none; cursor: pointer; }
+button:hover, .button:hover { background: #145238; }
+button:disabled { background: #e4e9e6; border-color: var(--line); color: var(--muted); cursor: default; }
+button.plain { background: none; color: var(--green); padding: 4px 8px; }
+.search { grid-template-columns: 1fr auto; }
+.search label { grid-column: 1 / -1; }
+.status { min-height: 1.5em; margin: 10px 0; color: var(--green); font-weight: 600; }
+[role='alert'] { margin: 4px 0; color: var(--red); font-weight: 600; }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; overflow: hidden; box-shadow: 0 1px 3px rgb(35 48 42 / 8%); }
+.card button { margin-top: auto; }
+.picture { display: block; }
+.card .picture { width: calc(100% + 36px); height: 190px; margin: -18px -18px 16px; }
+th .picture { display: inline-block; width: 76px; height: 52px; margin-right: 14px; border-radius: 8px; vertical-align: middle; }
+.card h2 { margin: 0; font-size: 1.15rem; }
+.card h2 a { color: var(--ink); text-decoration: none; }
+.card h2 a:hover { text-decoration: underline; }
+.card p { margin: 6px 0; color: var(--muted); }
+.card .price { color: var(--ink); font-weight: 800; font-size: 1.35rem; margin: 2px 0 14px; }
+.card .category { color: var(--saffron); font-size: 0.875rem; font-weight: 600; }
+.card .status { color: var(--green); }
+.detail { max-width: 620px; }
+.detail .picture { height: 340px; }
+.detail button { margin-top: 8px; }
+.pages { display: flex; align-items: center; gap: 14px; margin-top: 20px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: 11px; border-bottom: 1px solid var(--line); }
+.summary { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 24px 0; align-items: start; }
+.check { font-weight: 400; }
+.totals { display: grid; grid-template-columns: 1fr auto; gap: 8px 20px; margin: 0; padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.totals dd { margin: 0; text-align: right; }
+.totals dt:last-of-type, .totals dd:last-of-type { font-weight: 800; border-top: 1px solid var(--line); padding-top: 8px; }
+@media (max-width: 600px) {
+  header, main, footer { padding-left: 16px; padding-right: 16px; }
+  .account { margin-left: 0; }
+  table { display: block; overflow-x: auto; }
+}

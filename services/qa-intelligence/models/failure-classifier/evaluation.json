@@ -1,0 +1,691 @@
+{
+  "modelVersion": "failure-classifier-1.0.0-9024375b",
+  "datasetVersion": "failures-2",
+  "datasetSha256": "sha256:9024375b694a6da5e0b53ca419c9ac644a17e6fef4ddff5714f091fffd449693",
+  "featureVersion": "features-2",
+  "seed": 20261220,
+  "candidatesMacroF1OnValidation": {
+    "Logistic Regression, penalty 10, facts": 0.473,
+    "Logistic Regression, penalty 10, facts and text": 0.474,
+    "Logistic Regression, penalty 1, facts": 0.491,
+    "Logistic Regression, penalty 1, facts and text": 0.481,
+    "Logistic Regression, penalty 0.1, facts": 0.518,
+    "Logistic Regression, penalty 0.1, facts and text": 0.546,
+    "Random Forest, 300 trees, leaf 1, facts and text": 0.536,
+    "Random Forest, 300 trees, leaf 3, facts and text": 0.472,
+    "Random Forest, 300 trees, leaf 5, facts and text": 0.365
+  },
+  "selected": "Logistic Regression, penalty 0.1, facts and text",
+  "threshold": 0.65,
+  "validation": {
+    "model": {
+      "rows": 109,
+      "perCategory": {
+        "APPLICATION_BUG": {
+          "precision": 0.412,
+          "recall": 0.269,
+          "f1": 0.326,
+          "rows": 26
+        },
+        "ENVIRONMENT_FAILURE": {
+          "precision": 0.571,
+          "recall": 0.2,
+          "f1": 0.296,
+          "rows": 20
+        },
+        "NETWORK_FAILURE": {
+          "precision": 0.833,
+          "recall": 0.833,
+          "f1": 0.833,
+          "rows": 30
+        },
+        "TEST_SCRIPT_ERROR": {
+          "precision": 0.143,
+          "recall": 0.03,
+          "f1": 0.05,
+          "rows": 33
+        }
+      },
+      "macroF1": 0.376,
+      "weightedF1": 0.377,
+      "unknownRate": 0.44,
+      "rightWhenAnswered": 0.607,
+      "confusion": {
+        "APPLICATION_BUG": {
+          "APPLICATION_BUG": 7,
+          "ENVIRONMENT_FAILURE": 3,
+          "NETWORK_FAILURE": 5,
+          "TEST_SCRIPT_ERROR": 3,
+          "UNKNOWN": 8
+        },
+        "ENVIRONMENT_FAILURE": {
+          "APPLICATION_BUG": 0,
+          "ENVIRONMENT_FAILURE": 4,
+          "NETWORK_FAILURE": 0,
+          "TEST_SCRIPT_ERROR": 1,
+          "UNKNOWN": 15
+        },
+        "NETWORK_FAILURE": {
+          "APPLICATION_BUG": 0,
+          "ENVIRONMENT_FAILURE": 0,
+          "NETWORK_FAILURE": 25,
+          "TEST_SCRIPT_ERROR": 2,
+          "UNKNOWN": 3
+        },
+        "TEST_SCRIPT_ERROR": {
+          "APPLICATION_BUG": 10,
+          "ENVIRONMENT_FAILURE": 0,
+          "NETWORK_FAILURE": 0,
+          "TEST_SCRIPT_ERROR": 1,
+          "UNKNOWN": 22
+        }
+      }
+    },
+    "modelWithoutUnknown": {
+      "rows": 109,
+      "perCategory": {
+        "APPLICATION_BUG": {
+          "precision": 0.333,
+          "recall": 0.385,
+          "f1": 0.357,
+          "rows": 26
+        },
+        "ENVIRONMENT_FAILURE": {
+          "precision": 0.667,
+          "recall": 0.6,
+          "f1": 0.632,
+          "rows": 20
+        },
+        "NETWORK_FAILURE": {
+          "precision": 0.778,
+          "recall": 0.933,
+          "f1": 0.848,
+          "rows": 30
+        },
+        "TEST_SCRIPT_ERROR": {
+          "precision": 0.4,
+          "recall": 0.303,
+          "f1": 0.345,
+          "rows": 33
+        }
+      },
+      "macroF1": 0.546,
+      "weightedF1": 0.539,
+      "unknownRate": 0.0,
+      "rightWhenAnswered": 0.55,
+      "confusion": {
+        "APPLICATION_BUG": {
+          "APPLICATION_BUG": 10,
+          "ENVIRONMENT_FAILURE": 3,
+          "NETWORK_FAILURE": 5,
+          "TEST_SCRIPT_ERROR": 8,
+          "UNKNOWN": 0
+        },
+        "ENVIRONMENT_FAILURE": {
+          "APPLICATION_BUG": 2,
+          "ENVIRONMENT_FAILURE": 12,
+          "NETWORK_FAILURE": 1,
+          "TEST_SCRIPT_ERROR": 5,
+          "UNKNOWN": 0
+        },
+        "NETWORK_FAILURE": {
+          "APPLICATION_BUG": 0,
+          "ENVIRONMENT_FAILURE": 0,
+          "NETWORK_FAILURE": 28,
+          "TEST_SCRIPT_ERROR": 2,
+          "UNKNOWN": 0
+        },
+        "TEST_SCRIPT_ERROR": {
+          "APPLICATION_BUG": 18,
+          "ENVIRONMENT_FAILURE": 3,
+          "NETWORK_FAILURE": 2,
+          "TEST_SCRIPT_ERROR": 10,
+          "UNKNOWN": 0
+        }
+      }
+    },
+    "baselineMajority": {
+      "rows": 109,
+      "perCategory": {
+        "APPLICATION_BUG": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "rows": 26
+        },
+        "ENVIRONMENT_FAILURE": {
+          "precision": 0.183,
+          "recall": 1.0,
+          "f1": 0.31,
+          "rows": 20
+        },
+        "NETWORK_FAILURE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "rows": 30
+        },
+        "TEST_SCRIPT_ERROR": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "rows": 33
+        }
+      },
+      "macroF1": 0.078,
+      "weightedF1": 0.057,
+      "unknownRate": 0.0,
+      "rightWhenAnswered": 0.183,
+      "confusion": {
+        "APPLICATION_BUG": {
+          "APPLICATION_BUG": 0,
+          "ENVIRONMENT_FAILURE": 26,
+          "NETWORK_FAILURE": 0,
+          "TEST_SCRIPT_ERROR": 0,
+          "UNKNOWN": 0
+        },
+        "ENVIRONMENT_FAILURE": {
+          "APPLICATION_BUG": 0,
+          "ENVIRONMENT_FAILURE": 20,
+          "NETWORK_FAILURE": 0,
+          "TEST_SCRIPT_ERROR": 0,
+          "UNKNOWN": 0
+        },
+        "NETWORK_FAILURE": {
+          "APPLICATION_BUG": 0,
+          "ENVIRONMENT_FAILURE": 30,
+          "NETWORK_FAILURE": 0,
+          "TEST_SCRIPT_ERROR": 0,
+          "UNKNOWN": 0
+        },
+        "TEST_SCRIPT_ERROR": {
+          "APPLICATION_BUG": 0,
+          "ENVIRONMENT_FAILURE": 33,
+          "NETWORK_FAILURE": 0,
+          "TEST_SCRIPT_ERROR": 0,
+          "UNKNOWN": 0
+        }
+      }
+    },
+    "baselineErrorType": {
+      "rows": 109,
+      "perCategory": {
+        "APPLICATION_BUG": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "rows": 26
+        },
+        "ENVIRONMENT_FAILURE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "rows": 20
+        },
+        "NETWORK_FAILURE": {
+          "precision": 0.341,
+          "recall": 0.933,
+          "f1": 0.5,
+          "rows": 30
+        },
+        "TEST_SCRIPT_ERROR": {
+          "precision": 0.083,
+          "recall": 0.03,
+          "f1": 0.044,
+          "rows": 33
+        }
+      },
+      "macroF1": 0.136,
+      "weightedF1": 0.151,
+      "unknownRate": 0.138,
+      "rightWhenAnswered": 0.309,
+      "confusion": {
+        "APPLICATION_BUG": {
+          "APPLICATION_BUG": 0,
+          "ENVIRONMENT_FAILURE": 0,
+          "NETWORK_FAILURE": 12,
+          "TEST_SCRIPT_ERROR": 9,
+          "UNKNOWN": 5
+        },
+        "ENVIRONMENT_FAILURE": {
+          "APPLICATION_BUG": 0,
+          "ENVIRONMENT_FAILURE": 0,
+          "NETWORK_FAILURE": 13,
+          "TEST_SCRIPT_ERROR": 0,
+          "UNKNOWN": 7
+        },
+        "NETWORK_FAILURE": {
+          "APPLICATION_BUG": 0,
+          "ENVIRONMENT_FAILURE": 0,
+          "NETWORK_FAILURE": 28,
+          "TEST_SCRIPT_ERROR": 2,
+          "UNKNOWN": 0
+        },
+        "TEST_SCRIPT_ERROR": {
+          "APPLICATION_BUG": 0,
+          "ENVIRONMENT_FAILURE": 0,
+          "NETWORK_FAILURE": 29,
+          "TEST_SCRIPT_ERROR": 1,
+          "UNKNOWN": 3
+        }
+      }
+    }
+  },
+  "test": {
+    "model": {
+      "rows": 103,
+      "perCategory": {
+        "APPLICATION_BUG": {
+          "precision": 0.2,
+          "recall": 0.107,
+          "f1": 0.14,
+          "rows": 28
+        },
+        "ENVIRONMENT_FAILURE": {
+          "precision": 0.435,
+          "recall": 0.385,
+          "f1": 0.408,
+          "rows": 26
+        },
+        "NETWORK_FAILURE": {
+          "precision": 1.0,
+          "recall": 0.522,
+          "f1": 0.686,
+          "rows": 23
+        },
+        "TEST_SCRIPT_ERROR": {
+          "precision": 0.444,
+          "recall": 0.154,
+          "f1": 0.229,
+          "rows": 26
+        }
+      },
+      "macroF1": 0.365,
+      "weightedF1": 0.352,
+      "unknownRate": 0.427,
+      "rightWhenAnswered": 0.492,
+      "confusion": {
+        "APPLICATION_BUG": {
+          "APPLICATION_BUG": 3,
+          "ENVIRONMENT_FAILURE": 9,
+          "NETWORK_FAILURE": 0,
+          "TEST_SCRIPT_ERROR": 3,
+          "UNKNOWN": 13
+        },
+        "ENVIRONMENT_FAILURE": {
+          "APPLICATION_BUG": 2,
+          "ENVIRONMENT_FAILURE": 10,
+          "NETWORK_FAILURE": 0,
+          "TEST_SCRIPT_ERROR": 2,
+          "UNKNOWN": 12
+        },
+        "NETWORK_FAILURE": {
+          "APPLICATION_BUG": 4,
+          "ENVIRONMENT_FAILURE": 0,
+          "NETWORK_FAILURE": 12,
+          "TEST_SCRIPT_ERROR": 0,
+          "UNKNOWN": 7
+        },
+        "TEST_SCRIPT_ERROR": {
+          "APPLICATION_BUG": 6,
+          "ENVIRONMENT_FAILURE": 4,
+          "NETWORK_FAILURE": 0,
+          "TEST_SCRIPT_ERROR": 4,
+          "UNKNOWN": 12
+        }
+      }
+    },
+    "modelWithoutUnknown": {
+      "rows": 103,
+      "perCategory": {
+        "APPLICATION_BUG": {
+          "precision": 0.2,
+          "recall": 0.214,
+          "f1": 0.207,
+          "rows": 28
+        },
+        "ENVIRONMENT_FAILURE": {
+          "precision": 0.357,
+          "recall": 0.385,
+          "f1": 0.37,
+          "rows": 26
+        },
+        "NETWORK_FAILURE": {
+          "precision": 0.944,
+          "recall": 0.739,
+          "f1": 0.829,
+          "rows": 23
+        },
+        "TEST_SCRIPT_ERROR": {
+          "precision": 0.259,
+          "recall": 0.269,
+          "f1": 0.264,
+          "rows": 26
+        }
+      },
+      "macroF1": 0.418,
+      "weightedF1": 0.402,
+      "unknownRate": 0.0,
+      "rightWhenAnswered": 0.388,
+      "confusion": {
+        "APPLICATION_BUG": {
+          "APPLICATION_BUG": 6,
+          "ENVIRONMENT_FAILURE": 13,
+          "NETWORK_FAILURE": 0,
+          "TEST_SCRIPT_ERROR": 9,
+          "UNKNOWN": 0
+        },
+        "ENVIRONMENT_FAILURE": {
+          "APPLICATION_BUG": 6,
+          "ENVIRONMENT_FAILURE": 10,
+          "NETWORK_FAILURE": 0,
+          "TEST_SCRIPT_ERROR": 10,
+          "UNKNOWN": 0
+        },
+        "NETWORK_FAILURE": {
+          "APPLICATION_BUG": 5,
+          "ENVIRONMENT_FAILURE": 0,
+          "NETWORK_FAILURE": 17,
+          "TEST_SCRIPT_ERROR": 1,
+          "UNKNOWN": 0
+        },
+        "TEST_SCRIPT_ERROR": {
+          "APPLICATION_BUG": 13,
+          "ENVIRONMENT_FAILURE": 5,
+          "NETWORK_FAILURE": 1,
+          "TEST_SCRIPT_ERROR": 7,
+          "UNKNOWN": 0
+        }
+      }
+    },
+    "baselineMajority": {
+      "rows": 103,
+      "perCategory": {
+        "APPLICATION_BUG": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "rows": 28
+        },
+        "ENVIRONMENT_FAILURE": {
+          "precision": 0.252,
+          "recall": 1.0,
+          "f1": 0.403,
+          "rows": 26
+        },
+        "NETWORK_FAILURE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "rows": 23
+        },
+        "TEST_SCRIPT_ERROR": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "rows": 26
+        }
+      },
+      "macroF1": 0.101,
+      "weightedF1": 0.102,
+      "unknownRate": 0.0,
+      "rightWhenAnswered": 0.252,
+      "confusion": {
+        "APPLICATION_BUG": {
+          "APPLICATION_BUG": 0,
+          "ENVIRONMENT_FAILURE": 28,
+          "NETWORK_FAILURE": 0,
+          "TEST_SCRIPT_ERROR": 0,
+          "UNKNOWN": 0
+        },
+        "ENVIRONMENT_FAILURE": {
+          "APPLICATION_BUG": 0,
+          "ENVIRONMENT_FAILURE": 26,
+          "NETWORK_FAILURE": 0,
+          "TEST_SCRIPT_ERROR": 0,
+          "UNKNOWN": 0
+        },
+        "NETWORK_FAILURE": {
+          "APPLICATION_BUG": 0,
+          "ENVIRONMENT_FAILURE": 23,
+          "NETWORK_FAILURE": 0,
+          "TEST_SCRIPT_ERROR": 0,
+          "UNKNOWN": 0
+        },
+        "TEST_SCRIPT_ERROR": {
+          "APPLICATION_BUG": 0,
+          "ENVIRONMENT_FAILURE": 26,
+          "NETWORK_FAILURE": 0,
+          "TEST_SCRIPT_ERROR": 0,
+          "UNKNOWN": 0
+        }
+      }
+    },
+    "baselineErrorType": {
+      "rows": 103,
+      "perCategory": {
+        "APPLICATION_BUG": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "rows": 28
+        },
+        "ENVIRONMENT_FAILURE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "rows": 26
+        },
+        "NETWORK_FAILURE": {
+          "precision": 0.271,
+          "recall": 1.0,
+          "f1": 0.426,
+          "rows": 23
+        },
+        "TEST_SCRIPT_ERROR": {
+          "precision": 0.385,
+          "recall": 0.192,
+          "f1": 0.256,
+          "rows": 26
+        }
+      },
+      "macroF1": 0.171,
+      "weightedF1": 0.16,
+      "unknownRate": 0.0,
+      "rightWhenAnswered": 0.272,
+      "confusion": {
+        "APPLICATION_BUG": {
+          "APPLICATION_BUG": 0,
+          "ENVIRONMENT_FAILURE": 0,
+          "NETWORK_FAILURE": 24,
+          "TEST_SCRIPT_ERROR": 4,
+          "UNKNOWN": 0
+        },
+        "ENVIRONMENT_FAILURE": {
+          "APPLICATION_BUG": 5,
+          "ENVIRONMENT_FAILURE": 0,
+          "NETWORK_FAILURE": 17,
+          "TEST_SCRIPT_ERROR": 4,
+          "UNKNOWN": 0
+        },
+        "NETWORK_FAILURE": {
+          "APPLICATION_BUG": 0,
+          "ENVIRONMENT_FAILURE": 0,
+          "NETWORK_FAILURE": 23,
+          "TEST_SCRIPT_ERROR": 0,
+          "UNKNOWN": 0
+        },
+        "TEST_SCRIPT_ERROR": {
+          "APPLICATION_BUG": 0,
+          "ENVIRONMENT_FAILURE": 0,
+          "NETWORK_FAILURE": 21,
+          "TEST_SCRIPT_ERROR": 5,
+          "UNKNOWN": 0
+        }
+      }
+    }
+  },
+  "testRealOnly": {
+    "rows": 88,
+    "perCategory": {
+      "APPLICATION_BUG": {
+        "precision": 0.091,
+        "recall": 0.048,
+        "f1": 0.062,
+        "rows": 21
+      },
+      "ENVIRONMENT_FAILURE": {
+        "precision": 0.455,
+        "recall": 0.4,
+        "f1": 0.426,
+        "rows": 25
+      },
+      "NETWORK_FAILURE": {
+        "precision": 1.0,
+        "recall": 0.476,
+        "f1": 0.645,
+        "rows": 21
+      },
+      "TEST_SCRIPT_ERROR": {
+        "precision": 0.333,
+        "recall": 0.095,
+        "f1": 0.148,
+        "rows": 21
+      }
+    },
+    "macroF1": 0.32,
+    "weightedF1": 0.325,
+    "unknownRate": 0.443,
+    "rightWhenAnswered": 0.469,
+    "confusion": {
+      "APPLICATION_BUG": {
+        "APPLICATION_BUG": 1,
+        "ENVIRONMENT_FAILURE": 9,
+        "NETWORK_FAILURE": 0,
+        "TEST_SCRIPT_ERROR": 3,
+        "UNKNOWN": 8
+      },
+      "ENVIRONMENT_FAILURE": {
+        "APPLICATION_BUG": 2,
+        "ENVIRONMENT_FAILURE": 10,
+        "NETWORK_FAILURE": 0,
+        "TEST_SCRIPT_ERROR": 1,
+        "UNKNOWN": 12
+      },
+      "NETWORK_FAILURE": {
+        "APPLICATION_BUG": 4,
+        "ENVIRONMENT_FAILURE": 0,
+        "NETWORK_FAILURE": 10,
+        "TEST_SCRIPT_ERROR": 0,
+        "UNKNOWN": 7
+      },
+      "TEST_SCRIPT_ERROR": {
+        "APPLICATION_BUG": 4,
+        "ENVIRONMENT_FAILURE": 3,
+        "NETWORK_FAILURE": 0,
+        "TEST_SCRIPT_ERROR": 2,
+        "UNKNOWN": 12
+      }
+    }
+  },
+  "testSyntheticOnly": {
+    "rows": 15,
+    "perCategory": {
+      "APPLICATION_BUG": {
+        "precision": 0.5,
+        "recall": 0.286,
+        "f1": 0.364,
+        "rows": 7
+      },
+      "ENVIRONMENT_FAILURE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "rows": 1
+      },
+      "NETWORK_FAILURE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "rows": 2
+      },
+      "TEST_SCRIPT_ERROR": {
+        "precision": 0.667,
+        "recall": 0.4,
+        "f1": 0.5,
+        "rows": 5
+      }
+    },
+    "macroF1": 0.466,
+    "weightedF1": 0.47,
+    "unknownRate": 0.333,
+    "rightWhenAnswered": 0.6,
+    "confusion": {
+      "APPLICATION_BUG": {
+        "APPLICATION_BUG": 2,
+        "ENVIRONMENT_FAILURE": 0,
+        "NETWORK_FAILURE": 0,
+        "TEST_SCRIPT_ERROR": 0,
+        "UNKNOWN": 5
+      },
+      "ENVIRONMENT_FAILURE": {
+        "APPLICATION_BUG": 0,
+        "ENVIRONMENT_FAILURE": 0,
+        "NETWORK_FAILURE": 0,
+        "TEST_SCRIPT_ERROR": 1,
+        "UNKNOWN": 0
+      },
+      "NETWORK_FAILURE": {
+        "APPLICATION_BUG": 0,
+        "ENVIRONMENT_FAILURE": 0,
+        "NETWORK_FAILURE": 2,
+        "TEST_SCRIPT_ERROR": 0,
+        "UNKNOWN": 0
+      },
+      "TEST_SCRIPT_ERROR": {
+        "APPLICATION_BUG": 2,
+        "ENVIRONMENT_FAILURE": 1,
+        "NETWORK_FAILURE": 0,
+        "TEST_SCRIPT_ERROR": 2,
+        "UNKNOWN": 0
+      }
+    }
+  },
+  "testMacroF1Range95": [
+    0.194,
+    0.478
+  ],
+  "foldsMacroF1WithoutUnknown": [
+    0.35,
+    0.576,
+    0.476,
+    0.613,
+    0.464
+  ],
+  "testFamilies": {
+    "APPLICATION_BUG/login-400": "0 of 5 right, 2 unknown",
+    "APPLICATION_BUG/login-wrong-message": "0 of 2 right, 2 unknown",
+    "APPLICATION_BUG/product-page-500": "2 of 4 right, 0 unknown",
+    "APPLICATION_BUG/start-500": "1 of 7 right, 2 unknown",
+    "APPLICATION_BUG/styles-hide-buttons": "0 of 6 right, 6 unknown",
+    "APPLICATION_BUG/total-nan": "0 of 4 right, 1 unknown",
+    "ENVIRONMENT_FAILURE/api-404": "5 of 5 right, 0 unknown",
+    "ENVIRONMENT_FAILURE/catalogue-short": "0 of 5 right, 5 unknown",
+    "ENVIRONMENT_FAILURE/doc-404": "5 of 5 right, 0 unknown",
+    "ENVIRONMENT_FAILURE/old-build": "0 of 6 right, 4 unknown",
+    "ENVIRONMENT_FAILURE/orders-readonly": "0 of 2 right, 0 unknown",
+    "ENVIRONMENT_FAILURE/other-prices": "0 of 3 right, 3 unknown",
+    "NETWORK_FAILURE/item-hang": "0 of 3 right, 3 unknown",
+    "NETWORK_FAILURE/item-reset": "3 of 3 right, 0 unknown",
+    "NETWORK_FAILURE/list-cut": "3 of 6 right, 1 unknown",
+    "NETWORK_FAILURE/login-cut": "1 of 4 right, 2 unknown",
+    "NETWORK_FAILURE/orders-hang": "0 of 2 right, 1 unknown",
+    "NETWORK_FAILURE/start-reset": "5 of 5 right, 0 unknown",
+    "TEST_SCRIPT_ERROR/element-of-another-page": "1 of 5 right, 4 unknown",
+    "TEST_SCRIPT_ERROR/opposite-expectation": "1 of 4 right, 2 unknown",
+    "TEST_SCRIPT_ERROR/repeated-step": "0 of 4 right, 1 unknown",
+    "TEST_SCRIPT_ERROR/wrong-account": "0 of 4 right, 0 unknown",
+    "TEST_SCRIPT_ERROR/wrong-field-value": "2 of 4 right, 1 unknown",
+    "TEST_SCRIPT_ERROR/wrong-strategy": "0 of 5 right, 4 unknown"
+  }
+}

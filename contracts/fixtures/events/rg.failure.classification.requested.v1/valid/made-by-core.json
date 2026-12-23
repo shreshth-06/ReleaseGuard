@@ -1,0 +1,73 @@
+{
+  "eventId": "248c5b22-5549-44c2-82df-8b91e77fcb10",
+  "payload": {
+    "runId": "012e27d3-a6e6-41a0-9f34-9b3ef61f1958",
+    "attempt": 1,
+    "failure": {
+      "timeout": false,
+      "errorType": "ASSERTION_MISMATCH",
+      "durationMs": 9197,
+      "failedAction": "ASSERT_TEXT",
+      "networkFailure": false,
+      "httpStatusCounts": {
+        "2xx": 5
+      },
+      "consoleErrorCount": 0,
+      "locatorMatchCount": 1,
+      "errorMessageRedacted": "Step A1: The page shows something else. Expected: Says “In stock”. Actual: Checking stock…."
+    },
+    "history": [
+      {
+        "browser": "CHROMIUM",
+        "outcome": "FAILED",
+        "buildLabel": "build-1",
+        "environmentVersion": 1
+      },
+      {
+        "browser": "CHROMIUM",
+        "outcome": "PASSED",
+        "buildLabel": "build-1",
+        "environmentVersion": 1
+      },
+      {
+        "browser": "CHROMIUM",
+        "outcome": "PASSED",
+        "buildLabel": "build-1",
+        "environmentVersion": 1
+      },
+      {
+        "browser": "CHROMIUM",
+        "outcome": "PASSED",
+        "buildLabel": "build-1",
+        "environmentVersion": 1
+      },
+      {
+        "browser": "CHROMIUM",
+        "outcome": "PASSED",
+        "buildLabel": "build-1",
+        "environmentVersion": 1
+      },
+      {
+        "browser": "CHROMIUM",
+        "outcome": "FAILED",
+        "buildLabel": "build-1",
+        "environmentVersion": 1
+      },
+      {
+        "browser": "CHROMIUM",
+        "outcome": "PASSED",
+        "buildLabel": "build-1",
+        "environmentVersion": 1
+      }
+    ],
+    "resultId": "e5e69db5-530f-4a70-87fd-02bc0f1ab49b"
+  },
+  "producer": "core-service",
+  "eventType": "FAILURE_CLASSIFICATION_REQUESTED",
+  "occurredAt": "2026-12-20T13:38:37.150Z",
+  "causationId": null,
+  "workspaceId": "b13f63fa-d22f-488c-9b6f-0301a595a0ef",
+  "correlationId": "7b53e00b-6894-4b70-9a11-15fead0e62d1",
+  "schemaVersion": 1,
+  "idempotencyKey": "e5e69db5-530f-4a70-87fd-02bc0f1ab49b:1"
+}

@@ -1,0 +1,101 @@
+spring:
+  application:
+    name: core-service
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:releaseguard}
+    username: ${POSTGRES_USER:releaseguard}
+    password: ${POSTGRES_PASSWORD}
+    hikari:
+      connection-timeout: 5000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  session:
+    timeout: 30m
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD}
+      timeout: 2s
+      connect-timeout: 2s
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9094}
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+        max.block.ms: 5000
+    consumer:
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+    properties:
+      allow.auto.create.topics: false
+  mvc:
+    problemdetails:
+      enabled: false
+server:
+  port: 8080
+  shutdown: graceful
+  servlet:
+    session:
+      cookie:
+        name: RG_SESSION
+        http-only: true
+        same-site: strict
+        secure: ${SESSION_COOKIE_SECURE:true}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState,db,redis,kafka
+releaseguard:
+  allowed-targets: ${ALLOWED_TARGETS:}
+  trusted-proxies: ${TRUSTED_PROXIES:}
+  signing-key-file: ${SIGNING_KEY_FILE:}
+  evidence:
+    endpoint: ${S3_ENDPOINT:http://localhost:8333}
+    bucket: ${S3_BUCKET:releaseguard-artifacts}
+    access-key: ${S3_CORE_ACCESS_KEY:}
+    secret-key: ${S3_CORE_SECRET_KEY:}
+  consumer-group: ${CONSUMER_GROUP:rg.core-service}
+  classification-timeout: ${CLASSIFICATION_TIMEOUT:PT10M}
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  ai:
+    provider: ${LLM_PROVIDER:fake}
+    timeout-seconds: ${LLM_TIMEOUT_SECONDS:45}
+    max-output-tokens: ${LLM_MAX_OUTPUT_TOKENS:16000}
+    max-input-size: ${LLM_MAX_INPUT_SIZE:60000}
+    user-hourly-limit: ${LLM_USER_HOURLY_LIMIT:10}
+    workspace-daily-limit: ${LLM_WORKSPACE_DAILY_LIMIT:50}
+    max-retries: ${LLM_MAX_RETRIES:1}
+    max-repairs: ${LLM_MAX_REPAIRS:1}
+    max-tests: ${LLM_MAX_TESTS:12}
+    investigation-max-output-tokens: ${LLM_INVESTIGATION_MAX_OUTPUT_TOKENS:6000}
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      model: ${OPENAI_MODEL:}
+      reasoning-effort: ${OPENAI_REASONING_EFFORT:none}
+      input-price: ${OPENAI_INPUT_PRICE:}
+      output-price: ${OPENAI_OUTPUT_PRICE:}
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [core-service] [%X{correlationId:-}] %logger{36} : %msg%n"

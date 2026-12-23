@@ -1,0 +1,30 @@
+{
+  "eventId": "00000000-0000-4000-8000-000000000001",
+  "eventType": "FAILURE_CLASSIFICATION_COMPLETED",
+  "schemaVersion": 1,
+  "occurredAt": "2026-12-19T12:00:00Z",
+  "producer": "qa-intelligence",
+  "correlationId": "00000000-0000-4000-8000-000000000002",
+  "causationId": null,
+  "workspaceId": "00000000-0000-4000-8000-000000000003",
+  "idempotencyKey": "00000000-0000-4000-8000-000000000099",
+  "payload": {
+    "classificationId": "00000000-0000-4000-8000-000000000014",
+    "resultId": "00000000-0000-4000-8000-000000000013",
+    "attempt": 1,
+    "category": "APPLICATION_BUG",
+    "classificationSource": "ML",
+    "modelVersion": "failure-classifier-0.1.0",
+    "score": 0.82,
+    "scoreType": "MODEL_CONFIDENCE_NOT_CALIBRATED_PROBABILITY",
+    "isLowConfidence": false,
+    "signals": [
+      "ASSERTION_MISMATCH"
+    ],
+    "featureSummary": {
+      "timeout": false
+    },
+    "createdAt": "2026-12-19T12:00:00Z"
+  },
+  "password": "x"
+}

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "title": "Refuse checkout with an empty cart",
+  "objective": "Verify that an order cannot be placed when the cart is empty.",
+  "testType": "NEGATIVE",
+  "priority": "HIGH",
+  "criterionIds": [],
+  "preconditions": [
+    "The browser starts with no cart and no session."
+  ],
+  "dataRequirements": [
+    {
+      "name": "QA_EMAIL",
+      "secret": false
+    },
+    {
+      "name": "QA_PASSWORD",
+      "secret": true
+    }
+  ],
+  "steps": [
+    {
+      "stepKey": "S1",
+      "timeoutSeconds": 5,
+      "action": "NAVIGATE",
+      "relativePath": "/login"
+    },
+    {
+      "stepKey": "S2",
+      "timeoutSeconds": 5,
+      "action": "FILL",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Email",
+        "exact": true,
+        "unique": true
+      },
+      "valueRef": "QA_EMAIL"
+    },
+    {
+      "stepKey": "S3",
+      "timeoutSeconds": 5,
+      "action": "FILL",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Password",
+        "exact": true,
+        "unique": true
+      },
+      "valueRef": "QA_PASSWORD"
+    },
+    {
+      "stepKey": "S4",
+      "timeoutSeconds": 5,
+      "action": "CLICK",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "button",
+        "value": "Sign in",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S5",
+      "timeoutSeconds": 5,
+      "action": "WAIT_FOR_VISIBLE",
+      "locator": {
+        "strategy": "TEST_ID",
+        "value": "signed-in-as",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S6",
+      "timeoutSeconds": 5,
+      "action": "NAVIGATE",
+      "relativePath": "/checkout"
+    },
+    {
+      "stepKey": "S7",
+      "timeoutSeconds": 5,
+      "action": "FILL",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Full name",
+        "exact": true,
+        "unique": true
+      },
+      "literal": "Test Shopper"
+    },
+    {
+      "stepKey": "S8",
+      "timeoutSeconds": 5,
+      "action": "FILL",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Delivery address",
+        "exact": true,
+        "unique": true
+      },
+      "literal": "1 Example Street"
+    },
+    {
+      "stepKey": "S9",
+      "timeoutSeconds": 5,
+      "action": "CLICK",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "button",
+        "value": "Place order",
+        "exact": true,
+        "unique": true
+      }
+    }
+  ],
+  "expectedAssertions": [
+    {
+      "stepKey": "A1",
+      "timeoutSeconds": 5,
+      "action": "ASSERT_VISIBLE",
+      "locator": {
+        "strategy": "TEXT",
+        "value": "Your cart is empty.",
+        "exact": true,
+        "unique": true
+      }
+    }
+  ]
+}

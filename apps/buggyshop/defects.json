@@ -1,0 +1,98 @@
+[
+  {
+    "id": "BUG-01",
+    "title": "Invalid email format accepted",
+    "feature": "Authentication",
+    "route": "/register",
+    "component": "Create account form",
+    "symptom": "An account is created for an address that is not an email.",
+    "enabledByDefault": false,
+    "knownTest": "known-tests/BUG-01.json",
+    "failsAt": "A1",
+    "intermittent": false
+  },
+  {
+    "id": "BUG-02",
+    "title": "Wrong password shows no error",
+    "feature": "Authentication",
+    "route": "/login",
+    "component": "Sign in form",
+    "symptom": "The form stays open with no message.",
+    "enabledByDefault": false,
+    "knownTest": "known-tests/BUG-02.json",
+    "failsAt": "A1",
+    "intermittent": false
+  },
+  {
+    "id": "BUG-03",
+    "title": "Quantity change does not recalculate the total",
+    "feature": "Cart",
+    "route": "/cart",
+    "component": "Cart totals",
+    "symptom": "The total stays at the price of one item.",
+    "enabledByDefault": false,
+    "knownTest": "known-tests/BUG-03.json",
+    "failsAt": "A1",
+    "intermittent": false
+  },
+  {
+    "id": "BUG-04",
+    "title": "Coupon is applied twice",
+    "feature": "Checkout",
+    "route": "/cart",
+    "component": "Cart and checkout totals",
+    "symptom": "A ₹2,500 cart costs ₹2,025 instead of ₹2,250 with SAVE10.",
+    "enabledByDefault": false,
+    "knownTest": "known-tests/BUG-04.json",
+    "failsAt": "A1",
+    "intermittent": false
+  },
+  {
+    "id": "BUG-05",
+    "title": "Search pagination skips a result",
+    "feature": "Catalogue",
+    "route": "/products",
+    "component": "Search results",
+    "symptom": "The first product of page 2 is missing.",
+    "enabledByDefault": false,
+    "knownTest": "known-tests/BUG-05.json",
+    "failsAt": "A1",
+    "intermittent": false
+  },
+  {
+    "id": "BUG-06",
+    "title": "Checkout accepts an empty cart",
+    "feature": "Checkout",
+    "route": "/checkout",
+    "component": "Checkout form",
+    "symptom": "An order is placed with no items.",
+    "enabledByDefault": false,
+    "knownTest": "known-tests/BUG-06.json",
+    "failsAt": "A1",
+    "intermittent": false
+  },
+  {
+    "id": "BUG-07",
+    "title": "Cart is lost on refresh",
+    "feature": "Cart",
+    "route": "/cart",
+    "component": "Cart storage",
+    "symptom": "The cart is empty after the page loads again.",
+    "enabledByDefault": false,
+    "knownTest": "known-tests/BUG-07.json",
+    "failsAt": "A1",
+    "intermittent": false
+  },
+  {
+    "id": "BUG-08",
+    "title": "Stock check is sometimes slow",
+    "feature": "API/Network",
+    "route": "/products/trail-backpack",
+    "component": "Stock check request",
+    "symptom": "The page stays on \"Checking stock…\" on some visits.",
+    "enabledByDefault": false,
+    "knownTest": "known-tests/BUG-08.json",
+    "failsAt": "A1",
+    "intermittent": true
+  }
+]

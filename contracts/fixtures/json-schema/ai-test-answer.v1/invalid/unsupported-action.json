@@ -1,0 +1,92 @@
+{
+  "proposedTests": [
+    {
+      "title": "Apply a valid coupon",
+      "objective": "Check that a valid coupon lowers the total once.",
+      "testType": "FUNCTIONAL",
+      "priority": "HIGH",
+      "criterionIds": [
+        "AC-01"
+      ],
+      "preconditions": [],
+      "steps": [
+        {
+          "action": "RUN_SCRIPT",
+          "elementRef": null,
+          "unresolved": null,
+          "relativePath": "/cart",
+          "valueRef": null,
+          "literal": null,
+          "option": null,
+          "expectedText": null,
+          "matchMode": null,
+          "expectedPath": null,
+          "expectedValue": null,
+          "expectedValueRef": null,
+          "expectedCount": null,
+          "label": null,
+          "criterionId": null,
+          "timeoutSeconds": 15
+        },
+        {
+          "action": "FILL",
+          "elementRef": "EL-1001",
+          "unresolved": null,
+          "relativePath": null,
+          "valueRef": null,
+          "literal": "SAVE10",
+          "option": null,
+          "expectedText": null,
+          "matchMode": null,
+          "expectedPath": null,
+          "expectedValue": null,
+          "expectedValueRef": null,
+          "expectedCount": null,
+          "label": null,
+          "criterionId": null,
+          "timeoutSeconds": 15
+        },
+        {
+          "action": "CLICK",
+          "elementRef": "EL-1002",
+          "unresolved": null,
+          "relativePath": null,
+          "valueRef": null,
+          "literal": null,
+          "option": null,
+          "expectedText": null,
+          "matchMode": null,
+          "expectedPath": null,
+          "expectedValue": null,
+          "expectedValueRef": null,
+          "expectedCount": null,
+          "label": null,
+          "criterionId": null,
+          "timeoutSeconds": 15
+        }
+      ],
+      "expectedAssertions": [
+        {
+          "action": "ASSERT_TEXT",
+          "elementRef": "EL-1003",
+          "unresolved": null,
+          "relativePath": null,
+          "valueRef": null,
+          "literal": null,
+          "option": null,
+          "expectedText": "$90.00",
+          "matchMode": "EXACT",
+          "expectedPath": null,
+          "expectedValue": null,
+          "expectedValueRef": null,
+          "expectedCount": null,
+          "label": null,
+          "criterionId": "AC-01",
+          "timeoutSeconds": 15
+        }
+      ],
+      "ambiguities": [],
+      "clarificationQuestions": []
+    }
+  ]
+}

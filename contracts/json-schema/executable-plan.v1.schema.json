@@ -1,0 +1,568 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://releaseguard.local/contracts/json-schema/executable-plan.v1.schema.json",
+  "title": "Approved, executable test plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "title",
+    "objective",
+    "testType",
+    "priority",
+    "criterionIds",
+    "preconditions",
+    "dataRequirements",
+    "steps",
+    "expectedAssertions"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 160
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 2000
+    },
+    "testType": {
+      "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/testType"
+    },
+    "priority": {
+      "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/priority"
+    },
+    "criterionIds": {
+      "type": "array",
+      "items": {
+        "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/criterionId"
+      },
+      "minItems": 0,
+      "maxItems": 30
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "minItems": 0,
+      "maxItems": 20
+    },
+    "dataRequirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "secret"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/dataRefName"
+          },
+          "secret": {
+            "type": "boolean"
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 20
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/step"
+      },
+      "minItems": 1,
+      "maxItems": 30
+    },
+    "expectedAssertions": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/step"
+          },
+          {
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "ASSERT_VISIBLE",
+                  "ASSERT_TEXT",
+                  "ASSERT_URL_PATH",
+                  "ASSERT_VALUE",
+                  "ASSERT_COUNT"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 30
+    }
+  },
+  "$defs": {
+    "step": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stepKey",
+            "timeoutSeconds",
+            "action",
+            "relativePath"
+          ],
+          "properties": {
+            "stepKey": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/stepKey"
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "action": {
+              "const": "NAVIGATE"
+            },
+            "relativePath": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/relativePath"
+            },
+            "criterionId": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/criterionId"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stepKey",
+            "timeoutSeconds",
+            "action",
+            "locator"
+          ],
+          "properties": {
+            "stepKey": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/stepKey"
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "action": {
+              "type": "string",
+              "enum": [
+                "CLICK",
+                "CHECK",
+                "UNCHECK",
+                "WAIT_FOR_VISIBLE",
+                "ASSERT_VISIBLE"
+              ]
+            },
+            "locator": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/locator"
+            },
+            "criterionId": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/criterionId"
+            },
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "snapshotId",
+                "elementKey"
+              ],
+              "properties": {
+                "snapshotId": {
+                  "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+                },
+                "elementKey": {
+                  "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/elementKey"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stepKey",
+            "timeoutSeconds",
+            "action",
+            "locator"
+          ],
+          "properties": {
+            "stepKey": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/stepKey"
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "action": {
+              "const": "FILL"
+            },
+            "locator": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/locator"
+            },
+            "criterionId": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/criterionId"
+            },
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "snapshotId",
+                "elementKey"
+              ],
+              "properties": {
+                "snapshotId": {
+                  "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+                },
+                "elementKey": {
+                  "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/elementKey"
+                }
+              }
+            },
+            "valueRef": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/dataRefName"
+            },
+            "literal": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 2000
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "valueRef"
+              ]
+            },
+            {
+              "required": [
+                "literal"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stepKey",
+            "timeoutSeconds",
+            "action",
+            "locator",
+            "option"
+          ],
+          "properties": {
+            "stepKey": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/stepKey"
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "action": {
+              "const": "SELECT_OPTION"
+            },
+            "locator": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/locator"
+            },
+            "option": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "by",
+                "value"
+              ],
+              "properties": {
+                "by": {
+                  "type": "string",
+                  "enum": [
+                    "VALUE",
+                    "LABEL"
+                  ]
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              }
+            },
+            "criterionId": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/criterionId"
+            },
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "snapshotId",
+                "elementKey"
+              ],
+              "properties": {
+                "snapshotId": {
+                  "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+                },
+                "elementKey": {
+                  "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/elementKey"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stepKey",
+            "timeoutSeconds",
+            "action",
+            "locator",
+            "expectedText",
+            "matchMode"
+          ],
+          "properties": {
+            "stepKey": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/stepKey"
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "action": {
+              "const": "ASSERT_TEXT"
+            },
+            "locator": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/locator"
+            },
+            "expectedText": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 2000
+            },
+            "matchMode": {
+              "type": "string",
+              "enum": [
+                "EXACT",
+                "CONTAINS"
+              ]
+            },
+            "criterionId": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/criterionId"
+            },
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "snapshotId",
+                "elementKey"
+              ],
+              "properties": {
+                "snapshotId": {
+                  "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+                },
+                "elementKey": {
+                  "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/elementKey"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stepKey",
+            "timeoutSeconds",
+            "action",
+            "expectedPath"
+          ],
+          "properties": {
+            "stepKey": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/stepKey"
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "action": {
+              "const": "ASSERT_URL_PATH"
+            },
+            "expectedPath": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/relativePath"
+            },
+            "criterionId": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/criterionId"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stepKey",
+            "timeoutSeconds",
+            "action",
+            "locator"
+          ],
+          "properties": {
+            "stepKey": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/stepKey"
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "action": {
+              "const": "ASSERT_VALUE"
+            },
+            "locator": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/locator"
+            },
+            "criterionId": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/criterionId"
+            },
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "snapshotId",
+                "elementKey"
+              ],
+              "properties": {
+                "snapshotId": {
+                  "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+                },
+                "elementKey": {
+                  "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/elementKey"
+                }
+              }
+            },
+            "expectedValue": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 2000
+            },
+            "expectedValueRef": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/dataRefName"
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "expectedValue"
+              ]
+            },
+            {
+              "required": [
+                "expectedValueRef"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stepKey",
+            "timeoutSeconds",
+            "action",
+            "locator",
+            "expectedCount"
+          ],
+          "properties": {
+            "stepKey": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/stepKey"
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "action": {
+              "const": "ASSERT_COUNT"
+            },
+            "locator": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/locator"
+            },
+            "expectedCount": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "criterionId": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/criterionId"
+            },
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "snapshotId",
+                "elementKey"
+              ],
+              "properties": {
+                "snapshotId": {
+                  "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+                },
+                "elementKey": {
+                  "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/elementKey"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stepKey",
+            "timeoutSeconds",
+            "action",
+            "label"
+          ],
+          "properties": {
+            "stepKey": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/stepKey"
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "action": {
+              "const": "SCREENSHOT"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "criterionId": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/criterionId"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "title": "Show stock within five seconds",
+  "objective": "Verify that the product page reports stock promptly.",
+  "testType": "FUNCTIONAL",
+  "priority": "MEDIUM",
+  "criterionIds": [],
+  "preconditions": [
+    "The browser starts with no cart and no session."
+  ],
+  "dataRequirements": [],
+  "steps": [
+    {
+      "stepKey": "S1",
+      "timeoutSeconds": 5,
+      "action": "NAVIGATE",
+      "relativePath": "/products/trail-backpack"
+    },
+    {
+      "stepKey": "S2",
+      "timeoutSeconds": 5,
+      "action": "WAIT_FOR_VISIBLE",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "button",
+        "value": "Add Trail Backpack to cart",
+        "exact": true,
+        "unique": true
+      }
+    }
+  ],
+  "expectedAssertions": [
+    {
+      "stepKey": "A1",
+      "timeoutSeconds": 5,
+      "action": "ASSERT_TEXT",
+      "locator": {
+        "strategy": "TEST_ID",
+        "value": "stock",
+        "exact": true,
+        "unique": true
+      },
+      "expectedText": "In stock",
+      "matchMode": "EXACT"
+    }
+  ]
+}

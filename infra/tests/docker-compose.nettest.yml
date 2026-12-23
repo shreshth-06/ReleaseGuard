@@ -1,0 +1,12 @@
+services:
+  approved-target-stub:
+    image: nginx:stable-alpine
+    profiles: [nettest]
+    networks: [target]
+  unapproved-target-stub:
+    image: nginx:stable-alpine
+    profiles: [nettest]
+    networks: [unapproved]
+
+networks:
+  unapproved: {}

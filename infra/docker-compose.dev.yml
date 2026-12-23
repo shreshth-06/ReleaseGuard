@@ -1,0 +1,21 @@
+# Shreshth :: The Worker never joins dev-access, so its isolation is unchanged.
+services:
+  postgres:
+    ports: ["127.0.0.1:${POSTGRES_PORT:-5432}:5432"]
+    networks: [data, dev-access]
+  redis:
+    ports: ["127.0.0.1:${REDIS_PORT:-6379}:6379"]
+    networks: [data, dev-access]
+  kafka:
+    environment:
+      KAFKA_LISTENERS: CLIENT://0.0.0.0:9092,CONTROLLER://127.0.0.1:9093,DEV://0.0.0.0:9094
+      KAFKA_ADVERTISED_LISTENERS: CLIENT://kafka:9092,DEV://localhost:${KAFKA_DEV_PORT:-9094}
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CLIENT:PLAINTEXT,CONTROLLER:PLAINTEXT,DEV:PLAINTEXT
+    ports: ["127.0.0.1:${KAFKA_DEV_PORT:-9094}:9094"]
+    networks: [data, worker, ml, dev-access]
+  s3-gateway:
+    ports: ["127.0.0.1:${S3_PORT:-8333}:8333"]
+    networks: [storage, data, worker, dev-access]
+
+networks:
+  dev-access: {}

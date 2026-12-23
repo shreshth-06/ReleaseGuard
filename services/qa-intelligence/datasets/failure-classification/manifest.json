@@ -1,0 +1,217 @@
+{
+  "version": "failures-2",
+  "seed": 20261220,
+  "sha256": "sha256:9024375b694a6da5e0b53ca419c9ac644a17e6fef4ddff5714f091fffd449693",
+  "realSha256": "sha256:ed01a04866c67032b4cc848ae97c8e29acdb940e3ea902af9d164c7d1e519097",
+  "rows": 540,
+  "real": 469,
+  "synthetic": 71,
+  "byLabel": {
+    "APPLICATION_BUG": 135,
+    "ENVIRONMENT_FAILURE": 135,
+    "NETWORK_FAILURE": 135,
+    "TEST_SCRIPT_ERROR": 135
+  },
+  "byOrigin": {
+    "SEEDED_DEFECT": 23,
+    "SYNTHETIC_VARIATION": 71,
+    "INJECTED_FAULT": 334,
+    "BROKEN_TEST": 112
+  },
+  "bySplit": {
+    "train": {
+      "APPLICATION_BUG": {
+        "real": 60,
+        "synthetic": 21
+      },
+      "ENVIRONMENT_FAILURE": {
+        "real": 88,
+        "synthetic": 1
+      },
+      "NETWORK_FAILURE": {
+        "real": 74,
+        "synthetic": 8
+      },
+      "TEST_SCRIPT_ERROR": {
+        "real": 63,
+        "synthetic": 13
+      }
+    },
+    "validation": {
+      "APPLICATION_BUG": {
+        "real": 20,
+        "synthetic": 6
+      },
+      "ENVIRONMENT_FAILURE": {
+        "real": 20
+      },
+      "NETWORK_FAILURE": {
+        "real": 28,
+        "synthetic": 2
+      },
+      "TEST_SCRIPT_ERROR": {
+        "real": 28,
+        "synthetic": 5
+      }
+    },
+    "test": {
+      "APPLICATION_BUG": {
+        "real": 21,
+        "synthetic": 7
+      },
+      "ENVIRONMENT_FAILURE": {
+        "real": 25,
+        "synthetic": 1
+      },
+      "NETWORK_FAILURE": {
+        "real": 21,
+        "synthetic": 2
+      },
+      "TEST_SCRIPT_ERROR": {
+        "real": 21,
+        "synthetic": 5
+      }
+    }
+  },
+  "families": {
+    "train": {
+      "APPLICATION_BUG": [
+        "BUG-01",
+        "BUG-02",
+        "BUG-04",
+        "BUG-05",
+        "BUG-07",
+        "cart-page-broken",
+        "coupon-refused",
+        "login-500",
+        "missing-translation",
+        "orders-404",
+        "orders-500",
+        "quote-500",
+        "quote-slow",
+        "render-crash",
+        "search-wrong",
+        "session-lost",
+        "stock-500",
+        "total-wrong",
+        "wrong-landing"
+      ],
+      "ENVIRONMENT_FAILURE": [
+        "account-not-configured",
+        "account-refused",
+        "another-page",
+        "api-401",
+        "application-stopped",
+        "assets-missing",
+        "doc-429",
+        "gateway-error-api",
+        "gateway-error-page",
+        "https-only",
+        "login-503",
+        "no-data",
+        "page-refused",
+        "storage-full"
+      ],
+      "NETWORK_FAILURE": [
+        "api-cut",
+        "api-hang",
+        "api-reset",
+        "list-reset",
+        "login-hang",
+        "login-reset",
+        "orders-reset",
+        "page-connection-cut",
+        "posts-reset",
+        "quote-cut",
+        "quote-hang",
+        "script-hang",
+        "script-reset",
+        "start-hang",
+        "stock-reset"
+      ],
+      "TEST_SCRIPT_ERROR": [
+        "disabled-button",
+        "incomplete-text",
+        "missing-option",
+        "missing-sign-in",
+        "missing-step",
+        "steps-swapped",
+        "unknown-product",
+        "wrong-address",
+        "wrong-amount",
+        "wrong-count",
+        "wrong-format",
+        "wrong-kind-of-element",
+        "wrong-letter-case",
+        "wrong-role",
+        "wrong-route",
+        "wrong-test-id"
+      ]
+    },
+    "validation": {
+      "APPLICATION_BUG": [
+        "BUG-03",
+        "BUG-06",
+        "BUG-08",
+        "items-twice",
+        "products-500",
+        "script-crash"
+      ],
+      "ENVIRONMENT_FAILURE": [
+        "api-429",
+        "api-html",
+        "other-data",
+        "route-not-configured",
+        "single-sign-on"
+      ],
+      "NETWORK_FAILURE": [
+        "list-hang",
+        "page-hangs",
+        "script-cut",
+        "stock-hang",
+        "style-hang"
+      ],
+      "TEST_SCRIPT_ERROR": [
+        "expects-too-early",
+        "reworded-message",
+        "several-matches",
+        "wrong-data",
+        "wrong-element-name"
+      ]
+    },
+    "test": {
+      "APPLICATION_BUG": [
+        "login-400",
+        "login-wrong-message",
+        "product-page-500",
+        "start-500",
+        "styles-hide-buttons",
+        "total-nan"
+      ],
+      "ENVIRONMENT_FAILURE": [
+        "api-404",
+        "catalogue-short",
+        "doc-404",
+        "old-build",
+        "orders-readonly",
+        "other-prices"
+      ],
+      "NETWORK_FAILURE": [
+        "item-hang",
+        "item-reset",
+        "list-cut",
+        "login-cut",
+        "orders-hang",
+        "start-reset"
+      ],
+      "TEST_SCRIPT_ERROR": [
+        "element-of-another-page",
+        "opposite-expectation",
+        "repeated-step",
+        "wrong-account",
+        "wrong-field-value",
+        "wrong-strategy"
+      ]
+    }
+  }
+}

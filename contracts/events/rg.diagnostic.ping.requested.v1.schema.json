@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://releaseguard.local/contracts/events/rg.diagnostic.ping.requested.v1.schema.json",
+  "title": "DIAGNOSTIC_PING_REQUESTED",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://releaseguard.local/contracts/events/envelope.v1.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "DIAGNOSTIC_PING_REQUESTED"
+    },
+    "producer": {
+      "enum": [
+        "core-service"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pingId",
+        "message"
+      ],
+      "properties": {
+        "pingId": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

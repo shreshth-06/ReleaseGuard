@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "title": "List every search result across pages",
+  "objective": "Verify that page 2 of a search starts with the next matching product.",
+  "testType": "EDGE",
+  "priority": "HIGH",
+  "criterionIds": [],
+  "preconditions": [
+    "The browser starts with no cart and no session."
+  ],
+  "dataRequirements": [],
+  "steps": [
+    {
+      "stepKey": "S1",
+      "timeoutSeconds": 5,
+      "action": "NAVIGATE",
+      "relativePath": "/products"
+    },
+    {
+      "stepKey": "S2",
+      "timeoutSeconds": 5,
+      "action": "FILL",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Search products",
+        "exact": true,
+        "unique": true
+      },
+      "literal": "mug"
+    },
+    {
+      "stepKey": "S3",
+      "timeoutSeconds": 5,
+      "action": "CLICK",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "button",
+        "value": "Search",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S4",
+      "timeoutSeconds": 5,
+      "action": "ASSERT_TEXT",
+      "locator": {
+        "strategy": "TEST_ID",
+        "value": "result-count",
+        "exact": true,
+        "unique": true
+      },
+      "expectedText": "8 products",
+      "matchMode": "EXACT"
+    },
+    {
+      "stepKey": "S5",
+      "timeoutSeconds": 5,
+      "action": "CLICK",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "button",
+        "value": "Next page",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S6",
+      "timeoutSeconds": 5,
+      "action": "ASSERT_TEXT",
+      "locator": {
+        "strategy": "TEST_ID",
+        "value": "page-number",
+        "exact": true,
+        "unique": true
+      },
+      "expectedText": "Page 2 of 2",
+      "matchMode": "EXACT"
+    }
+  ],
+  "expectedAssertions": [
+    {
+      "stepKey": "A1",
+      "timeoutSeconds": 5,
+      "action": "ASSERT_VISIBLE",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "link",
+        "value": "Travel Mug",
+        "exact": true,
+        "unique": true
+      }
+    }
+  ]
+}

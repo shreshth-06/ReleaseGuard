@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://releaseguard.local/contracts/json-schema/investigation.v1.schema.json",
+  "title": "Evidence-grounded investigation, as stored. Facts and hypotheses stay separate. Every claim names its evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "outcome",
+    "summary",
+    "summaryEvidenceIds",
+    "observedFacts",
+    "probableCategory",
+    "hypotheses",
+    "recommendedChecks",
+    "limitations",
+    "draftBug",
+    "regressionSuggestions"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "HYPOTHESES",
+        "INSUFFICIENT_EVIDENCE"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 2000
+    },
+    "summaryEvidenceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^E[0-9]{1,3}$"
+      },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "observedFacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "evidenceIds"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 1000
+          },
+          "evidenceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^E[0-9]{1,3}$"
+            },
+            "minItems": 1,
+            "maxItems": 20
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "probableCategory": {
+      "type": "string",
+      "enum": [
+        "APPLICATION_BUG",
+        "TEST_SCRIPT_ERROR",
+        "ENVIRONMENT_FAILURE",
+        "NETWORK_FAILURE",
+        "UNKNOWN"
+      ]
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "confidenceLabel",
+          "supportingEvidenceIds",
+          "contradictingEvidenceIds",
+          "unknowns"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 1000
+          },
+          "confidenceLabel": {
+            "type": "string",
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH"
+            ]
+          },
+          "supportingEvidenceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^E[0-9]{1,3}$"
+            },
+            "minItems": 1,
+            "maxItems": 20
+          },
+          "contradictingEvidenceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^E[0-9]{1,3}$"
+            },
+            "minItems": 0,
+            "maxItems": 20
+          },
+          "unknowns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "minItems": 0,
+            "maxItems": 10
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 10
+    },
+    "recommendedChecks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 500
+      },
+      "minItems": 0,
+      "maxItems": 15
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 500
+      },
+      "minItems": 1,
+      "maxItems": 10
+    },
+    "draftBug": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "observedBehaviour",
+            "expectedBehaviour",
+            "evidenceIds"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 180
+            },
+            "observedBehaviour": {
+              "type": "string",
+              "minLength": 12,
+              "maxLength": 4000
+            },
+            "expectedBehaviour": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 4000
+            },
+            "evidenceIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^E[0-9]{1,3}$"
+              },
+              "minItems": 1,
+              "maxItems": 20
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "regressionSuggestions": {
+      "type": "array",
+      "description": "Only IDs from the deterministic recommendation engine",
+      "items": {
+        "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+      },
+      "minItems": 0,
+      "maxItems": 20
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "INSUFFICIENT_EVIDENCE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "probableCategory": {
+            "const": "UNKNOWN"
+          },
+          "hypotheses": {
+            "maxItems": 0
+          },
+          "draftBug": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "hypotheses": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

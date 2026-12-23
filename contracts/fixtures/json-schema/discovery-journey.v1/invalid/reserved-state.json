@@ -1,0 +1,33 @@
+{
+  "stateKey": "anonymous",
+  "steps": [
+    {
+      "stepKey": "S1",
+      "timeoutSeconds": 10,
+      "action": "NAVIGATE",
+      "relativePath": "/login"
+    },
+    {
+      "stepKey": "S2",
+      "timeoutSeconds": 10,
+      "action": "FILL",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Email address",
+        "exact": true
+      },
+      "valueRef": "QA_EMAIL"
+    },
+    {
+      "stepKey": "S3",
+      "timeoutSeconds": 10,
+      "action": "CLICK",
+      "locator": {
+        "strategy": "ROLE",
+        "value": "Sign in",
+        "exact": true,
+        "role": "button"
+      }
+    }
+  ]
+}

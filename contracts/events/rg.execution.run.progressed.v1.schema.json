@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://releaseguard.local/contracts/events/rg.execution.run.progressed.v1.schema.json",
+  "title": "EXECUTION_RUN_PROGRESSED",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://releaseguard.local/contracts/events/envelope.v1.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "EXECUTION_RUN_PROGRESSED"
+    },
+    "producer": {
+      "enum": [
+        "browser-worker"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runId",
+        "executionId",
+        "kind",
+        "workerId"
+      ],
+      "properties": {
+        "runId": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+        },
+        "executionId": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "STARTED",
+            "STEP_COMPLETED",
+            "HEARTBEAT"
+          ]
+        },
+        "workerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "testCaseVersionId": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "step": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stepKey",
+            "sequence",
+            "action",
+            "status",
+            "startedAt",
+            "durationMs"
+          ],
+          "properties": {
+            "stepKey": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/stepKey"
+            },
+            "sequence": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "action": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "status": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/caseStatus"
+            },
+            "startedAt": {
+              "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/timestamp"
+            },
+            "durationMs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "expectedSummary": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1000
+            },
+            "actualSummary": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1000
+            },
+            "errorType": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "errorMessageRedacted": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1000
+            },
+            "locatorMatchCount": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "STEP_COMPLETED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "testCaseVersionId",
+          "attempt",
+          "step"
+        ]
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

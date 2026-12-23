@@ -1,0 +1,129 @@
+{
+  "eventId": "00000000-0000-4000-8000-000000000001",
+  "eventType": "EXECUTION_RUN_REQUESTED",
+  "schemaVersion": 1,
+  "occurredAt": "2026-12-19T12:00:00Z",
+  "producer": "core-service",
+  "correlationId": "00000000-0000-4000-8000-000000000002",
+  "causationId": null,
+  "workspaceId": "00000000-0000-4000-8000-000000000003",
+  "idempotencyKey": "00000000-0000-4000-8000-000000000099",
+  "payload": {
+    "runId": "00000000-0000-4000-8000-000000000006",
+    "executionId": "00000000-0000-4000-8000-000000000007",
+    "projectId": "00000000-0000-4000-8000-000000000008",
+    "environment": {
+      "environmentId": "00000000-0000-4000-8000-000000000005",
+      "configurationVersion": 3,
+      "baseUrl": "http://buggyshop:3001",
+      "allowedRoutePrefixes": [
+        "/login",
+        "/products"
+      ],
+      "healthCheckPath": "/health",
+      "dataRefs": {
+        "QA_EMAIL": "env:RG_QA_EMAIL",
+        "QA_PASSWORD": "env:RG_QA_PASSWORD"
+      }
+    },
+    "browser": "CHROMIUM",
+    "executionMode": "SEQUENTIAL",
+    "retryCount": 1,
+    "stepTimeoutSeconds": 15,
+    "overallTimeoutSeconds": 900,
+    "captureScreenshots": true,
+    "captureTrace": true,
+    "captureConsoleNetworkSummary": true,
+    "testCases": [
+      {
+        "testCaseId": "00000000-0000-4000-8000-000000000010",
+        "testCaseVersionId": "00000000-0000-4000-8000-000000000011",
+        "planSchemaVersion": 1,
+        "plan": {
+          "schemaVersion": 1,
+          "title": "Login with valid credentials",
+          "objective": "Verify that an active user can reach the products page.",
+          "testType": "FUNCTIONAL",
+          "priority": "HIGH",
+          "criterionIds": [
+            "AC-01"
+          ],
+          "preconditions": [
+            "A seeded account exists."
+          ],
+          "dataRequirements": [
+            {
+              "name": "QA_EMAIL",
+              "secret": false
+            },
+            {
+              "name": "QA_PASSWORD",
+              "secret": true
+            }
+          ],
+          "steps": [
+            {
+              "stepKey": "S1",
+              "action": "NAVIGATE",
+              "relativePath": "/login",
+              "timeoutSeconds": 15
+            },
+            {
+              "stepKey": "S2",
+              "action": "FILL",
+              "locator": {
+                "strategy": "LABEL",
+                "value": "Email",
+                "exact": true
+              },
+              "valueRef": "QA_EMAIL",
+              "timeoutSeconds": 15
+            },
+            {
+              "stepKey": "S3",
+              "action": "FILL",
+              "locator": {
+                "strategy": "LABEL",
+                "value": "Password",
+                "exact": true
+              },
+              "valueRef": "QA_PASSWORD",
+              "timeoutSeconds": 15
+            },
+            {
+              "stepKey": "S4",
+              "action": "CLICK",
+              "locator": {
+                "strategy": "ROLE",
+                "role": "button",
+                "value": "Sign in",
+                "exact": true,
+                "unique": true
+              },
+              "source": {
+                "snapshotId": "00000000-0000-4000-8000-000000000009",
+                "elementKey": "EL-014"
+              },
+              "timeoutSeconds": 15
+            }
+          ],
+          "expectedAssertions": [
+            {
+              "stepKey": "A1",
+              "action": "ASSERT_URL_PATH",
+              "expectedPath": "/products",
+              "criterionId": "AC-01",
+              "timeoutSeconds": 15
+            }
+          ]
+        },
+        "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "signature": {
+      "alg": "Ed25519",
+      "keyId": "core-1",
+      "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    }
+  }
+}

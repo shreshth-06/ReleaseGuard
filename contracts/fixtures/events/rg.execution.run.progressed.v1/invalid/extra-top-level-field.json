@@ -1,0 +1,28 @@
+{
+  "eventId": "00000000-0000-4000-8000-000000000001",
+  "eventType": "EXECUTION_RUN_PROGRESSED",
+  "schemaVersion": 1,
+  "occurredAt": "2026-12-19T12:00:00Z",
+  "producer": "browser-worker",
+  "correlationId": "00000000-0000-4000-8000-000000000002",
+  "causationId": null,
+  "workspaceId": "00000000-0000-4000-8000-000000000003",
+  "idempotencyKey": "00000000-0000-4000-8000-000000000099",
+  "payload": {
+    "runId": "00000000-0000-4000-8000-000000000006",
+    "executionId": "00000000-0000-4000-8000-000000000007",
+    "kind": "STEP_COMPLETED",
+    "workerId": "worker-1",
+    "testCaseVersionId": "00000000-0000-4000-8000-000000000011",
+    "attempt": 1,
+    "step": {
+      "stepKey": "S1",
+      "sequence": 1,
+      "action": "NAVIGATE",
+      "status": "PASSED",
+      "startedAt": "2026-12-19T12:00:00Z",
+      "durationMs": 120
+    }
+  },
+  "password": "x"
+}

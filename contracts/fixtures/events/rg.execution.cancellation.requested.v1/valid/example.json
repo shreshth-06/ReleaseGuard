@@ -1,0 +1,21 @@
+{
+  "eventId": "00000000-0000-4000-8000-000000000001",
+  "eventType": "EXECUTION_CANCELLATION_REQUESTED",
+  "schemaVersion": 1,
+  "occurredAt": "2026-12-19T12:00:00Z",
+  "producer": "core-service",
+  "correlationId": "00000000-0000-4000-8000-000000000002",
+  "causationId": null,
+  "workspaceId": "00000000-0000-4000-8000-000000000003",
+  "idempotencyKey": "00000000-0000-4000-8000-000000000099",
+  "payload": {
+    "runId": "00000000-0000-4000-8000-000000000006",
+    "executionId": "00000000-0000-4000-8000-000000000007",
+    "requestedAt": "2026-12-19T12:00:00Z",
+    "signature": {
+      "alg": "Ed25519",
+      "keyId": "core-1",
+      "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    }
+  }
+}

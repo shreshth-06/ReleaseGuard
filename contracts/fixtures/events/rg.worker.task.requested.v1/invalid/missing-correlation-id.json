@@ -1,0 +1,33 @@
+{
+  "eventId": "00000000-0000-4000-8000-000000000001",
+  "eventType": "WORKER_TASK_REQUESTED",
+  "schemaVersion": 1,
+  "occurredAt": "2026-12-19T12:00:00Z",
+  "producer": "core-service",
+  "causationId": null,
+  "workspaceId": "00000000-0000-4000-8000-000000000003",
+  "idempotencyKey": "00000000-0000-4000-8000-000000000099",
+  "payload": {
+    "taskId": "00000000-0000-4000-8000-000000000015",
+    "type": "CONNECTION_CHECK",
+    "environment": {
+      "environmentId": "00000000-0000-4000-8000-000000000005",
+      "configurationVersion": 3,
+      "baseUrl": "http://buggyshop:3001",
+      "allowedRoutePrefixes": [
+        "/login",
+        "/products"
+      ],
+      "healthCheckPath": "/health",
+      "dataRefs": {
+        "QA_EMAIL": "env:RG_QA_EMAIL",
+        "QA_PASSWORD": "env:RG_QA_PASSWORD"
+      }
+    },
+    "signature": {
+      "alg": "Ed25519",
+      "keyId": "core-1",
+      "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    }
+  }
+}

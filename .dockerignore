@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+**/target
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.DS_Store
+**/.env*
+**/*.dump
+**/*.pem
+backups
+docs
+private
+prototype

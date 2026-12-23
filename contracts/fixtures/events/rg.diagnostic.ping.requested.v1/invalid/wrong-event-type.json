@@ -1,0 +1,15 @@
+{
+  "eventId": "00000000-0000-4000-8000-000000000001",
+  "eventType": "SOMETHING_ELSE_HAPPENED",
+  "schemaVersion": 1,
+  "occurredAt": "2026-12-19T12:00:00Z",
+  "producer": "core-service",
+  "correlationId": "00000000-0000-4000-8000-000000000002",
+  "causationId": null,
+  "workspaceId": "00000000-0000-4000-8000-000000000003",
+  "idempotencyKey": "00000000-0000-4000-8000-000000000099",
+  "payload": {
+    "pingId": "00000000-0000-4000-8000-000000000016",
+    "message": "hello"
+  }
+}

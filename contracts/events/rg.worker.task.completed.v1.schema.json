@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://releaseguard.local/contracts/events/rg.worker.task.completed.v1.schema.json",
+  "title": "WORKER_TASK_COMPLETED",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://releaseguard.local/contracts/events/envelope.v1.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "WORKER_TASK_COMPLETED"
+    },
+    "producer": {
+      "enum": [
+        "browser-worker"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "taskId",
+        "type",
+        "status",
+        "part",
+        "partCount"
+      ],
+      "properties": {
+        "taskId": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "CONNECTION_CHECK",
+            "DISCOVERY",
+            "HEALTH_CHECK"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "SUCCEEDED",
+            "FAILED"
+          ]
+        },
+        "part": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "partCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "route": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/discovery-route.v1.schema.json"
+        },
+        "diagnosticCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "buildLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "workerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        }
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

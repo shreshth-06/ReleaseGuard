@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "title": "Buy a product with a coupon and gift wrap",
+  "objective": "Verify the whole purchase journey in a healthy shop.",
+  "testType": "REGRESSION",
+  "priority": "CRITICAL",
+  "criterionIds": [],
+  "preconditions": [
+    "The browser starts with no cart and no session."
+  ],
+  "dataRequirements": [
+    {
+      "name": "QA_EMAIL",
+      "secret": false
+    },
+    {
+      "name": "QA_PASSWORD",
+      "secret": true
+    }
+  ],
+  "steps": [
+    {
+      "stepKey": "S1",
+      "timeoutSeconds": 5,
+      "action": "NAVIGATE",
+      "relativePath": "/login"
+    },
+    {
+      "stepKey": "S2",
+      "timeoutSeconds": 5,
+      "action": "FILL",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Email",
+        "exact": true,
+        "unique": true
+      },
+      "valueRef": "QA_EMAIL"
+    },
+    {
+      "stepKey": "S3",
+      "timeoutSeconds": 5,
+      "action": "FILL",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Password",
+        "exact": true,
+        "unique": true
+      },
+      "valueRef": "QA_PASSWORD"
+    },
+    {
+      "stepKey": "S4",
+      "timeoutSeconds": 5,
+      "action": "CLICK",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "button",
+        "value": "Sign in",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S5",
+      "timeoutSeconds": 5,
+      "action": "WAIT_FOR_VISIBLE",
+      "locator": {
+        "strategy": "TEST_ID",
+        "value": "signed-in-as",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S6",
+      "timeoutSeconds": 5,
+      "action": "CLICK",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "button",
+        "value": "Add Trail Backpack to cart",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S7",
+      "timeoutSeconds": 5,
+      "action": "CLICK",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "link",
+        "value": "Cart",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S8",
+      "timeoutSeconds": 5,
+      "action": "FILL",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Coupon code",
+        "exact": true,
+        "unique": true
+      },
+      "literal": "SAVE10"
+    },
+    {
+      "stepKey": "S9",
+      "timeoutSeconds": 5,
+      "action": "CLICK",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "button",
+        "value": "Apply coupon",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S10",
+      "timeoutSeconds": 5,
+      "action": "WAIT_FOR_VISIBLE",
+      "locator": {
+        "strategy": "TEST_ID",
+        "value": "discount",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S11",
+      "timeoutSeconds": 5,
+      "action": "CLICK",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "link",
+        "value": "Go to checkout",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S12",
+      "timeoutSeconds": 5,
+      "action": "FILL",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Full name",
+        "exact": true,
+        "unique": true
+      },
+      "literal": "Test Shopper"
+    },
+    {
+      "stepKey": "S13",
+      "timeoutSeconds": 5,
+      "action": "FILL",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Delivery address",
+        "exact": true,
+        "unique": true
+      },
+      "literal": "1 Example Street"
+    },
+    {
+      "stepKey": "S14",
+      "timeoutSeconds": 5,
+      "action": "CHECK",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Gift wrap",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S15",
+      "timeoutSeconds": 5,
+      "action": "UNCHECK",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Gift wrap",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S16",
+      "timeoutSeconds": 5,
+      "action": "CHECK",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Gift wrap",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S17",
+      "timeoutSeconds": 5,
+      "action": "SCREENSHOT",
+      "label": "Checkout form"
+    },
+    {
+      "stepKey": "S18",
+      "timeoutSeconds": 5,
+      "action": "CLICK",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "button",
+        "value": "Place order",
+        "exact": true,
+        "unique": true
+      }
+    }
+  ],
+  "expectedAssertions": [
+    {
+      "stepKey": "A1",
+      "timeoutSeconds": 5,
+      "action": "ASSERT_VISIBLE",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "heading",
+        "value": "Order placed",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "A2",
+      "timeoutSeconds": 5,
+      "action": "ASSERT_TEXT",
+      "locator": {
+        "strategy": "TEST_ID",
+        "value": "order-total",
+        "exact": true,
+        "unique": true
+      },
+      "expectedText": "₹2,250",
+      "matchMode": "EXACT"
+    },
+    {
+      "stepKey": "A3",
+      "timeoutSeconds": 5,
+      "action": "ASSERT_TEXT",
+      "locator": {
+        "strategy": "TEST_ID",
+        "value": "order-gift-wrap",
+        "exact": true,
+        "unique": true
+      },
+      "expectedText": "Gift wrapped",
+      "matchMode": "EXACT"
+    },
+    {
+      "stepKey": "A4",
+      "timeoutSeconds": 5,
+      "action": "ASSERT_TEXT",
+      "locator": {
+        "strategy": "TEST_ID",
+        "value": "cart-count",
+        "exact": true,
+        "unique": true
+      },
+      "expectedText": "0 items",
+      "matchMode": "EXACT"
+    }
+  ]
+}

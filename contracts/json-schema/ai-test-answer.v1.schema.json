@@ -1,0 +1,445 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://releaseguard.local/contracts/json-schema/ai-test-answer.v1.schema.json",
+  "title": "What the AI provider must answer. Uses only the keywords that OpenAI's strict mode supports. Core turns it into ai-test-plan.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proposedTests"
+  ],
+  "properties": {
+    "proposedTests": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/test"
+      },
+      "minItems": 1,
+      "maxItems": 12
+    }
+  },
+  "$defs": {
+    "test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "objective",
+        "testType",
+        "priority",
+        "criterionIds",
+        "preconditions",
+        "steps",
+        "expectedAssertions",
+        "ambiguities",
+        "clarificationQuestions"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "testType": {
+          "type": "string",
+          "enum": [
+            "FUNCTIONAL",
+            "NEGATIVE",
+            "EDGE",
+            "VALIDATION",
+            "REGRESSION",
+            "EXPLORATORY"
+          ]
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "CRITICAL",
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ]
+        },
+        "criterionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^AC-[0-9]{2,3}$"
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "preconditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "minItems": 0,
+          "maxItems": 20
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
+          },
+          "minItems": 1,
+          "maxItems": 30
+        },
+        "expectedAssertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assertion"
+          },
+          "minItems": 1,
+          "maxItems": 30
+        },
+        "ambiguities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "minItems": 0,
+          "maxItems": 20
+        },
+        "clarificationQuestions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "minItems": 0,
+          "maxItems": 20
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "elementRef",
+        "unresolved",
+        "relativePath",
+        "valueRef",
+        "literal",
+        "option",
+        "expectedText",
+        "matchMode",
+        "expectedPath",
+        "expectedValue",
+        "expectedValueRef",
+        "expectedCount",
+        "label",
+        "criterionId",
+        "timeoutSeconds"
+      ],
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "NAVIGATE",
+            "CLICK",
+            "FILL",
+            "SELECT_OPTION",
+            "CHECK",
+            "UNCHECK",
+            "WAIT_FOR_VISIBLE",
+            "ASSERT_VISIBLE",
+            "ASSERT_TEXT",
+            "ASSERT_URL_PATH",
+            "ASSERT_VALUE",
+            "ASSERT_COUNT",
+            "SCREENSHOT"
+          ]
+        },
+        "elementRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^EL-[0-9]{3,5}$",
+          "description": "Key of a listed element. null for NAVIGATE, ASSERT_URL_PATH and SCREENSHOT, or when no listed element fits"
+        },
+        "unresolved": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500,
+          "description": "Why no listed element fits. null when elementRef is given or not needed"
+        },
+        "relativePath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500,
+          "description": "NAVIGATE only: one of the listed pages"
+        },
+        "valueRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
+          "description": "FILL only: name of a listed test data reference. Otherwise null"
+        },
+        "literal": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2000,
+          "description": "FILL only: text to type when no reference is used. Otherwise null"
+        },
+        "option": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200,
+          "description": "SELECT_OPTION only: the visible text of the option"
+        },
+        "expectedText": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2000,
+          "description": "ASSERT_TEXT only"
+        },
+        "matchMode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "EXACT",
+            "CONTAINS",
+            null
+          ],
+          "description": "ASSERT_TEXT only"
+        },
+        "expectedPath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500,
+          "description": "ASSERT_URL_PATH only"
+        },
+        "expectedValue": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2000,
+          "description": "ASSERT_VALUE only: the expected content of a box"
+        },
+        "expectedValueRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
+          "description": "ASSERT_VALUE only, instead of expectedValue"
+        },
+        "expectedCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "ASSERT_COUNT only. 0 means not shown"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 80,
+          "description": "SCREENSHOT only"
+        },
+        "criterionId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^AC-[0-9]{2,3}$",
+          "description": "The criterion this step proves, or null"
+        },
+        "timeoutSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        }
+      }
+    },
+    "assertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "elementRef",
+        "unresolved",
+        "relativePath",
+        "valueRef",
+        "literal",
+        "option",
+        "expectedText",
+        "matchMode",
+        "expectedPath",
+        "expectedValue",
+        "expectedValueRef",
+        "expectedCount",
+        "label",
+        "criterionId",
+        "timeoutSeconds"
+      ],
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "ASSERT_VISIBLE",
+            "ASSERT_TEXT",
+            "ASSERT_URL_PATH",
+            "ASSERT_VALUE",
+            "ASSERT_COUNT"
+          ]
+        },
+        "elementRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^EL-[0-9]{3,5}$",
+          "description": "Key of a listed element. null for NAVIGATE, ASSERT_URL_PATH and SCREENSHOT, or when no listed element fits"
+        },
+        "unresolved": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500,
+          "description": "Why no listed element fits. null when elementRef is given or not needed"
+        },
+        "relativePath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500,
+          "description": "NAVIGATE only: one of the listed pages"
+        },
+        "valueRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
+          "description": "FILL only: name of a listed test data reference. Otherwise null"
+        },
+        "literal": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2000,
+          "description": "FILL only: text to type when no reference is used. Otherwise null"
+        },
+        "option": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200,
+          "description": "SELECT_OPTION only: the visible text of the option"
+        },
+        "expectedText": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2000,
+          "description": "ASSERT_TEXT only"
+        },
+        "matchMode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "EXACT",
+            "CONTAINS",
+            null
+          ],
+          "description": "ASSERT_TEXT only"
+        },
+        "expectedPath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500,
+          "description": "ASSERT_URL_PATH only"
+        },
+        "expectedValue": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2000,
+          "description": "ASSERT_VALUE only: the expected content of a box"
+        },
+        "expectedValueRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
+          "description": "ASSERT_VALUE only, instead of expectedValue"
+        },
+        "expectedCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "ASSERT_COUNT only. 0 means not shown"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 80,
+          "description": "SCREENSHOT only"
+        },
+        "criterionId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^AC-[0-9]{2,3}$",
+          "description": "The criterion this step proves, or null"
+        },
+        "timeoutSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        }
+      }
+    }
+  }
+}

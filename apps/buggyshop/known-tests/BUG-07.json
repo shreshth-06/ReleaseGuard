@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "title": "Keep the cart after the page loads again",
+  "objective": "Verify that a product stays in the cart after a full page load.",
+  "testType": "FUNCTIONAL",
+  "priority": "HIGH",
+  "criterionIds": [],
+  "preconditions": [
+    "The browser starts with no cart and no session."
+  ],
+  "dataRequirements": [],
+  "steps": [
+    {
+      "stepKey": "S1",
+      "timeoutSeconds": 5,
+      "action": "NAVIGATE",
+      "relativePath": "/products"
+    },
+    {
+      "stepKey": "S2",
+      "timeoutSeconds": 5,
+      "action": "CLICK",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "button",
+        "value": "Add Trail Backpack to cart",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S3",
+      "timeoutSeconds": 5,
+      "action": "WAIT_FOR_VISIBLE",
+      "locator": {
+        "strategy": "TEXT",
+        "value": "Trail Backpack added to cart.",
+        "exact": true,
+        "unique": true
+      }
+    },
+    {
+      "stepKey": "S4",
+      "timeoutSeconds": 5,
+      "action": "NAVIGATE",
+      "relativePath": "/cart"
+    }
+  ],
+  "expectedAssertions": [
+    {
+      "stepKey": "A1",
+      "timeoutSeconds": 5,
+      "action": "ASSERT_VISIBLE",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "button",
+        "value": "Remove Trail Backpack",
+        "exact": true,
+        "unique": true
+      }
+    }
+  ]
+}

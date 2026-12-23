@@ -1,0 +1,15 @@
+{
+  "status": 500,
+  "headers": {
+    "x-request-id": "req_synthetic"
+  },
+  "delaySeconds": 0,
+  "body": {
+    "error": {
+      "message": "The server had an error.",
+      "type": "server_error",
+      "param": null,
+      "code": null
+    }
+  }
+}

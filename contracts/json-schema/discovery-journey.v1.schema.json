@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://releaseguard.local/contracts/json-schema/discovery-journey.v1.schema.json",
+  "title": "Approved steps that bring a page into a state worth discovering",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stateKey",
+    "steps"
+  ],
+  "properties": {
+    "stateKey": {
+      "type": "string",
+      "pattern": "^(?!anonymous$)[a-z][a-z0-9-]{1,39}$"
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "prefixItems": [
+        {
+          "properties": {
+            "action": {
+              "const": "NAVIGATE"
+            }
+          }
+        }
+      ],
+      "items": true,
+      "allOf": [
+        {
+          "items": {
+            "allOf": [
+              {
+                "$ref": "https://releaseguard.local/contracts/json-schema/executable-plan.v1.schema.json#/$defs/step"
+              },
+              {
+                "properties": {
+                  "action": {
+                    "enum": [
+                      "NAVIGATE",
+                      "CLICK",
+                      "FILL",
+                      "SELECT_OPTION",
+                      "CHECK",
+                      "UNCHECK",
+                      "WAIT_FOR_VISIBLE"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

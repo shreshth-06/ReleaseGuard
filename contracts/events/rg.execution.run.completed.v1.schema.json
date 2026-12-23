@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://releaseguard.local/contracts/events/rg.execution.run.completed.v1.schema.json",
+  "title": "EXECUTION_RUN_COMPLETED",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://releaseguard.local/contracts/events/envelope.v1.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "EXECUTION_RUN_COMPLETED"
+    },
+    "producer": {
+      "enum": [
+        "browser-worker"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runId",
+        "executionId",
+        "status",
+        "startedAt",
+        "completedAt",
+        "durationMs",
+        "counts",
+        "workerVersion",
+        "attemptCount"
+      ],
+      "properties": {
+        "runId": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+        },
+        "executionId": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PASSED",
+            "FAILED",
+            "ERROR",
+            "TIMED_OUT",
+            "CANCELLED"
+          ]
+        },
+        "startedAt": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/timestamp"
+        },
+        "completedAt": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/timestamp"
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "passed",
+            "failed",
+            "error",
+            "skipped",
+            "timedOut",
+            "cancelled"
+          ],
+          "properties": {
+            "passed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50
+            },
+            "failed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50
+            },
+            "error": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50
+            },
+            "skipped": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50
+            },
+            "timedOut": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50
+            },
+            "cancelled": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50
+            }
+          }
+        },
+        "workerVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "errorCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "attemptCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 150,
+          "description": "How many test results were sent. Core waits for all of them, because topics may overtake each other"
+        },
+        "buildLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://releaseguard.local/contracts/json-schema/discovery-route.v1.schema.json",
+  "title": "Elements discovered on one registered route, or at the end of one journey",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "snapshotId",
+    "route",
+    "status",
+    "elements",
+    "stateKey"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "snapshotId": {
+      "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+    },
+    "route": {
+      "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/relativePath"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "SUCCEEDED",
+        "FAILED"
+      ]
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "elementKey",
+          "route",
+          "stateKey",
+          "matchCount",
+          "verification"
+        ],
+        "properties": {
+          "elementKey": {
+            "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/elementKey"
+          },
+          "route": {
+            "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/relativePath"
+          },
+          "stateKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "matchCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verification": {
+            "type": "string",
+            "enum": [
+              "VERIFIED",
+              "AMBIGUOUS",
+              "UNVERIFIED"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "accessibleName": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 500
+          },
+          "testId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "locator": {
+            "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/locator"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Visible text. Untrusted page content. Never a field's value"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "verification": {
+                  "const": "VERIFIED"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "locator"
+              ],
+              "properties": {
+                "matchCount": {
+                  "const": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "verification": {
+                  "const": "AMBIGUOUS"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "matchCount": {
+                  "minimum": 2
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 300
+    },
+    "errorCode": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "stateKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "anonymous, or the journey that led here"
+    }
+  }
+}

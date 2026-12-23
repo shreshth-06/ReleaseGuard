@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "title": "Login with valid credentials",
+  "objective": "Verify that an active user can reach the products page.",
+  "testType": "FUNCTIONAL",
+  "priority": "HIGH",
+  "criterionIds": [
+    "AC-01"
+  ],
+  "preconditions": [
+    "A seeded account exists."
+  ],
+  "dataRequirements": [
+    {
+      "name": "QA_EMAIL",
+      "secret": false
+    },
+    {
+      "name": "QA_PASSWORD",
+      "secret": true
+    }
+  ],
+  "steps": [
+    {
+      "stepKey": "S1",
+      "action": "NAVIGATE",
+      "relativePath": "/login",
+      "timeoutSeconds": 15
+    },
+    {
+      "stepKey": "S2",
+      "action": "FILL",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Email",
+        "exact": true
+      },
+      "valueRef": "QA_EMAIL",
+      "timeoutSeconds": 15
+    },
+    {
+      "stepKey": "S3",
+      "action": "FILL",
+      "locator": {
+        "strategy": "LABEL",
+        "value": "Password",
+        "exact": true
+      },
+      "valueRef": "QA_PASSWORD",
+      "timeoutSeconds": 15
+    },
+    {
+      "stepKey": "S4",
+      "action": "CLICK",
+      "locator": {
+        "strategy": "ROLE",
+        "role": "button",
+        "value": "Sign in",
+        "exact": true,
+        "unique": true
+      },
+      "source": {
+        "snapshotId": "00000000-0000-4000-8000-000000000009",
+        "elementKey": "EL-014"
+      },
+      "timeoutSeconds": 15,
+      "script": "alert(1)"
+    }
+  ],
+  "expectedAssertions": [
+    {
+      "stepKey": "A1",
+      "action": "ASSERT_URL_PATH",
+      "expectedPath": "/products",
+      "criterionId": "AC-01",
+      "timeoutSeconds": 15
+    }
+  ]
+}

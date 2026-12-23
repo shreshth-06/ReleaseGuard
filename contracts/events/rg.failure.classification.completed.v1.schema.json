@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://releaseguard.local/contracts/events/rg.failure.classification.completed.v1.schema.json",
+  "title": "FAILURE_CLASSIFICATION_COMPLETED",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://releaseguard.local/contracts/events/envelope.v1.schema.json"
+    }
+  ],
+  "properties": {
+    "eventType": {
+      "const": "FAILURE_CLASSIFICATION_COMPLETED"
+    },
+    "producer": {
+      "enum": [
+        "qa-intelligence"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classificationId",
+        "resultId",
+        "attempt",
+        "category",
+        "classificationSource",
+        "modelVersion",
+        "score",
+        "scoreType",
+        "isLowConfidence",
+        "signals",
+        "featureSummary",
+        "createdAt"
+      ],
+      "properties": {
+        "classificationId": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+        },
+        "resultId": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/uuid"
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "category": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/failureCategory"
+        },
+        "classificationSource": {
+          "type": "string",
+          "enum": [
+            "ML",
+            "RULE_BASED"
+          ]
+        },
+        "modelVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "scoreType": {
+          "const": "MODEL_CONFIDENCE_NOT_CALIBRATED_PROBABILITY"
+        },
+        "isLowConfidence": {
+          "type": "boolean"
+        },
+        "signals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "featureSummary": {
+          "type": "object",
+          "maxProperties": 30
+        },
+        "createdAt": {
+          "$ref": "https://releaseguard.local/contracts/json-schema/common.v1.schema.json#/$defs/timestamp"
+        },
+        "flakyRisk": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "comparableRuns"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "INSUFFICIENT_HISTORY",
+                "CALCULATED"
+              ]
+            },
+            "comparableRuns": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "riskScore": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "category": {
+            "const": "FLAKY_TEST"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "classificationSource": {
+            "const": "RULE_BASED"
+          }
+        }
+      }
+    }
+  },
+  "unevaluatedProperties": false
+}

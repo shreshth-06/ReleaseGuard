@@ -1,0 +1,51 @@
+{
+  "status": 200,
+  "headers": {
+    "x-request-id": "req_synthetic"
+  },
+  "delaySeconds": 0,
+  "body": {
+    "id": "resp_synthetic",
+    "object": "response",
+    "created_at": 1797000000,
+    "status": "completed",
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "metadata": {},
+    "model": "gpt-6-luna",
+    "output": [
+      {
+        "type": "message",
+        "id": "msg_synthetic",
+        "status": "completed",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "output_text",
+            "text": "{\"proposedTests\": [{\"title\": \"Sign in with valid details\", \"objective\": \"Check what the criterion promises.\", \"testType\": \"FUNCTIONAL\", \"priority\": \"HIGH\", \"criterionIds\": [\"AC-01\"], \"preconditions\": [\"The browser starts signed out.\"], \"steps\": [{\"action\": \"NAVIGATE\", \"elementRef\": null, \"unresolved\": null, \"relativePath\": \"/login\", \"valueRef\": null, \"literal\": null, \"option\": null, \"expectedText\": null, \"matchMode\": null, \"expectedPath\": null, \"expectedValue\": null, \"expectedValueRef\": null, \"expectedCount\": null, \"label\": null, \"criterionId\": null, \"timeoutSeconds\": 15}, {\"action\": \"FILL\", \"elementRef\": \"EL-1001\", \"unresolved\": null, \"relativePath\": null, \"valueRef\": \"QA_EMAIL\", \"literal\": null, \"option\": null, \"expectedText\": null, \"matchMode\": null, \"expectedPath\": null, \"expectedValue\": null, \"expectedValueRef\": null, \"expectedCount\": null, \"label\": null, \"criterionId\": null, \"timeoutSeconds\": 15}, {\"action\": \"FILL\", \"elementRef\": \"EL-1002\", \"unresolved\": null, \"relativePath\": null, \"valueRef\": \"QA_PASSWORD\", \"literal\": null, \"option\": null, \"expectedText\": null, \"matchMode\": null, \"expectedPath\": null, \"expectedValue\": null, \"expectedValueRef\": null, \"expectedCount\": null, \"label\": null, \"criterionId\": null, \"timeoutSeconds\": 15}, {\"action\": \"CLICK\", \"elementRef\": \"EL-1003\", \"unresolved\": null, \"relativePath\": null, \"valueRef\": null, \"literal\": null, \"option\": null, \"expectedText\": null, \"matchMode\": null, \"expectedPath\": null, \"expectedValue\": null, \"expectedValueRef\": null, \"expectedCount\": null, \"label\": null, \"criterionId\": null, \"timeoutSeconds\": 15}], \"expectedAssertions\": [{\"action\": \"ASSERT_VISIBLE\", \"elementRef\": \"EL-1004\", \"unresolved\": null, \"relativePath\": null, \"valueRef\": null, \"literal\": null, \"option\": null, \"expectedText\": null, \"matchMode\": null, \"expectedPath\": null, \"expectedValue\": null, \"expectedValueRef\": null, \"expectedCount\": null, \"label\": null, \"criterionId\": \"AC-01\", \"timeoutSeconds\": 15}], \"ambiguities\": [], \"clarificationQuestions\": []}, {\"title\": \"Sign in without a password\", \"objective\": \"Check what the criterion promises.\", \"testType\": \"NEGATIVE\", \"priority\": \"HIGH\", \"criterionIds\": [\"AC-02\"], \"preconditions\": [\"The browser starts signed out.\"], \"steps\": [{\"action\": \"NAVIGATE\", \"elementRef\": null, \"unresolved\": null, \"relativePath\": \"/login\", \"valueRef\": null, \"literal\": null, \"option\": null, \"expectedText\": null, \"matchMode\": null, \"expectedPath\": null, \"expectedValue\": null, \"expectedValueRef\": null, \"expectedCount\": null, \"label\": null, \"criterionId\": null, \"timeoutSeconds\": 15}, {\"action\": \"FILL\", \"elementRef\": \"EL-1001\", \"unresolved\": null, \"relativePath\": null, \"valueRef\": \"QA_EMAIL\", \"literal\": null, \"option\": null, \"expectedText\": null, \"matchMode\": null, \"expectedPath\": null, \"expectedValue\": null, \"expectedValueRef\": null, \"expectedCount\": null, \"label\": null, \"criterionId\": null, \"timeoutSeconds\": 15}, {\"action\": \"CLICK\", \"elementRef\": \"EL-1003\", \"unresolved\": null, \"relativePath\": null, \"valueRef\": null, \"literal\": null, \"option\": null, \"expectedText\": null, \"matchMode\": null, \"expectedPath\": null, \"expectedValue\": null, \"expectedValueRef\": null, \"expectedCount\": null, \"label\": null, \"criterionId\": null, \"timeoutSeconds\": 15}], \"expectedAssertions\": [{\"action\": \"ASSERT_URL_PATH\", \"elementRef\": null, \"unresolved\": null, \"relativePath\": null, \"valueRef\": null, \"literal\": null, \"option\": null, \"expectedText\": null, \"matchMode\": null, \"expectedPath\": \"/login\", \"expectedValue\": null, \"expectedValueRef\": null, \"expectedCount\": null, \"label\": null, \"criterionId\": \"AC-02\", \"timeoutSeconds\": 15}], \"ambiguities\": [], \"clarificationQuestions\": []}, {\"title\": \"Reject an unknown coupon\", \"objective\": \"Check what the criterion promises.\", \"testType\": \"EDGE\", \"priority\": \"HIGH\", \"criterionIds\": [\"AC-02\"], \"preconditions\": [\"The browser starts signed out.\"], \"steps\": [{\"action\": \"NAVIGATE\", \"elementRef\": null, \"unresolved\": null, \"relativePath\": \"/cart\", \"valueRef\": null, \"literal\": null, \"option\": null, \"expectedText\": null, \"matchMode\": null, \"expectedPath\": null, \"expectedValue\": null, \"expectedValueRef\": null, \"expectedCount\": null, \"label\": null, \"criterionId\": null, \"timeoutSeconds\": 15}, {\"action\": \"FILL\", \"elementRef\": \"EL-2001\", \"unresolved\": null, \"relativePath\": null, \"valueRef\": null, \"literal\": \"NOPE\", \"option\": null, \"expectedText\": null, \"matchMode\": null, \"expectedPath\": null, \"expectedValue\": null, \"expectedValueRef\": null, \"expectedCount\": null, \"label\": null, \"criterionId\": null, \"timeoutSeconds\": 15}, {\"action\": \"CLICK\", \"elementRef\": \"EL-2002\", \"unresolved\": null, \"relativePath\": null, \"valueRef\": null, \"literal\": null, \"option\": null, \"expectedText\": null, \"matchMode\": null, \"expectedPath\": null, \"expectedValue\": null, \"expectedValueRef\": null, \"expectedCount\": null, \"label\": null, \"criterionId\": null, \"timeoutSeconds\": 15}], \"expectedAssertions\": [{\"action\": \"ASSERT_TEXT\", \"elementRef\": \"EL-2003\", \"unresolved\": null, \"relativePath\": null, \"valueRef\": null, \"literal\": null, \"option\": null, \"expectedText\": \"$90.00\", \"matchMode\": \"EXACT\", \"expectedPath\": null, \"expectedValue\": null, \"expectedValueRef\": null, \"expectedCount\": null, \"label\": null, \"criterionId\": \"AC-02\", \"timeoutSeconds\": 15}], \"ambiguities\": [], \"clarificationQuestions\": []}, {\"title\": \"The same test with another title\", \"objective\": \"Check what the criterion promises.\", \"testType\": \"FUNCTIONAL\", \"priority\": \"HIGH\", \"criterionIds\": [\"AC-01\"], \"preconditions\": [\"The browser starts signed out.\"], \"steps\": [{\"action\": \"NAVIGATE\", \"elementRef\": null, \"unresolved\": null, \"relativePath\": \"/login\", \"valueRef\": null, \"literal\": null, \"option\": null, \"expectedText\": null, \"matchMode\": null, \"expectedPath\": null, \"expectedValue\": null, \"expectedValueRef\": null, \"expectedCount\": null, \"label\": null, \"criterionId\": null, \"timeoutSeconds\": 15}, {\"action\": \"FILL\", \"elementRef\": \"EL-1001\", \"unresolved\": null, \"relativePath\": null, \"valueRef\": \"QA_EMAIL\", \"literal\": null, \"option\": null, \"expectedText\": null, \"matchMode\": null, \"expectedPath\": null, \"expectedValue\": null, \"expectedValueRef\": null, \"expectedCount\": null, \"label\": null, \"criterionId\": null, \"timeoutSeconds\": 15}, {\"action\": \"FILL\", \"elementRef\": \"EL-1002\", \"unresolved\": null, \"relativePath\": null, \"valueRef\": \"QA_PASSWORD\", \"literal\": null, \"option\": null, \"expectedText\": null, \"matchMode\": null, \"expectedPath\": null, \"expectedValue\": null, \"expectedValueRef\": null, \"expectedCount\": null, \"label\": null, \"criterionId\": null, \"timeoutSeconds\": 15}, {\"action\": \"CLICK\", \"elementRef\": \"EL-1003\", \"unresolved\": null, \"relativePath\": null, \"valueRef\": null, \"literal\": null, \"option\": null, \"expectedText\": null, \"matchMode\": null, \"expectedPath\": null, \"expectedValue\": null, \"expectedValueRef\": null, \"expectedCount\": null, \"label\": null, \"criterionId\": null, \"timeoutSeconds\": 15}], \"expectedAssertions\": [{\"action\": \"ASSERT_VISIBLE\", \"elementRef\": \"EL-1004\", \"unresolved\": null, \"relativePath\": null, \"valueRef\": null, \"literal\": null, \"option\": null, \"expectedText\": null, \"matchMode\": null, \"expectedPath\": null, \"expectedValue\": null, \"expectedValueRef\": null, \"expectedCount\": null, \"label\": null, \"criterionId\": \"AC-01\", \"timeoutSeconds\": 15}], \"ambiguities\": [], \"clarificationQuestions\": []}]}",
+            "annotations": [],
+            "logprobs": []
+          }
+        ]
+      }
+    ],
+    "parallel_tool_calls": true,
+    "temperature": null,
+    "top_p": null,
+    "tool_choice": "auto",
+    "tools": [],
+    "store": false,
+    "usage": {
+      "input_tokens": 1234,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 567,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1801
+    }
+  }
+}
